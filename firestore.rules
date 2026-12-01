@@ -62,6 +62,14 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Códigos promocionales: solo el administrador los crea y los ve; la persona los canjea con la función «canjearCodigo»
+    match /promos/{codigo} {
+      allow read, write: if isAdmin();
+      match /usos/{uid} {
+        allow read: if isAdmin();
+      }
+    }
+
     // Pagos: solo el servidor los escribe; el administrador los consulta
     match /pagos/{id} {
       allow read: if isAdmin();

@@ -8,6 +8,7 @@ const { onSchedule } = require("firebase-functions/v2/scheduler");
 const { defineSecret, defineString } = require("firebase-functions/params");
 const { getFirestore } = require("firebase-admin/firestore");
 const crypto = require("crypto");
+const { calcularOferta } = require("./promos");
 
 const PAYPHONE_TOKEN = defineSecret("PAYPHONE_TOKEN");
 const PAYPHONE_STORE_ID = defineString("PAYPHONE_STORE_ID", { default: "" });
@@ -51,7 +52,10 @@ exports.payphoneStart = onCall(
     if (!req.auth) throw new HttpsError("unauthenticated", "Inicia sesión para suscribirte.");
     const plan = req.data && req.data.plan === "mensual" ? "mensual" : "anual";
     const s = { ...DEF, ...((await db().doc("settings/app").get()).data() || {}) };
-    const total = plan === "anual" ? +s.priceA : +s.priceM;
+    const sub = (await db().doc("subs/" + req.auth.uid).get()).data() || {};
+    // Payphone cobra el período hoy (aún sin tarjeta guardada): se aplica el descuento del código, no los días de prueba
+    const of = calcularOferta(plan, s, sub, Date.now());
+    const total = of.desc != null ? of.desc : of.precio;
     if (!(total > 0)) throw new HttpsError("failed-precondition", "El precio del plan no está configurado.");
     const m = montos(total, +s.payIva);
     // Límite: como máximo 5 pagos iniciados por persona en la última hora (evita llenar «pagos» de registros basura)
@@ -62,7 +66,8 @@ exports.payphoneStart = onCall(
     }
     const ref = db().collection("pagos").doc();
     const clientTransactionId = ref.id; // único, 20 caracteres
-    await ref.set({ uid: req.auth.uid, email: req.auth.token.email || "", plan, ...m, currency: "USD", provider: "payphone", status: "pendiente", createdAt: Date.now() });
+    await ref.set({ uid: req.auth.uid, email: req.auth.token.email || "", plan, ...m, currency: "USD", provider: "payphone", status: "pendiente", createdAt: Date.now(),
+      ...(of.desc != null ? { promo: sub.promo.codigo, descuento: sub.promo.pct } : {}) });
     const body = {
       ...m,
       currency: "USD",
@@ -120,7 +125,8 @@ exports.payphoneReturn = onRequest(
       const sub = (await t.get(subRef)).data() || {};
       const fin = nuevoFin(sub.active ? sub.currentPeriodEnd : 0, p.plan);
       t.update(ref, { status: "aprobado", transactionId: c.transactionId || id, authorizationCode: c.authorizationCode || "", cardBrand: c.cardBrand || "", lastDigits: c.lastDigits || "", approvedAt: Date.now() });
-      t.set(subRef, { active: true, plan: p.plan, provider: "payphone", currentPeriodEnd: fin, lastPayment: tx, updatedAt: Date.now() }, { merge: true });
+      t.set(subRef, { active: true, enPrueba: false, pruebaUsada: true, plan: p.plan, provider: "payphone", currentPeriodEnd: fin, lastPayment: tx, updatedAt: Date.now(),
+        ...(p.promo ? { promoCobros: (+sub.promoCobros || 0) + 1 } : {}) }, { merge: true });
     });
     return back("ok");
   }
@@ -131,6 +137,14 @@ exports.subsDaily = onSchedule({ schedule: "0 3 * * *", timeZone: "America/Guaya
   const now = Date.now();
   const q = await db().collection("subs").where("currentPeriodEnd", "<", now).get();
   let vencidas = q.docs.filter((d) => d.data().active === true);
+  // Pruebas con tarjeta de PayPal que ya terminaron: se consulta a PayPal para registrar el primer cobro (o la cancelación)
+  const pruebas = await db().collection("subs").where("enPrueba", "==", true).get();
+  for (const d of pruebas.docs) {
+    const v = d.data();
+    if (v.provider === "paypal" && v.paypalSub && v.trialEnd && v.trialEnd < now && !vencidas.some((x) => x.id === d.id)) {
+      try { await ppSync(v.paypalSub); } catch (e) { console.error("PayPal sync prueba", d.id, e.message); }
+    }
+  }
   const quedan = [];
   for (const d of vencidas) {
     const v = d.data();
@@ -146,19 +160,33 @@ exports.subsDaily = onSchedule({ schedule: "0 3 * * *", timeZone: "America/Guaya
   console.log("Suscripciones vencidas:", vencidas.length);
 });
 
-/* ¿Se acepta este plan de PayPal? key = "<entorno>_<plan>_<centavos>" guardado en admin/paypal.
+/* Clave de un plan de PayPal: "<entorno>_<plan>_<centavos del cobro normal>" y, si los tiene,
+   "_t<días de prueba sin cobro>" y "_d<centavos con descuento>x<cobros con descuento>". Se guarda en admin/paypal. */
+const KEY_RE = /^(sandbox|live)_(mensual|anual)_(\d+)(?:_t(\d+))?(?:_d(\d+)x(\d+))?$/;
+function leerClave(key) {
+  const m = KEY_RE.exec(key || "");
+  if (!m) return null;
+  return { env: m[1], plan: m[2], cents: +m[3], dias: +(m[4] || 0), descCents: m[5] != null ? +m[5] : null, ciclos: +(m[6] || 0) };
+}
+function claveOferta(env, of) {
+  const reg = of.desc != null && !of.ciclos ? of.desc : of.precio;
+  return env + "_" + of.plan + "_" + Math.round(reg * 100) + (of.dias > 0 ? "_t" + of.dias : "") + (of.desc != null && of.ciclos > 0 ? "_d" + Math.round(of.desc * 100) + "x" + of.ciclos : "");
+}
+/* ¿Se acepta este plan de PayPal?
    - Siempre debe ser del entorno actual (sandbox o live).
-   - Una suscripción nueva solo se acepta con el precio vigente en settings/app.
-   - Una suscripción que ya era de esa persona (renovación) conserva su precio original. */
-function planAceptado(key, env, precios, yaEraSuya) {
-  const m = /^(sandbox|live)_(mensual|anual)_(\d+)$/.exec(key || "");
-  if (!m || m[1] !== env) return false;
+   - Una suscripción que ya era de esa persona (renovación) conserva su precio original.
+   - Una suscripción nueva solo se acepta con la oferta que el servidor le preparó (ofertaKey) o, sin prueba ni descuento, con el precio vigente. */
+function planAceptado(key, env, precios, yaEraSuya, ofertaKey) {
+  const k = leerClave(key);
+  if (!k || k.env !== env) return false;
   if (yaEraSuya) return true;
-  const vigente = Math.round((m[2] === "anual" ? +precios.priceA : +precios.priceM) * 100);
-  return vigente > 0 && +m[3] === vigente;
+  if (ofertaKey && key === ofertaKey) return true;
+  if (k.dias || k.descCents != null) return false;
+  const vigente = Math.round((k.plan === "anual" ? +precios.priceA : +precios.priceM) * 100);
+  return vigente > 0 && k.cents === vigente;
 }
 
-exports._test = { montos, nuevoFin, planAceptado };
+exports._test = { montos, nuevoFin, planAceptado, leerClave, claveOferta, ciclosPayPal };
 // Fase 2: el cifrado del titular que exige Payphone para cobrar con cardToken (AES-256-CBC, IV vacío, Base64).
 exports._cifrarTitular = (nombre, clave) => {
   const c = crypto.createCipheriv("aes-256-cbc", Buffer.from(clave, "utf8"), Buffer.alloc(16));
@@ -200,12 +228,24 @@ async function pp(method, path, body) {
   if (!r.ok) { const e = new Error(j.message || "PayPal " + r.status); e.paypal = j; e.status = r.status; throw e; }
   return j;
 }
-/* Plan de PayPal para un plan y un precio; se crea la primera vez y se guarda en admin/paypal. */
-async function ppPlan(plan, price) {
-  const key = PAYPAL_ENV.value() + "_" + plan + "_" + Math.round(price * 100);
+/* Ciclos de cobro de PayPal para una oferta: prueba sin cobro (días), cobros con descuento y cobro normal. */
+function ciclosPayPal(of) {
+  const anual = of.plan === "anual";
+  const freq = { interval_unit: anual ? "YEAR" : "MONTH", interval_count: 1 };
+  const precio = (v) => ({ fixed_price: { value: v.toFixed(2), currency_code: "USD" } });
+  const c = [];
+  if (of.dias > 0) c.push({ frequency: { interval_unit: "DAY", interval_count: of.dias }, tenure_type: "TRIAL", sequence: c.length + 1, total_cycles: 1 });
+  if (of.desc != null && of.ciclos > 0) c.push({ frequency: freq, tenure_type: "TRIAL", sequence: c.length + 1, total_cycles: of.ciclos, pricing_scheme: precio(of.desc) });
+  c.push({ frequency: freq, tenure_type: "REGULAR", sequence: c.length + 1, total_cycles: 0, pricing_scheme: precio(of.desc != null && !of.ciclos ? of.desc : of.precio) });
+  return c;
+}
+/* Plan de PayPal para una oferta (plan, precio, prueba y descuento); se crea la primera vez y se guarda en admin/paypal. */
+async function ppPlan(of) {
+  const plan = of.plan;
+  const key = claveOferta(PAYPAL_ENV.value(), of);
   const ref = db().doc("admin/paypal");
   const saved = ((await ref.get()).data() || {});
-  if (saved[key]) return saved[key];
+  if (saved[key]) return { id: saved[key], key };
   let product = saved["product_" + PAYPAL_ENV.value()];
   if (!product) {
     product = (await pp("POST", "/v1/catalogs/products", { name: "Áurea", description: "Mentoría La Espiral de la Plenitud", type: "SERVICE", category: "SOFTWARE" })).id;
@@ -214,13 +254,12 @@ async function ppPlan(plan, price) {
   const anual = plan === "anual";
   const p = await pp("POST", "/v1/billing/plans", {
     product_id: product,
-    name: anual ? "Áurea anual" : "Áurea mensual",
-    billing_cycles: [{ frequency: { interval_unit: anual ? "YEAR" : "MONTH", interval_count: 1 }, tenure_type: "REGULAR", sequence: 1, total_cycles: 0,
-      pricing_scheme: { fixed_price: { value: price.toFixed(2), currency_code: "USD" } } }],
+    name: (anual ? "Áurea anual" : "Áurea mensual") + (of.dias > 0 ? " · prueba " + of.dias + " días" : "") + (of.desc != null ? " · descuento" : ""),
+    billing_cycles: ciclosPayPal(of),
     payment_preferences: { auto_bill_outstanding: true, payment_failure_threshold: 2 },
   });
   await ref.set({ [key]: p.id }, { merge: true });
-  return p.id;
+  return { id: p.id, key };
 }
 /* Lleva a subs/{uid} el estado real de una suscripción de PayPal. */
 async function ppSync(subId, uidEsperado) {
@@ -233,18 +272,27 @@ async function ppSync(subId, uidEsperado) {
   const ref = db().doc("subs/" + uid);
   const cur = (await ref.get()).data() || {};
   const precios = { ...DEF, ...((await db().doc("settings/app").get()).data() || {}) };
-  if (!planAceptado(plan, PAYPAL_ENV.value(), precios, cur.paypalSub === subId)) throw new Error("Plan de PayPal no vigente: " + plan);
+  if (!planAceptado(plan, PAYPAL_ENV.value(), precios, cur.paypalSub === subId, cur.ppOferta)) throw new Error("Plan de PayPal no vigente: " + plan);
+  const k = leerClave(plan);
   // Además, el precio real del plan en PayPal debe coincidir con el guardado
   const pl = await pp("GET", "/v1/billing/plans/" + encodeURIComponent(s.plan_id));
   const cyc = (pl.billing_cycles || []).find((c) => c.tenure_type === "REGULAR") || {};
   const real = Math.round(+(((cyc.pricing_scheme || {}).fixed_price || {}).value || 0) * 100);
-  if (real !== +plan.split("_")[2]) throw new Error("El precio del plan en PayPal no coincide: " + real);
+  if (real !== k.cents) throw new Error("El precio del plan en PayPal no coincide: " + real);
   const next = s.billing_info && s.billing_info.next_billing_time ? Date.parse(s.billing_info.next_billing_time) : 0;
   const activa = s.status === "ACTIVE";
   // Si la persona canceló, conserva el acceso hasta el fin del período que ya pagó
-  const fin = activa ? (next ? next + GRACIA : nuevoFin(0, plan.includes("_anual_") ? "anual" : "mensual")) : (cur.paypalSub === subId ? cur.currentPeriodEnd || 0 : 0);
-  const d = { provider: "paypal", paypalSub: subId, paypalStatus: s.status, plan: plan.includes("_anual_") ? "anual" : "mensual",
-    active: activa || fin > Date.now(), currentPeriodEnd: fin, autoRenew: activa, updatedAt: Date.now() };
+  const fin = activa ? (next ? next + GRACIA : nuevoFin(0, k.plan)) : (cur.paypalSub === subId ? cur.currentPeriodEnd || 0 : 0);
+  // Prueba con tarjeta: el plan tiene días sin cobro y PayPal aún no hizo ningún cobro
+  const lp = s.billing_info && s.billing_info.last_payment;
+  const pagado = !!(lp && lp.amount && +lp.amount.value > 0);
+  const enPrueba = k.dias > 0 && !pagado && (activa || fin > Date.now());
+  const d = { provider: "paypal", paypalSub: subId, paypalStatus: s.status, plan: k.plan,
+    active: activa || fin > Date.now(), currentPeriodEnd: fin, autoRenew: activa, enPrueba, updatedAt: Date.now() };
+  if (k.dias > 0 || k.descCents != null) d.pruebaUsada = true;
+  if (k.descCents != null && cur.paypalSub !== subId) d.promoCobros = Math.max(+cur.promoCobros || 0, k.ciclos);
+  // Durante la prueba, su fin es el día del primer cobro (lo usan las reglas de las cápsulas y el Mentor)
+  if (enPrueba) d.trialEnd = next || (cur.paypalSub === subId && cur.trialEnd) || fin;
   await ref.set(d, { merge: true });
   return { uid, ...d };
 }
@@ -257,9 +305,14 @@ exports.paypalPlan = onCall(
     if (!PAYPAL_CLIENT_ID.value()) throw new HttpsError("failed-precondition", "El pago con PayPal aún no está configurado.");
     const plan = req.data && req.data.plan === "mensual" ? "mensual" : "anual";
     const s = { ...DEF, ...((await db().doc("settings/app").get()).data() || {}) };
-    const price = plan === "anual" ? +s.priceA : +s.priceM;
+    const subRef = db().doc("subs/" + req.auth.uid);
+    const of = calcularOferta(plan, s, (await subRef.get()).data() || {}, Date.now());
+    if (!(of.precio > 0)) throw new HttpsError("failed-precondition", "El precio del plan no está configurado.");
     try {
-      return { clientId: PAYPAL_CLIENT_ID.value(), planId: await ppPlan(plan, price), uid: req.auth.uid };
+      const r = await ppPlan(of);
+      // La oferta preparada para esta persona: solo con ella se acepta su suscripción nueva
+      await subRef.set({ ppOferta: r.key, updatedAt: Date.now() }, { merge: true });
+      return { clientId: PAYPAL_CLIENT_ID.value(), planId: r.id, uid: req.auth.uid, oferta: of };
     } catch (e) {
       console.error("PayPal plan", e.status, JSON.stringify(e.paypal || e.message));
       throw new HttpsError("unavailable", "No pude preparar el pago con PayPal. Intenta de nuevo en unos minutos.");

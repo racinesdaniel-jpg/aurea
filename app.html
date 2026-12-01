@@ -968,6 +968,11 @@ body{background:var(--bg)}
 .pw-inc li::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E8C78' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/10px no-repeat}
 .pw-lbl{margin:4px 0 -6px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .pw-pay{display:grid;gap:10px}
+.pw-promo{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pw-promo input{flex:1;min-width:150px;font:inherit;font-size:.9rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);text-transform:uppercase}.pw-promo button{font:inherit;font-size:.85rem;font-weight:600;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--fg);cursor:pointer}
+.pw-promo-ok{margin:0;font-size:.84rem;color:var(--accent);font-weight:600}.pw-promo-link{font:inherit;font-size:.82rem;background:none;border:0;padding:0;color:var(--accent);cursor:pointer;text-decoration:underline;justify-self:start}
+.pw-dsc{display:block;color:var(--accent);font-weight:600;margin-top:2px}
+.pw-or{margin:6px 0 -4px;font-size:.76rem;color:var(--muted);text-align:center}
+.pr-list{display:grid;gap:8px;margin:0 0 16px}.pr-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:12px}.pr-row b{font-family:var(--f-mono,monospace);font-size:.85rem}.pr-row small{color:var(--muted);font-size:.78rem}.pr-row.off{opacity:.55}.pr-row .pr-b{display:flex;gap:6px}
 .pw-card{height:48px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;border:1.5px solid var(--fg);background:var(--fg);color:var(--surface);font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .pw-card:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 10px 22px -12px color-mix(in srgb,var(--fg) 70%,transparent)}.pw-card:disabled{opacity:.7;cursor:default}
 .pw-pph{font-style:normal;font-weight:700;font-size:.78rem;letter-spacing:-.01em;padding:.2em .7em;border-radius:999px;background:color-mix(in srgb,var(--surface) 16%,transparent);opacity:.9}
@@ -1271,7 +1276,7 @@ var ANIM_DEF={typeSpeed:100,qhPause:0.35,paraPause:1.2,spinSpeed:100};
 var ANIM_KEYS=['typeSpeed','qhPause','paraPause','spinSpeed'];
 function anim(){ var c=jget(CKEY,{}), r={}; ANIM_KEYS.forEach(function(k){ var v=+c[k]; r[k]=(c[k]!=null && v>=0 && isFinite(v))?v:ANIM_DEF[k]; }); if(!(r.typeSpeed>0)) r.typeSpeed=100; return r; }
 var AN=null; function animNow(){ return AN||(AN=anim()); }
-function cfg(){ var c=jget(CKEY,{}); return {trialDays:c.trialDays>0?c.trialDays:15, priceM:c.priceM>0?c.priceM:9.99, priceA:c.priceA>0?c.priceA:79, payIva:c.payIva!=null?+c.payIva:15, payPayphone:!!c.payPayphone, payPayphoneRec:!!c.payPayphoneRec, payPaypal:!!c.payPaypal, admin:c.admin||null}; }
+function cfg(){ var c=jget(CKEY,{}); return {trialDays:c.trialDays>0?c.trialDays:15, priceM:c.priceM>0?c.priceM:9.99, priceA:c.priceA>0?c.priceA:79, payIva:c.payIva!=null?+c.payIva:15, payPayphone:!!c.payPayphone, payPayphoneRec:!!c.payPayphoneRec, payPaypal:!!c.payPaypal, trialCard:!!c.trialCard, admin:c.admin||null}; }
 function fmtP(n){ n=+n; return (Math.round(n*100)%100?n.toFixed(2):String(Math.round(n))).replace('.',','); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
 /* Número seguro: los datos de otros usuarios (Administración) pueden traer cualquier cosa en lugar de un número */
@@ -1986,7 +1991,21 @@ function nextOpenDate(){ return new Date(routeStart()+(calWeek()+1)*WEEK_MS); }
 function fmtOpen(d){ var s=d.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'}); return s; }
 function currentWeek(){ var w=weeksDone(); return Math.min(w, calWeek(), S.route.length-1); }
 function trialEndOf(){ if(S._te!=null) return S._te; if(cloud()&&fbUser&&SUB&&SUB.trialEnd!=null&&S.reg&&mailKey(S.reg.email)===mailKey(fbUser.email)) return SUB.trialEnd; return null; }
-function trialLeft(){ var te=trialEndOf(); if(te!=null) return Math.max(0,Math.ceil((te-Date.now())/86400000));
+/* «Pedir tarjeta»: la cuenta nueva no tiene prueba hasta registrar su tarjeta (o canjear un código sin tarjeta) */
+function needCard(){ return cloud()&&!!fbUser&&cfg().trialCard&&!S.subscribed&&!S._te&&!(SUB&&typeof SUB.trialEnd==='number'); }
+function enPruebaTarjeta(){ return !!(SUB&&SUB.enPrueba&&SUB.paypalSub&&!S.subscribed); }
+function fmtFecha(ms){ return new Date(ms).toLocaleDateString(LOC,{day:'numeric',month:'long',year:'numeric'}); }
+function diasTxt(d){ return d%30===0&&d<=360?(d===30?LX('un mes','one month'):(LX(['','','dos','tres','cuatro','cinco','seis'][d/30]||String(d/30),['','','two','three','four','five','six'][d/30]||String(d/30))+LX(' meses',' months'))):d+LX(d===1?' día':' días',d===1?' day':' days'); }
+/* Lo que verá la persona antes de pagar (el servidor calcula la oferta definitiva con las mismas reglas) */
+function ofertaLocal(plan){ var c=cfg(), sub=SUB||{}, pr=sub.promo||null, now=Date.now(), precio=plan==='anual'?+c.priceA:+c.priceM, dias=0, desc=null, ciclos=0;
+  if(typeof sub.trialEnd==='number'&&sub.trialEnd>now) dias=Math.ceil((sub.trialEnd-now)/864e5);
+  else if(!sub.pruebaUsada&&pr&&pr.tipo==='prueba'&&!pr.sinTarjeta) dias=Math.round(+pr.dias);
+  else if(!sub.pruebaUsada&&c.trialCard&&sub.trialEnd==null) dias=Math.round(+c.trialDays||30);
+  if(pr&&pr.tipo==='descuento'){ var h=+sub.promoCobros||0; ciclos=Math.round(+pr.ciclos||0); if(!ciclos||h<ciclos){ desc=Math.round(precio*(100-pr.pct))/100; if(ciclos) ciclos-=h; } else ciclos=0; }
+  return {precio:precio,dias:Math.max(0,Math.min(365,dias)),desc:desc,ciclos:ciclos}; }
+function cap1(t){ t=String(t); return t.charAt(0).toUpperCase()+t.slice(1); }
+function promoTxt(pr){ if(!pr) return ''; return pr.tipo==='prueba'?LX('Código '+pr.codigo+': '+diasTxt(pr.dias)+' de prueba.','Code '+pr.codigo+': '+diasTxt(pr.dias)+' of trial.'):LX('Código '+pr.codigo+': '+pr.pct+'% de descuento'+(pr.ciclos?(pr.ciclos===1?' en tu primer cobro.':' en tus primeros '+pr.ciclos+' cobros.'):' en todos tus cobros.'),'Code '+pr.codigo+': '+pr.pct+'% off'+(pr.ciclos?(pr.ciclos===1?' your first charge.':' your first '+pr.ciclos+' charges.'):' every charge.')); }
+function trialLeft(){ if(needCard()) return 0; var te=trialEndOf(); if(te!=null) return Math.max(0,Math.ceil((te-Date.now())/86400000));
   var days=Math.floor((Date.now()-S.reg.registeredAt)/86400000)+S.dayOffset; return Math.max(0,cfg().trialDays-days); }
 function locked(){ return !S.subscribed && trialLeft()<=0; }
 
@@ -2012,9 +2031,9 @@ function renderApp(t){
   var el=document.createElement('div'); el.className='app';
   el.innerHTML='<aside class="side"><div class="brand">'+wordmark(40,true)+'</div><nav class="snav" aria-label="'+LX('Secciones','Sections')+'">'+nav('snav-b')+'</nav>'+
       '<div class="side-lv"><div class="slv-top"><span>'+LX('Nivel ','Level ')+L.n+'</span><b>'+esc(L.name)+'</b></div><div class="slv-bar"><i style="width:'+lp+'%"></i></div><small>'+(N?LX('Siguiente: ','Next: ')+esc(N.name)+' · '+(N.w-w)+' '+((N.w-w)===1?LX('vuelta','turn'):LX('vueltas','turns')):LX('Nivel máximo alcanzado','Highest level reached'))+'</small></div>'+
-      '<button type="button" class="side-trial" id="sideSub">'+(S.subscribed?LX('Suscripción activa<small>Ver mi plan</small>','Active subscription<small>See my plan</small>'):(left>0?LX('Periodo de prueba · ','Trial · ')+left+' '+(left===1?LX('día','day'):LX('días','days')):LX('Periodo de prueba terminado','Trial ended'))+'<small>'+LX('Ver planes','See plans')+'</small>')+'</button></aside>'+
+      '<button type="button" class="side-trial" id="sideSub">'+(S.subscribed?LX('Suscripción activa<small>Ver mi plan</small>','Active subscription<small>See my plan</small>'):(needCard()?LX('Activa tu prueba','Start your trial'):left>0?LX('Periodo de prueba · ','Trial · ')+left+' '+(left===1?LX('día','day'):LX('días','days')):LX('Periodo de prueba terminado','Trial ended'))+'<small>'+LX('Ver planes','See plans')+'</small>')+'</button></aside>'+
     '<div class="shell"><header class="topbar gutter"><div class="brand tb-brand">'+wordmark(32)+'</div><span class="tb-date">'+esc(today.charAt(0).toUpperCase()+today.slice(1))+'</span>'+
-      '<div class="chips"><span class="chip pts"><i></i>'+points()+' pts</span><button type="button" class="chip tb-trial" id="chipSub">'+(S.subscribed?LX('Activa','Active'):(left>0?left+LX(left===1?' día de prueba':' días de prueba',left===1?' trial day':' trial days'):LX('Prueba terminada','Trial ended')))+'</button></div>'+
+      '<div class="chips"><span class="chip pts"><i></i>'+points()+' pts</span><button type="button" class="chip tb-trial" id="chipSub">'+(S.subscribed?LX('Activa','Active'):(needCard()?LX('Activar prueba','Start trial'):left>0?left+LX(left===1?' día de prueba':' días de prueba',left===1?' trial day':' trial days'):LX('Prueba terminada','Trial ended')))+'</button></div>'+
       '<div class="tb-r">'+langPick()+'<div class="umenu"><button type="button" class="ubtn" id="ubtn" aria-haspopup="menu" aria-expanded="false"><span class="avatar" aria-hidden="true">'+esc((S.reg.name||'?').charAt(0).toUpperCase())+'</span><span class="uname">'+esc(tc(S.reg.name))+'</span><svg class="uchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>'+
       '<div class="udrop" id="udrop" role="menu" hidden><div class="ud-h"><span class="avatar" aria-hidden="true">'+esc((S.reg.name||'?').charAt(0).toUpperCase())+'</span><div><b>'+esc(tc(S.reg.name))+'</b><small>'+esc(S.reg.email)+'</small></div></div>'+
       '<button type="button" role="menuitem" data-u="perfil">'+uIc('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0')+LX('Mi perfil','My profile')+'</button>'+
@@ -2430,14 +2449,16 @@ function viewProfile(main){
     '</div>'+
     '<section class="pcard psub"><div><h2>'+LX('Suscripción','Subscription')+'</h2>'+
       (S.subscribed?'<p><span class="pstat ok">'+LX('Activa','Active')+'</span> '+(S.plan==='anual'?LX('Plan anual · $'+fmtP(cfg().priceA)+' USD al año','Annual plan · $'+fmtP(cfg().priceA)+' USD a year'):LX('Plan mensual · $'+fmtP(cfg().priceM)+' USD al mes','Monthly plan · $'+fmtP(cfg().priceM)+' USD a month'))+'</p>'+(subEnd()?'<p class="note">'+(SUB&&SUB.autoRenew?LX('Se renueva sola el '+subEnd()+'.','Renews automatically on '+subEnd()+'.')+' <button type="button" class="pd-ed" id="subCancel">'+LX('Cancelar renovación','Cancel renewal')+'</button>':(SUB&&SUB.provider==='payphone'?LX('Pagado con Payphone. Vigente hasta el '+subEnd()+'. Este pago no se renueva solo: cuando se acerque la fecha, renuévalo aquí mismo.','Paid with Payphone. Valid until '+subEnd()+'. This payment does not renew on its own: when the date gets close, renew it right here.')+' <button type="button" class="pd-ed" id="subRenew">'+LX('Renovar ahora','Renew now')+'</button>':LX('Vigente hasta el '+subEnd()+'. La renovación automática está cancelada.','Valid until '+subEnd()+'. Automatic renewal is cancelled.')+' <button type="button" class="pd-ed" id="subRenew">'+LX('Volver a suscribirme','Subscribe again')+'</button>'))+'</p>':'')
-        :'<p><span class="pstat">'+LX('Periodo de prueba','Trial period')+'</span> '+LX('Te '+(left===1?'queda 1 día':'quedan '+left+' días')+' de prueba.',(left===1?'1 day':left+' days')+' of trial left.')+'</p><div class="ptrial"><i style="width:'+Math.round((cfg().trialDays-left)/cfg().trialDays*100)+'%"></i></div>')+
-      '</div>'+(S.subscribed?'':'<button class="btn btn-primary" id="seePlans" type="button">'+LX('Ver planes','See plans')+'</button>')+'</section>'+
+        :(needCard()?'<p><span class="pstat">'+LX('Prueba sin activar','Trial not started')+'</span> '+LX('Registra tu tarjeta para activar tu periodo de prueba. Hoy no se cobra nada.','Add your card to start your trial. Nothing is charged today.')+'</p>':'<p><span class="pstat">'+LX('Periodo de prueba','Trial period')+'</span> '+LX('Te '+(left===1?'queda 1 día':'quedan '+left+' días')+' de prueba.',(left===1?'1 day':left+' days')+' of trial left.')+'</p><div class="ptrial"><i style="width:'+Math.max(0,Math.min(100,Math.round((cfg().trialDays-left)/cfg().trialDays*100)))+'%"></i></div>'+
+        (enPruebaTarjeta()&&SUB.trialEnd?'<p class="note">'+(SUB.autoRenew?LX('Tu tarjeta está registrada con PayPal ('+(S.plan==='anual'?'plan anual':'plan mensual')+'). El primer cobro será el '+fmtFecha(SUB.trialEnd)+'.','Your card is registered with PayPal ('+(S.plan==='anual'?'annual plan':'monthly plan')+'). The first charge will be on '+fmtFecha(SUB.trialEnd)+'.')+' <button type="button" class="pd-ed" id="subCancel">'+LX('Cancelar antes del cobro','Cancel before the charge')+'</button>':LX('Cancelaste tu suscripción: no se hará ningún cobro. Tu prueba sigue hasta el '+fmtFecha(SUB.trialEnd)+'.','You cancelled your subscription: no charge will be made. Your trial continues until '+fmtFecha(SUB.trialEnd)+'.'))+'</p>':'')))+
+      '</div>'+(S.subscribed||(enPruebaTarjeta()&&SUB.autoRenew)?'':'<button class="btn btn-primary" id="seePlans" type="button">'+(needCard()?LX('Activar mi prueba','Start my trial'):LX('Ver planes','See plans'))+'</button>')+'</section>'+
     '<div class="plogout"><button type="button" id="chpw">'+LX('Cambiar contraseña','Change password')+'</button></div>';
   wireLang(main);
   var sp=main.querySelector('#seePlans'); if(sp) sp.onclick=paywall;
   var sr=main.querySelector('#subRenew'); if(sr) sr.onclick=paywall;
-  var sc=main.querySelector('#subCancel'); if(sc) sc.onclick=function(){ askOk(LX('Cancelar renovación','Cancel renewal'),LX('Tu suscripción ya no se renovará sola. Conservas tu acceso hasta el '+subEnd()+'.','Your subscription will no longer renew on its own. You keep your access until '+subEnd()+'.'),LX('Sí, cancelar','Yes, cancel'),function(){
-    sc.disabled=true; fnCall('subCancel').then(loadSub).then(function(){ toast(LX('Renovación cancelada. Tu acceso sigue hasta el '+subEnd()+'.','Renewal cancelled. Your access continues until '+subEnd()+'.')); renderApp('perfil'); })
+  var sc=main.querySelector('#subCancel'); if(sc) sc.onclick=function(){ var tp=enPruebaTarjeta(), fe=tp&&SUB.trialEnd?fmtFecha(SUB.trialEnd):subEnd();
+  askOk(tp?LX('Cancelar antes del cobro','Cancel before the charge'):LX('Cancelar renovación','Cancel renewal'),tp?LX('No se hará ningún cobro a tu tarjeta. Conservas tu prueba hasta el '+fe+'.','No charge will be made to your card. You keep your trial until '+fe+'.'):LX('Tu suscripción ya no se renovará sola. Conservas tu acceso hasta el '+fe+'.','Your subscription will no longer renew on its own. You keep your access until '+fe+'.'),LX('Sí, cancelar','Yes, cancel'),function(){
+    sc.disabled=true; fnCall('subCancel').then(loadSub).then(function(){ toast(tp?LX('Suscripción cancelada. No se hará ningún cobro.','Subscription cancelled. No charge will be made.'):LX('Renovación cancelada. Tu acceso sigue hasta el '+subEnd()+'.','Renewal cancelled. Your access continues until '+subEnd()+'.')); renderApp('perfil'); })
       .catch(function(e){ sc.disabled=false; toast(LANG==='en'?'I could not cancel right now. Please try again.':((e&&e.message)||'No pude cancelar ahora. Intenta de nuevo.')); }); }); };
   main.querySelector('#chpw').onclick=changePw; main.querySelector('#pdEdit').onclick=editProfile;
 }
@@ -2872,32 +2893,57 @@ function toast(msg){ var t=document.createElement('div'); t.className='toast'; t
 function pwSave(){ var m=+cfg().priceM, a=+cfg().priceA; return m>0&&a>0?Math.max(0,Math.round((1-a/(m*12))*100)):0; }
 /* Aviso explícito de cobro recurrente (Payphone Suscripciones / PayPal): monto, frecuencia y cómo cancelar */
 function pwRecTxt(){ var c=cfg(), rp=c.payPaypal, rc=c.payPayphone&&c.payPayphoneRec; if(!rp&&!rc) return '';
-  var an=S.plan!=='mensual', amt='$'+fmtP(an?c.priceA:c.priceM)+' USD', both=rp&&rc;
+  var an=S.plan!=='mensual', of=ofertaLocal(an?'anual':'mensual'), both=rp&&rc, cada=an?LX(' cada año',' every year'):LX(' cada mes',' every month');
   var via=both?'':(rp?LX(' con PayPal',' with PayPal'):LX(' con tarjeta',' with a card'));
-  return LX('<b>Cobro recurrente.</b> Al suscribirte'+via+' aceptas un cobro automático de <b>'+amt+(an?' cada año':' cada mes')+'</b>, IVA incluido, hasta que canceles. Puedes cancelar cuando quieras desde Mi perfil → Suscripción o escribiendo a <a href="mailto:info@aureamentor.com">info@aureamentor.com</a>.',
-    '<b>Recurring charge.</b> By subscribing'+via+' you accept an automatic charge of <b>'+amt+(an?' every year':' every month')+'</b>, VAT included, until you cancel. You can cancel anytime from My profile → Subscription or by writing to <a href="mailto:info@aureamentor.com">info@aureamentor.com</a>.'); }
+  var amt='<b>$'+fmtP(of.desc!=null?of.desc:of.precio)+' USD'+cada+'</b>';
+  if(of.desc!=null&&of.ciclos) amt=LX('<b>$'+fmtP(of.desc)+' USD</b> en '+(of.ciclos===1?'el primer cobro':'los primeros '+of.ciclos+' cobros')+' y luego <b>$'+fmtP(of.precio)+' USD'+cada+'</b>','<b>$'+fmtP(of.desc)+' USD</b> for '+(of.ciclos===1?'the first charge':'the first '+of.ciclos+' charges')+', then <b>$'+fmtP(of.precio)+' USD'+cada+'</b>');
+  var cancel=LX('Puedes cancelar cuando quieras desde Mi perfil → Suscripción o escribiendo a <a href="mailto:info@aureamentor.com">info@aureamentor.com</a>.','You can cancel anytime from My profile → Subscription or by writing to <a href="mailto:info@aureamentor.com">info@aureamentor.com</a>.');
+  if(of.dias>0){ var f=fmtFecha(Date.now()+of.dias*864e5);
+    return LX('<b>Hoy no se cobra nada.</b> Tu prueba dura '+diasTxt(of.dias)+'. Desde el <b>'+f+'</b> se cobra automáticamente'+via+' '+amt+', IVA incluido, hasta que canceles. Si cancelas antes de esa fecha, no se hace ningún cargo. ',
+      '<b>Nothing is charged today.</b> Your trial lasts '+diasTxt(of.dias)+'. From <b>'+f+'</b> you will be charged automatically'+via+' '+amt+', VAT included, until you cancel. If you cancel before that date, there is no charge. ')+cancel; }
+  return LX('<b>Cobro recurrente.</b> Al suscribirte'+via+' aceptas un cobro automático de '+amt+', IVA incluido, hasta que canceles. ','<b>Recurring charge.</b> By subscribing'+via+' you accept an automatic charge of '+amt+', VAT included, until you cancel. ')+cancel; }
+function pwPromoHtml(){ var pr=SUB&&SUB.promo; if(!cloud()) return '';
+  if(pr) return '<p class="pw-promo-ok" role="status">'+esc(promoTxt(pr))+'</p>';
+  return '<button type="button" class="pw-promo-link" id="pwCodeBtn">'+LX('¿Tienes un código promocional?','Have a promo code?')+'</button><form class="pw-promo" id="pwCode" hidden novalidate><input id="pwCodeIn" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="'+LX('Escribe tu código','Enter your code')+'" aria-label="'+LX('Código promocional','Promo code')+'"><button type="submit">'+LX('Aplicar','Apply')+'</button></form>'; }
 function paywall(){
   if(document.querySelector('.ov.pay')) return;
-  var n=S.reg.name, ended=trialLeft()<=0;
+  var n=S.reg.name, act=needCard(), ended=!act&&trialLeft()<=0, c=cfg();
+  function pr(plan){ var o=ofertaLocal(plan); return o.desc!=null?'<small class="pw-dsc">'+LX('Con tu código: $'+fmtP(o.desc)+(o.ciclos?(o.ciclos===1?' el primer cobro':' los primeros '+o.ciclos+' cobros'):''),'With your code: $'+fmtP(o.desc)+(o.ciclos?(o.ciclos===1?' the first charge':' the first '+o.ciclos+' charges'):''))+'</small>':''; }
+  var of0=ofertaLocal(S.plan==='mensual'?'mensual':'anual');
   var ov=document.createElement('div'); ov.className='ov pay gutter';
-  ov.innerHTML='<article class="sheet" role="dialog" aria-modal="true" aria-label="'+LX('Suscripción','Subscription')+'">'+(ended?'':'<button class="close" type="button" aria-label="'+LX('Cerrar','Close')+'">✕</button>')+
-    '<header class="pw-h"><div class="pw-orb">'+logo(26)+'</div><div><p class="eyebrow">'+LX('Tu suscripción','Your subscription')+'</p><h2 class="pw-t">'+(ended?LX('Continúa tu ruta','Continue your path'):LX('Elige tu plan','Choose your plan'))+'</h2></div></header><p class="paytext pw-msg" id="pt"></p>'+
+  ov.innerHTML='<article class="sheet" role="dialog" aria-modal="true" aria-label="'+LX('Suscripción','Subscription')+'">'+(ended||act?'':'<button class="close" type="button" aria-label="'+LX('Cerrar','Close')+'">✕</button>')+
+    '<header class="pw-h"><div class="pw-orb">'+logo(26)+'</div><div><p class="eyebrow">'+(act?LX('Tu periodo de prueba','Your trial'):LX('Tu suscripción','Your subscription'))+'</p><h2 class="pw-t">'+(act?LX('Activa tu prueba','Start your trial'):(ended?LX('Continúa tu ruta','Continue your path'):LX('Elige tu plan','Choose your plan')))+'</h2></div></header><p class="paytext pw-msg" id="pt"></p>'+
     '<div class="plans pw-plans" role="radiogroup" aria-label="Plan">'+
-      '<button type="button" class="plan" role="radio" data-p="mensual" aria-pressed="'+(S.plan==='mensual')+'"><span class="pw-dot" aria-hidden="true"></span><span class="mono">'+LX('Mensual','Monthly')+'</span><b>$'+fmtP(cfg().priceM)+'</b><small>'+LX('USD al mes','USD a month')+'</small></button>'+
-      '<button type="button" class="plan" role="radio" data-p="anual" aria-pressed="'+(S.plan!=='mensual')+'"><span class="pw-dot" aria-hidden="true"></span><span class="mono">'+LX('Anual','Annual')+(pwSave()>0?' <em class="pw-save">'+LX('Ahorras ','Save ')+pwSave()+'%</em>':'')+'</span><b>$'+fmtP(cfg().priceA)+'</b><small>'+LX('USD al año · $','USD a year · $')+fmtP(Math.round(cfg().priceA/12*100)/100)+LX(' al mes',' a month')+'</small></button></div>'+
-    '<ul class="pw-inc"><li>'+LX('Tu ruta completa de cápsulas','Your complete path of capsules')+'</li><li>'+LX('Áurea Mentor y tu diario','Áurea Mentor and your journal')+'</li><li>'+LX('Cancelas cuando quieras','Cancel anytime')+'</li></ul>'+
+      '<button type="button" class="plan" role="radio" data-p="mensual" aria-pressed="'+(S.plan==='mensual')+'"><span class="pw-dot" aria-hidden="true"></span><span class="mono">'+LX('Mensual','Monthly')+'</span><b>$'+fmtP(c.priceM)+'</b><small>'+LX('USD al mes','USD a month')+'</small>'+pr('mensual')+'</button>'+
+      '<button type="button" class="plan" role="radio" data-p="anual" aria-pressed="'+(S.plan!=='mensual')+'"><span class="pw-dot" aria-hidden="true"></span><span class="mono">'+LX('Anual','Annual')+(pwSave()>0?' <em class="pw-save">'+LX('Ahorras ','Save ')+pwSave()+'%</em>':'')+'</span><b>$'+fmtP(c.priceA)+'</b><small>'+LX('USD al año · $','USD a year · $')+fmtP(Math.round(c.priceA/12*100)/100)+LX(' al mes',' a month')+'</small>'+pr('anual')+'</button></div>'+
+    '<ul class="pw-inc">'+(of0.dias>0?'<li>'+cap1(LX(diasTxt(of0.dias)+' de prueba: hoy no se cobra nada',diasTxt(of0.dias)+' of trial: nothing is charged today'))+'</li>':'')+'<li>'+LX('Tu ruta completa de cápsulas','Your complete path of capsules')+'</li><li>'+LX('Áurea Mentor y tu diario','Áurea Mentor and your journal')+'</li><li>'+LX('Cancelas cuando quieras','Cancel anytime')+'</li></ul>'+
+    pwPromoHtml()+
     (!cloud()?'<button class="btn btn-primary big-cta" id="sub" type="button">'+LX('Suscribirme con tarjeta','Subscribe with card')+'</button>':
-      (cfg().payPayphone||cfg().payPaypal?'<p class="pw-lbl">'+LX('Forma de pago','Payment method')+'</p><div class="pw-pay">':'')+
-      (cfg().payPayphone?'<button class="pw-card" id="sub" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg><span>'+LX('Tarjeta de crédito o débito','Credit or debit card')+'</span><i class="pw-pph">payphone</i></button>':'')+
-      (cfg().payPaypal?'<div id="ppBtn" class="pp-box"><span class="pp-wait">'+LX('Cargando PayPal…','Loading PayPal…')+'</span></div>':'')+
-      (cfg().payPayphone||cfg().payPaypal?'</div>'+(pwRecTxt()?'<p class="pw-rec" id="pwRec" role="note">'+pwRecTxt()+'</p>':'')+'<p class="pw-fine"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>'+LX('Pago seguro. Áurea no ve ni guarda los datos de tu tarjeta.','Secure payment. Áurea never sees or stores your card details.')+(cfg().payPayphone&&!cfg().payPayphoneRec?LX(' Con tarjeta pagas solo el periodo elegido, sin renovación automática.',' With a card you pay only for the chosen period, with no automatic renewal.'):'')+' <a href="terminos.html#'+LX('cobros-recurrentes','recurring-charges')+'" target="_blank" rel="noopener">'+LX('Términos y cobros recurrentes','Terms and recurring charges')+'</a></span></p>':'<p class="note">'+LX('Muy pronto podrás suscribirte aquí con tarjeta o PayPal.','Very soon you will be able to subscribe here with a card or PayPal.')+'</p>')+
-      '<p class="note err" id="payErr" hidden></p>')+'</article>';
+      (c.payPayphone||c.payPaypal?'<p class="pw-lbl">'+(act?LX('Registra tu tarjeta','Add your card'):LX('Forma de pago','Payment method'))+'</p><div class="pw-pay">':'')+
+      (c.payPaypal?'<div id="ppBtn" class="pp-box"><span class="pp-wait">'+LX('Cargando PayPal…','Loading PayPal…')+'</span></div>':'')+
+      (c.payPayphone?(c.payPaypal&&of0.dias>0&&!c.payPayphoneRec?'<p class="pw-or">'+LX('O paga hoy tu primer periodo con tarjeta (sin periodo de prueba):','Or pay your first period today by card (no trial):')+'</p>':'')+'<button class="pw-card" id="sub" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg><span>'+LX('Tarjeta de crédito o débito','Credit or debit card')+'</span><i class="pw-pph">payphone</i></button>':'')+
+      (c.payPayphone||c.payPaypal?'</div>'+(pwRecTxt()?'<p class="pw-rec" id="pwRec" role="note">'+pwRecTxt()+'</p>':'')+'<p class="pw-fine"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>'+LX('Pago seguro. Áurea no ve ni guarda los datos de tu tarjeta.','Secure payment. Áurea never sees or stores your card details.')+(c.payPaypal&&of0.dias>0?LX(' Con PayPal puedes usar tu tarjeta de crédito o débito, aunque no tengas cuenta de PayPal.',' With PayPal you can use your credit or debit card, even without a PayPal account.'):'')+(c.payPayphone&&!c.payPayphoneRec?LX(' Con Payphone pagas solo el periodo elegido, sin renovación automática.',' With Payphone you pay only for the chosen period, with no automatic renewal.'):'')+' <a href="terminos.html#'+LX('cobros-recurrentes','recurring-charges')+'" target="_blank" rel="noopener">'+LX('Términos y cobros recurrentes','Terms and recurring charges')+'</a></span></p>':'<p class="note">'+LX('Muy pronto podrás suscribirte aquí con tarjeta o PayPal.','Very soon you will be able to subscribe here with a card or PayPal.')+'</p>')+
+      '<p class="note err" id="payErr" hidden></p>')+
+    (act?'<p class="pw-fine" style="justify-content:center"><button type="button" class="pw-promo-link" id="pwOut">'+LX('Cerrar sesión','Sign out')+'</button></p>':'')+'</article>';
   document.body.appendChild(ov); document.body.style.overflow='hidden';
-  
-  var cl=ov.querySelector('.close'); if(cl) cl.onclick=function(){ ov.remove(); document.body.style.overflow=''; };
-  ov.querySelectorAll('.plan').forEach(function(b){ b.onclick=function(){ S.plan=b.dataset.p; save(); ov.querySelectorAll('.plan').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));}); var pr=ov.querySelector('#pwRec'); if(pr) pr.innerHTML=pwRecTxt(); }; });
+  function cerrar(){ ov.remove(); document.body.style.overflow=''; }
+  var cl=ov.querySelector('.close'); if(cl) cl.onclick=cerrar;
+  var po=ov.querySelector('#pwOut'); if(po) po.onclick=function(){ cerrar(); logout(); };
+  ov.querySelectorAll('.plan').forEach(function(b){ b.onclick=function(){ S.plan=b.dataset.p; save(); ov.querySelectorAll('.plan').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));}); var pr0=ov.querySelector('#pwRec'); if(pr0) pr0.innerHTML=pwRecTxt(); }; });
+  /* Código promocional: lo valida y lo guarda el servidor */
+  var cb=ov.querySelector('#pwCodeBtn'), cf=ov.querySelector('#pwCode');
+  if(cb) cb.onclick=function(){ cb.hidden=true; cf.hidden=false; cf.querySelector('input').focus(); };
+  if(cf) cf.onsubmit=function(e){ e.preventDefault(); var inp=cf.querySelector('input'), bt=cf.querySelector('button'), er=ov.querySelector('#payErr'), v=inp.value.trim();
+    if(v.length<3){ inp.focus(); return; }
+    bt.disabled=true; er.hidden=true;
+    fnCall('canjearCodigo',{codigo:v,lang:LANG}).then(function(r){ return loadSub().then(function(){ return r; }); }).then(function(r){
+      cerrar(); var p=r&&r.promo;
+      if(!locked()&&!needCard()&&p&&p.tipo==='prueba'&&p.sinTarjeta){ renderApp(); toast(LX('Código aplicado. Tu prueba está activa: ','Code applied. Your trial is active: ')+trialLeft()+LX(' días.',' days.')); return; }
+      paywall(); toast(LX('Código aplicado.','Code applied.'));
+    }).catch(function(e2){ bt.disabled=false; er.textContent=(e2&&e2.message)||LX('No pude aplicar el código.','I could not apply the code.'); er.hidden=false; }); };
   var ppb=ov.querySelector('#ppBtn');
-  if(ppb) paypalMount(ppb,ov.querySelector('#payErr'),function(){ ov.remove(); document.body.style.overflow=''; renderApp(); toast(LX('Suscripción activa con PayPal. Tu ruta continúa.','Subscription active with PayPal. Your path continues.')); });
+  if(ppb) paypalMount(ppb,ov.querySelector('#payErr'),function(){ cerrar(); renderApp();
+    toast(SUB&&SUB.enPrueba&&SUB.trialEnd?LX('Tu prueba está activa. El primer cobro será el '+fmtFecha(SUB.trialEnd)+'.','Your trial is active. The first charge will be on '+fmtFecha(SUB.trialEnd)+'.'):LX('Suscripción activa con PayPal. Tu ruta continúa.','Subscription active with PayPal. Your path continues.')); });
   var sb=ov.querySelector('#sub'); if(sb) sb.onclick=function(){
     if(!cloud()||!fbUser){ var pe0=ov.querySelector('#payErr'); if(pe0){ pe0.textContent=LX('Sin conexión. Revisa tu internet e inténtalo de nuevo.','No connection. Check your internet and try again.'); pe0.hidden=false; } return; }
     var b=this, er=ov.querySelector('#payErr'); b._h=b.innerHTML; b.disabled=true; b.innerHTML='<span>'+LX('Abriendo el pago seguro…','Opening the secure payment…')+'</span>'; er.hidden=true;
@@ -2905,7 +2951,8 @@ function paywall(){
       .catch(function(e){ b.disabled=false; b.innerHTML=b._h; er.textContent=LANG==='en'?'I could not open the payment. Please try again.':((e&&e.message)||'No pude abrir el pago. Intenta de nuevo.'); er.hidden=false; });
   };
   
-  var msg= ended ? LX(n+', tu periodo de prueba ha terminado. Completaste '+doneCount()+' cápsulas y llegaste al nivel '+level().name+'. Para continuar tu ruta, elige tu plan.',n+', your trial has ended. You completed '+doneCount()+' capsules and reached the '+level().name+' level. To continue your path, choose your plan.') : LX(n+', estos son los planes para continuar tu ruta cuando termine tu periodo de prueba.',n+', these are the plans to continue your path when your trial ends.');
+  var msg= act ? LX(n+', tu ruta está lista. Elige tu plan y registra tu tarjeta para activar '+diasTxt(of0.dias)+' de prueba. Hoy no se cobra nada y puedes cancelar antes de que termine.',n+', your path is ready. Choose your plan and add your card to start your trial of '+diasTxt(of0.dias)+'. Nothing is charged today and you can cancel before it ends.')
+    : ended ? LX(n+', tu periodo de prueba ha terminado. Completaste '+doneCount()+' cápsulas y llegaste al nivel '+level().name+'. Para continuar tu ruta, elige tu plan.',n+', your trial has ended. You completed '+doneCount()+' capsules and reached the '+level().name+' level. To continue your path, choose your plan.') : LX(n+', estos son los planes para continuar tu ruta cuando termine tu periodo de prueba.',n+', these are the plans to continue your path when your trial ends.');
   typeText(ov.querySelector('#pt'), up(msg), 22);
 }
 
@@ -2993,7 +3040,7 @@ function deleteAccount(){
   });
 }
 function wireUserMenu(el){
-  ['#sideSub','#chipSub'].forEach(function(q){ var x=el.querySelector(q); if(x) x.onclick=function(){ if(S.subscribed){ renderApp('perfil'); window.scrollTo(0,0); } else paywall(); }; });
+  ['#sideSub','#chipSub'].forEach(function(q){ var x=el.querySelector(q); if(x) x.onclick=function(){ if(S.subscribed||enPruebaTarjeta()){ renderApp('perfil'); window.scrollTo(0,0); } else paywall(); }; });
   var b=el.querySelector('#ubtn'), d=el.querySelector('#udrop');
   function set(open){ d.hidden=!open; b.setAttribute('aria-expanded',String(open)); if(open){ document.addEventListener('mousedown',out); document.addEventListener('keydown',esck); } else { document.removeEventListener('mousedown',out); document.removeEventListener('keydown',esck); } }
   function out(e){ if(!el.querySelector('.umenu').contains(e.target)) set(false); }
@@ -3066,7 +3113,7 @@ function admAppSheet(){
   });
 }
 function withUser(u,fn){ var old=S; S=u; try{ return fn(); } finally{ S=old; } }
-function uStatus(u){ return withUser(u,function(){ if(S.subscribed) return ['sub','Suscrito']; if(!S.reg.registeredAt) return ['', 'Sin terminar']; return trialLeft()>0?['trial','Prueba · '+trialLeft()+' d']:['end','Prueba terminada']; }); }
+function uStatus(u){ return withUser(u,function(){ if(S.subscribed) return ['sub','Suscrito']; if(S._sinTarjeta) return ['end','Sin tarjeta']; if(!S.reg.registeredAt) return ['', 'Sin terminar']; return trialLeft()>0?['trial','Prueba · '+trialLeft()+' d']:['end','Prueba terminada']; }); }
 function uList(){ var u=users(); return Object.keys(u).map(function(k){return u[k];}).filter(function(x){ return x&&x.reg; }).sort(function(a,b){ return (b.reg.registeredAt||0)-(a.reg.registeredAt||0); }); }
 function fdate(t){ return t?new Date(t).toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'}):'—'; }
 var capsSync=false;
@@ -3850,10 +3897,11 @@ function admConfig(m){
       '<div class="ia-sw"><input type="checkbox" id="cf-pph"'+(c.payPayphone?' checked':'')+'><label for="cf-pph">Pago con tarjeta por Payphone (Ecuador)</label></div>'+
       '<div class="ia-sw"><input type="checkbox" id="cf-pphr"'+(c.payPayphoneRec?' checked':'')+'><label for="cf-pphr">Payphone con cobro recurrente (actívalo solo cuando Payphone apruebe Suscripciones)</label></div>'+
       '<div class="ia-sw"><input type="checkbox" id="cf-ppl"'+(c.payPaypal?' checked':'')+'><label for="cf-ppl">Pago con PayPal (otros países)</label></div>'+
-      '<p class="m-note">Los días de prueba se aplican a todos los usuarios, también a los que ya están en su periodo de prueba. Los precios se muestran en la pantalla de suscripción y se cobran con IVA incluido; si no cobras IVA, pon 0. Confírmalo con tu contador.</p><p class="err" id="cf1e"></p><div class="m-act"><button class="btn btn-primary" type="submit">Guardar configuración</button></div></form></section>'+
-    '<section class="pcard"><h2>Acceso de administrador</h2><form class="login mform" id="cf2" novalidate>'+fld('cf-am','Correo',c.admin?c.admin.email:'','email','maxlength="80" autocomplete="username"')+pwFld('cf-ac','Contraseña actual','current-password')+pwFld('cf-an','Contraseña nueva (opcional)','new-password')+
+      '<div class="ia-sw"><input type="checkbox" id="cf-card"'+(c.trialCard?' checked':'')+'><label for="cf-card">Pedir tarjeta para empezar la prueba: hoy no se cobra nada y el primer cobro llega al terminar los días de prueba (se registra con PayPal, que acepta tarjetas aunque no se tenga cuenta)</label></div>'+
+      '<p class="m-note">Los días de prueba se aplican a todos los usuarios, también a los que ya están en su periodo de prueba. Con «Pedir tarjeta», las cuentas que ya tenían su prueba la conservan. Los precios se muestran en la pantalla de suscripción y se cobran con IVA incluido; si no cobras IVA, pon 0. Confírmalo con tu contador.</p><p class="err" id="cf1e"></p><div class="m-act"><button class="btn btn-primary" type="submit">Guardar configuración</button></div></form></section>'+
+    '<section class="pcard" id="cfPromo"></section><section class="pcard"><h2>Acceso de administrador</h2><form class="login mform" id="cf2" novalidate>'+fld('cf-am','Correo',c.admin?c.admin.email:'','email','maxlength="80" autocomplete="username"')+pwFld('cf-ac','Contraseña actual','current-password')+pwFld('cf-an','Contraseña nueva (opcional)','new-password')+
       '<p class="err" id="cf2e"></p><div class="m-act"><button class="btn btn-primary" type="submit">Actualizar acceso</button></div></form></section></div>';
-  wireEyes(m);
+  wireEyes(m); admPromos(m.querySelector('#cfPromo'));
   function num(v){ return parseFloat(String(v).replace(/\s/g,'').replace(',','.')); }
   m.querySelector('#cf1').onsubmit=function(e){ e.preventDefault(); var er=m.querySelector('#cf1e');
     var d=parseInt(m.querySelector('#cf-days').value,10), pm=num(m.querySelector('#cf-pm').value), pa=num(m.querySelector('#cf-pa').value);
@@ -3861,7 +3909,7 @@ function admConfig(m){
     if(!(pm>0)||!(pa>0)){ er.textContent='Escribe precios válidos, por ejemplo 9,99.'; return; }
     var iva=parseInt(m.querySelector('#cf-iva').value,10); if(!(iva>=0&&iva<=30)){ er.textContent='El IVA debe estar entre 0 y 30.'; return; }
     pm=Math.round(pm*100)/100; pa=Math.round(pa*100)/100;
-    if(cloud()){ cloudSaveSettings(d,pm,pa,iva,m.querySelector('#cf-pph').checked,m.querySelector('#cf-ppl').checked,m.querySelector('#cf-pphr').checked).then(function(){ er.textContent=''; toast('Configuración guardada para todos.'); }).catch(function(e){ er.textContent=fbErr(e); }); return; }
+    if(cloud()){ cloudSaveSettings(d,pm,pa,iva,m.querySelector('#cf-pph').checked,m.querySelector('#cf-ppl').checked,m.querySelector('#cf-pphr').checked,m.querySelector('#cf-card').checked).then(function(){ er.textContent=''; toast('Configuración guardada para todos.'); }).catch(function(e){ er.textContent=fbErr(e); }); return; }
     var cc=jget(CKEY,{}); cc.trialDays=d; cc.priceM=pm; cc.priceA=pa; cc.payIva=iva; jset(CKEY,cc); er.textContent=''; toast('Configuración guardada.'); };
   if(cloud()){ var sec=m.querySelector('#cf2'); sec.innerHTML='<label><span>Correo</span><input class="lfield" type="email" value="'+esc(fbUser.email)+'" disabled></label>'+pwFld('cf-ac','Contraseña actual','current-password')+pwFld('cf-an','Contraseña nueva','new-password')+'<p class="err" id="cf2e"></p><div class="m-act"><button class="btn btn-primary" type="submit">Cambiar contraseña</button></div>'; wireEyes(sec);
     sec.onsubmit=function(e){ e.preventDefault(); var er=m.querySelector('#cf2e'), cur=m.querySelector('#cf-ac').value, nw=m.querySelector('#cf-an').value, r=regRule('pw')(nw); if(r){ er.textContent=r; return; }
@@ -3873,6 +3921,46 @@ function admConfig(m){
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(nm)){ er.textContent='Escribe un correo válido.'; return; }
     if(nw){ var r=regRule('pw')(nw); if(r){ er.textContent=r; return; } }
     cc.admin={email:nm,pw:pwHash(nw||cur,'admin|'+nm)}; jset(CKEY,cc); er.textContent=''; m.querySelector('#cf-ac').value=''; m.querySelector('#cf-an').value=''; toast('Acceso actualizado.'); };
+}
+
+/* ---- Códigos promocionales (promos/{CÓDIGO}); la persona los canjea en la pantalla de planes ---- */
+function prNorm(c){ return String(c||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/\s+/g,''); }
+function prDesc(p){ return p.tipo==='prueba'?(p.dias+' días de prueba'+(p.sinTarjeta?' · sin tarjeta':' · con tarjeta')):(p.pct+'% de descuento · '+(+p.ciclos?(+p.ciclos===1?'primer cobro':'primeros '+p.ciclos+' cobros'):'todos los cobros')); }
+function admPromos(box){
+  if(!cloud()){ box.innerHTML='<h2>Códigos promocionales</h2><p class="m-note">Disponible con la app en la nube.</p>'; return; }
+  box.innerHTML='<h2>Códigos promocionales</h2><div class="pr-list" id="prList"><p class="m-note">Cargando…</p></div>'+
+    '<form class="login mform" id="prF" novalidate><h3 class="ia-h">Nuevo código</h3>'+fld('pr-c','Código','','text','maxlength="40" autocomplete="off" autocapitalize="characters" placeholder="ALMEIDA&CONSULTORES"')+
+    '<label><span>Qué da el código</span><select class="lfield" id="pr-t"><option value="prueba">Tiempo de prueba</option><option value="descuento">Porcentaje de descuento</option></select></label>'+
+    '<div id="pr-tp">'+fld('pr-d','Días de prueba (30 = un mes, 60 = dos meses)','60','number','min="1" max="365" inputmode="numeric"')+
+      '<div class="ia-sw"><input type="checkbox" id="pr-st"><label for="pr-st">Sin tarjeta: la prueba empieza al canjear el código (si no, la persona registra su tarjeta y el primer cobro llega al terminar estos días)</label></div></div>'+
+    '<div id="pr-dp" hidden><div class="m2">'+fld('pr-p','Descuento (%)','20','number','min="1" max="99" inputmode="numeric"')+fld('pr-n','Cobros con descuento (0 = todos)','1','number','min="0" max="36" inputmode="numeric"')+'</div></div>'+
+    '<div class="m2">'+fld('pr-v','Vence (opcional)','','date')+fld('pr-m','Máximo de usos (0 = sin límite)','0','number','min="0" inputmode="numeric"')+'</div>'+
+    '<p class="m-note">Cada cuenta puede usar un solo código. La persona lo escribe en la pantalla de planes, en mayúsculas o minúsculas.</p><p class="err" id="prE"></p><div class="m-act"><button class="btn btn-primary" type="submit">Crear código</button></div></form>';
+  var tsel=box.querySelector('#pr-t'); tsel.onchange=function(){ var pr=tsel.value==='prueba'; box.querySelector('#pr-tp').hidden=!pr; box.querySelector('#pr-dp').hidden=pr; };
+  function lista(){ var L=box.querySelector('#prList');
+    FB.f.getDocs(FB.f.collection(FB.db,'promos')).then(function(q){ var rows=[]; q.forEach(function(d){ rows.push([d.id,d.data()||{}]); });
+      rows.sort(function(a,b){ return (b[1].creado||0)-(a[1].creado||0); });
+      L.innerHTML=rows.length?rows.map(function(r){ var p=r[1], off=p.activo===false||(p.vence&&p.vence<Date.now())||(+p.maxUsos>0&&(+p.usos||0)>=+p.maxUsos);
+        return '<div class="pr-row'+(off?' off':'')+'"><div><b>'+esc(r[0])+'</b><br><small>'+esc(prDesc(p))+' · usado '+(+p.usos||0)+(+p.maxUsos?' de '+p.maxUsos:'')+' '+((+p.usos||0)===1?'vez':'veces')+(p.vence?' · vence el '+new Date(p.vence).toLocaleDateString('es-EC',{timeZone:'UTC'}):'')+(p.activo===false?' · pausado':'')+'</small></div><div class="pr-b"><button type="button" class="btn btn-ghost" data-pa="'+esc(r[0])+'">'+(p.activo===false?'Activar':'Pausar')+'</button><button type="button" class="btn btn-ghost" data-pd="'+esc(r[0])+'">Eliminar</button></div></div>'; }).join(''):'<p class="m-note">Aún no hay códigos.</p>';
+      L.querySelectorAll('[data-pa]').forEach(function(b){ b.onclick=function(){ var id=b.dataset.pa, p=(rows.find(function(r){ return r[0]===id; })||[])[1]||{};
+        FB.f.updateDoc(FB.f.doc(FB.db,'promos',id),{activo:p.activo===false}).then(function(){ toast(p.activo===false?'Código activado.':'Código pausado: ya no se puede canjear.'); lista(); }).catch(function(e){ toast(fbErr(e)); }); }; });
+      L.querySelectorAll('[data-pd]').forEach(function(b){ b.onclick=function(){ var id=b.dataset.pd;
+        askOk('Eliminar código','Se eliminará el código '+id+'. Quienes ya lo usaron conservan su beneficio. Esta acción no se puede deshacer.','Eliminar',function(){
+          FB.f.deleteDoc(FB.f.doc(FB.db,'promos',id)).then(function(){ toast('Código eliminado.'); lista(); }).catch(function(e){ toast(fbErr(e)); }); }); }; });
+    }).catch(function(e){ L.innerHTML='<p class="err">'+esc(fbErr(e))+'</p>'; });
+  }
+  lista();
+  box.querySelector('#prF').onsubmit=function(e){ e.preventDefault(); var er=box.querySelector('#prE'), q=function(id){ return box.querySelector('#'+id); };
+    var code=prNorm(q('pr-c').value), tipo=tsel.value, maxU=parseInt(q('pr-m').value||'0',10), ven=q('pr-v').value;
+    if(!/^[A-Z0-9&._-]{3,40}$/.test(code)){ er.textContent='El código debe tener de 3 a 40 letras, números o los signos & . _ - (sin espacios).'; return; }
+    if(!(maxU>=0)){ er.textContent='Escribe un máximo de usos válido (0 = sin límite).'; return; }
+    var d={codigo:code,tipo:tipo,activo:true,usos:0,maxUsos:maxU,vence:ven?Date.parse(ven+'T23:59:59-05:00'):0,creado:Date.now(),por:fbUser.email||''};
+    if(tipo==='prueba'){ d.dias=parseInt(q('pr-d').value,10); d.sinTarjeta=q('pr-st').checked; if(!(d.dias>=1&&d.dias<=365)){ er.textContent='Los días de prueba deben estar entre 1 y 365.'; return; } }
+    else { d.pct=parseInt(q('pr-p').value,10); d.ciclos=parseInt(q('pr-n').value||'0',10); if(!(d.pct>=1&&d.pct<=99)){ er.textContent='El descuento debe estar entre 1 y 99 %.'; return; } if(!(d.ciclos>=0&&d.ciclos<=36)){ er.textContent='Los cobros con descuento deben estar entre 0 y 36.'; return; } }
+    var ref=FB.f.doc(FB.db,'promos',code);
+    FB.f.getDoc(ref).then(function(x){ if(x.exists()){ er.textContent='Ese código ya existe.'; return; }
+      return FB.f.setDoc(ref,d).then(function(){ er.textContent=''; q('pr-c').value=''; toast('Código '+code+' creado.'); lista(); }); }).catch(function(e2){ er.textContent=fbErr(e2); });
+  };
 }
 
 /* ---- Mentor con IA (Anthropic, a través de la función segura "mentor" de Firebase) ---- */
@@ -3987,8 +4075,11 @@ var SUB=null, subReady=null;
 function loadSub(){
   if(!cloud()||!fbUser) return Promise.resolve();
   return subReady=FB.f.getDoc(FB.f.doc(FB.db,'subs',fbUser.uid)).then(function(d){ SUB=d.exists()?d.data():null;
-    S.subscribed=!!(SUB&&SUB.active===true&&!(SUB.currentPeriodEnd&&SUB.currentPeriodEnd<Date.now()));
-    if(S.subscribed&&SUB.plan) S.plan=SUB.plan;
+    var now=Date.now(), prueba=!!(SUB&&SUB.enPrueba&&(!SUB.autoRenew||!(SUB.trialEnd<now)));
+    S.subscribed=!!(SUB&&SUB.active===true&&!prueba&&!(SUB.currentPeriodEnd&&SUB.currentPeriodEnd<now));
+    if(SUB&&SUB.plan&&(S.subscribed||SUB.enPrueba)) S.plan=SUB.plan;
+    /* La prueba con tarjeta terminó: se pregunta a PayPal si ya hizo el primer cobro */
+    if(SUB&&SUB.enPrueba&&SUB.paypalSub&&SUB.trialEnd<now&&!loadSub._pp){ loadSub._pp=1; return fnCall('paypalConfirm',{subscriptionID:SUB.paypalSub}).then(loadSub).catch(function(){}); }
     /* Primera vez: el servidor calcula la fecha de fin de la prueba desde la creación de la cuenta */
     if(!SUB||SUB.trialEnd==null) return fnCall('miPrueba').then(function(r){ if(r&&r.trialEnd){ SUB=SUB||{}; SUB.trialEnd=r.trialEnd; } }).catch(function(){}); }).catch(function(){});
 }
@@ -4027,7 +4118,7 @@ function payReturn(){
 }
 function loadSettings(){
   return FB.f.getDoc(FB.f.doc(FB.db,'settings','app')).then(function(d){ if(!d.exists()) return; var v=d.data(), cc=jget(CKEY,{});
-    ['trialDays','priceM','priceA'].forEach(function(k){ if(+v[k]>0) cc[k]=+v[k]; }); if(v.payIva!=null) cc.payIva=+v.payIva; cc.payPayphone=!!v.payPayphone; cc.payPayphoneRec=!!v.payPayphoneRec; cc.payPaypal=!!v.payPaypal; ANIM_KEYS.forEach(function(k){ if(v[k]!=null && +v[k]>=0) cc[k]=+v[k]; }); AI_KEYS.forEach(function(k){ if(v[k]!=null) cc[k]=v[k]; }); jset(CKEY,cc); AN=null; }).catch(function(){});
+    ['trialDays','priceM','priceA'].forEach(function(k){ if(+v[k]>0) cc[k]=+v[k]; }); if(v.payIva!=null) cc.payIva=+v.payIva; cc.payPayphone=!!v.payPayphone; cc.payPayphoneRec=!!v.payPayphoneRec; cc.payPaypal=!!v.payPaypal; cc.trialCard=!!v.trialCard; ANIM_KEYS.forEach(function(k){ if(v[k]!=null && +v[k]>=0) cc[k]=+v[k]; }); AI_KEYS.forEach(function(k){ if(v[k]!=null) cc[k]=v[k]; }); jset(CKEY,cc); AN=null; }).catch(function(){});
 }
 function cloudInit(){
   if(!FBC) return Promise.resolve();
@@ -4109,7 +4200,7 @@ function cloudLoadAll(){
   return FB.f.getDocs(FB.f.collection(FB.db,'subs')).then(function(q){ q.forEach(function(d){ SUBS[d.id]=d.data()||{}; }); }).catch(function(){})
   .then(function(){ return FB.f.getDocs(FB.f.collection(FB.db,'users')); }).then(function(snap){ var all={};
     snap.forEach(function(d){ var s=cleanState(unpack(d)), em=String((d.data()||{}).email||''); if(s&&s.reg&&(em||s.reg.email)){ s._id=d.id; if(em) s.reg.email=em;
-      var sb=SUBS[d.id]||{}; s.subscribed=sb.active===true&&!(sb.currentPeriodEnd&&sb.currentPeriodEnd<Date.now()); if(s.subscribed&&sb.plan) s.plan=sb.plan; if(typeof sb.trialEnd==='number') s._te=sb.trialEnd;
+      var sb=SUBS[d.id]||{}; s.subscribed=sb.active===true&&!(sb.enPrueba&&sb.trialEnd>Date.now())&&!(sb.currentPeriodEnd&&sb.currentPeriodEnd<Date.now()); if(s.subscribed&&sb.plan) s.plan=sb.plan; if(typeof sb.trialEnd==='number') s._te=sb.trialEnd; else if(cfg().trialCard&&!s.subscribed) s._sinTarjeta=true; if(sb.promo) s._promo=sb.promo.codigo;
       all[mailKey(s.reg.email)]=s; } }); admCache=all; });
 }
 function cloudAdminOk(){ return cloud() && fbUser && isAdmEmail(fbUser.email) && fbUser.emailVerified; }
@@ -4139,9 +4230,9 @@ function adminLoginCloud(){
   };
   typeQA(q,'Acceso de administrador.',hint,'Ingresa con tu correo y tu contraseña de administrador.',function(){ ans.classList.remove('wait'); });
 }
-function cloudSaveSettings(d,pm,pa,iva,pph,ppl,pphr){
-  var v={trialDays:d,priceM:pm,priceA:pa,payIva:iva,payPayphone:!!pph,payPayphoneRec:!!pphr,payPaypal:!!ppl,updatedAt:Date.now()};
-  return FB.f.setDoc(FB.f.doc(FB.db,'settings','app'),v,{merge:true}).then(function(){ var cc=jget(CKEY,{}); cc.trialDays=d; cc.priceM=pm; cc.priceA=pa; cc.payIva=iva; cc.payPayphone=!!pph; cc.payPayphoneRec=!!pphr; cc.payPaypal=!!ppl; jset(CKEY,cc); });
+function cloudSaveSettings(d,pm,pa,iva,pph,ppl,pphr,card){
+  var v={trialDays:d,priceM:pm,priceA:pa,payIva:iva,payPayphone:!!pph,payPayphoneRec:!!pphr,payPaypal:!!ppl,trialCard:!!card,updatedAt:Date.now()};
+  return FB.f.setDoc(FB.f.doc(FB.db,'settings','app'),v,{merge:true}).then(function(){ var cc=jget(CKEY,{}); cc.trialDays=d; cc.priceM=pm; cc.priceA=pa; cc.payIva=iva; cc.payPayphone=!!pph; cc.payPayphoneRec=!!pphr; cc.payPaypal=!!ppl; cc.trialCard=!!card; jset(CKEY,cc); });
 }
 
 /* ================= ARRANQUE ================= */
