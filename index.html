@@ -23,7 +23,7 @@ if(l!=='es'&&l!=='en')l=/^en/i.test(navigator.language||'')?'en':'es';window.AUR
 <body>
 <title>La Espiral de la Plenitud</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Mentoría personalizada en tres pilares: Espíritu, Prosperidad y Vitalidad. Tres cápsulas por semana.">
+<meta name="description" content="Mentoría personalizada para tu espíritu, tu prosperidad y tu vitalidad. Descubre qué te suma y qué te resta, y avanza cada semana.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
@@ -113,141 +113,6 @@ nav .btn{padding:.6em 1.15em;font-size:.9rem}
 @keyframes blink{50%{opacity:0}}
 @media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
 
-/* POR QUÉ */
-.why{border-top:1px solid var(--line)}
-.why h2{font-size:var(--s4);line-height:1.08;max-width:20ch}
-.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px}
-.why-grid div{display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:1px solid var(--line);min-width:0}
-.why-grid h3{font-size:var(--s2)}
-.why-grid p{color:var(--muted)}
-@media (max-width:820px){.why-grid{grid-template-columns:1fr;gap:28px}}
-
-/* PILARES */
-.pillars{background:var(--bg-2)}
-.pillars h2{font-size:var(--s4);line-height:1.08;max-width:20ch}
-.pillar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
-.pillar{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px 26px;min-width:0;display:flex;flex-direction:column;gap:14px}
-.pillar .glyph{width:64px;height:64px}
-.pillar h3{font-size:var(--s3)}
-.pillar .tag{font-family:var(--f-mono);font-size:var(--s-1);letter-spacing:.12em;text-transform:uppercase}
-.pillar[data-p="s"] .tag{color:var(--spirit)}.pillar[data-p="m"] .tag{color:var(--matter)}.pillar[data-p="v"] .tag{color:var(--vital)}
-.pillar p{color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
-.chips span{font-size:.8rem;padding:.35em .8em;border-radius:999px;border:1px solid var(--line);color:var(--fg)}
-@media (max-width:900px){.pillar-grid{grid-template-columns:1fr}}
-
-/* MÉTODO */
-.method-top{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
-.method h2{font-size:var(--s4);line-height:1.08}
-.weeks{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.week{border:1px solid var(--line);border-radius:16px;padding:22px 20px;background:var(--surface);min-width:0}
-.week .wk{font-family:var(--f-mono);font-size:var(--s-1);letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
-.week ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
-.week li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;font-size:.95rem}
-.week li small{display:block;color:var(--muted);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-family:var(--f-mono)}
-.week.next{border-style:dashed;background:transparent;display:flex;flex-direction:column;justify-content:center;gap:10px;color:var(--muted)}
-.week.next b{font-family:var(--f-display);font-weight:400;font-size:var(--s2);color:var(--fg)}
-@media (max-width:980px){.weeks{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:820px){.method-top{grid-template-columns:1fr;gap:20px}}
-@media (max-width:560px){.weeks{grid-template-columns:1fr}}
-
-.planner{margin-top:64px;display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:clamp(24px,4vw,44px);background:var(--bg-2)}
-.planner h3{font-size:var(--s3);line-height:1.1}
-.planner p{color:var(--muted);margin-top:12px}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);margin-top:24px;gap:8px}
-.seg button{font:inherit;text-align:left;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;display:grid;gap:2px;transition:border-color .15s,background .15s,transform .15s}
-.seg button:hover{transform:translateY(-2px);border-color:var(--accent)}
-.seg b{font-family:var(--f-display);font-weight:400;font-size:1.25rem;line-height:1.15}
-.seg span{font-size:.78rem;color:var(--muted)}
-.seg em{font-style:normal;font-size:.72rem;font-weight:600;letter-spacing:.04em;color:var(--accent);margin-top:8px}
-.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
-.seg button[aria-pressed="true"] span,.seg button[aria-pressed="true"] em{color:var(--accent-fg);opacity:.85}
-@media (max-width:520px){.seg{grid-template-columns:1fr}.seg button{grid-template-columns:auto 1fr;column-gap:8px;align-items:baseline}.seg em{grid-column:1/-1;margin-top:2px}}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.stat{padding:18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-width:0}
-.stat b{display:block;font-family:var(--f-display);font-weight:400;font-size:clamp(1.8rem,4.4vw,2.7rem);line-height:1;font-variant-numeric:tabular-nums}
-.stat b.word{font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.15;padding-top:.35em;hyphens:none;overflow-wrap:normal;word-break:keep-all}
-.stat span{display:block;margin-top:8px;color:var(--muted);font-size:.85rem}
-.ribbon{margin-top:16px;display:flex;flex-wrap:wrap;gap:3px}
-.ribbon i{width:9px;height:9px;border-radius:2px;display:block}
-.ribbon-cap{margin-top:10px;font-family:var(--f-mono);font-size:.75rem;color:var(--muted);letter-spacing:.04em}
-@media (max-width:860px){.planner{grid-template-columns:1fr}}
-@media (max-width:440px){.stats{gap:8px}.stat{padding:12px}.stat b{font-size:1.6rem}.stat b.word{font-size:1.05rem}.stat span{font-size:.75rem}}
-
-/* CÁPSULAS */
-.caps{background:var(--bg-2)}
-.caps h2{font-size:var(--s4);line-height:1.08;max-width:22ch}
-.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
-.cap{border-radius:18px;padding:28px 24px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:14px;min-width:0}
-.cap-meta{display:flex;justify-content:space-between;gap:10px;font-family:var(--f-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.cap h3{font-size:var(--s2);line-height:1.2}
-.cap blockquote{margin:0;color:var(--fg)}
-.cap .task{font-size:.92rem;color:var(--muted)}
-.cap .task b{color:var(--fg);font-weight:600}
-.origin{margin-top:auto;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 10%,var(--surface)),var(--bg-2));border:1px solid color-mix(in srgb,var(--c) 22%,var(--line));display:grid;gap:4px}
-.origin span{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
-.origin span::before{content:"";width:14px;height:1px;background:currentColor}
-.origin b{font-family:var(--f-display);font-weight:400;font-size:1.3rem;line-height:1.2;color:var(--fg)}
-.origin small{font-size:.86rem;line-height:1.5;color:var(--muted)}
-.cap[data-p="s"]{--c:var(--spirit)}.cap[data-p="m"]{--c:var(--matter)}.cap[data-p="v"]{--c:var(--vital)}
-.cap[data-p="s"] .cap-meta span:first-child,.cap[data-p="s"] .origin span{color:var(--spirit)}
-.cap[data-p="m"] .cap-meta span:first-child,.cap[data-p="m"] .origin span{color:var(--matter)}
-.cap[data-p="v"] .cap-meta span:first-child,.cap[data-p="v"] .origin span{color:var(--vital)}
-@media (max-width:900px){.cap-grid{grid-template-columns:1fr}}
-
-/* MENTOR */
-.mentor .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.mentor h2{font-size:var(--s4);line-height:1.08}
-.mentor ul{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:14px}
-.mentor li{display:grid;grid-template-columns:20px 1fr;gap:12px;color:var(--muted)}
-.mentor li b{color:var(--fg);font-weight:600}
-.botmock{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;min-width:0;box-shadow:0 40px 90px -50px color-mix(in srgb,var(--fg) 55%,transparent);position:relative}
-.botmock::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px 260px at 50% 18%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 70%)}
-.bm-bar{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg-2)}
-.bm-bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
-.bm-bar span{margin-left:10px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.bm-body{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:30px 24px 18px;min-height:360px}
-.bm-orb canvas{width:84px;height:84px;display:block}
-.bm-q{font-family:var(--f-display);font-size:clamp(1.25rem,2.6vw,1.6rem);line-height:1.2;text-transform:uppercase;max-width:22ch;min-height:2.4em}
-.bm-h{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);min-height:1.4em}
-.bm-ans{width:100%;max-width:380px;min-height:64px;display:flex;justify-content:center;align-items:center;transition:opacity .4s}
-.bm-ans.wait{opacity:0}
-.bm-field{width:100%;border-bottom:2px solid var(--accent);font-family:var(--f-display);font-size:1.3rem;padding:.3em 0;color:var(--muted);text-transform:uppercase}
-.bm-scale{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;width:100%}
-.bm-scale span{border:1px solid var(--line);border-radius:7px;padding:.45em 0;font-size:.8rem;font-variant-numeric:tabular-nums}
-.bm-scale span.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
-.bm-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
-.bm-cards span{border:1px solid var(--line);border-radius:10px;padding:.6em .3em;font-family:var(--f-display);font-size:1.05rem}
-.bm-cards span.on{border:2px solid var(--accent)}
-.bm-days{grid-template-columns:repeat(7,1fr);gap:4px}
-.bm-days span{display:grid;gap:2px;padding:.45em 0;font-family:var(--f-body);font-size:.85rem}
-.bm-days span.on{background:var(--accent);color:var(--accent-fg);border:1px solid var(--accent)}
-.bm-days small{font-size:.62rem;opacity:.8}
-.bm-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-top:1px solid var(--line)}
-.bm-btn{font-size:.8rem;font-weight:600;padding:.55em 1em;border-radius:999px;background:var(--accent);color:var(--accent-fg);white-space:nowrap}
-.bm-btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
-.bm-dots{display:flex;gap:4px}
-.bm-dots i{width:14px;height:3px;border-radius:2px;background:var(--line)}
-.bm-dots i.on{background:var(--accent);width:22px}
-.bm-ghost{visibility:hidden}
-.bm-caret{border-left:2px solid var(--accent);margin:0 -1px;animation:bmb 1s steps(1) infinite}
-@keyframes bmb{50%{border-left-color:transparent}}
-@media (max-width:420px){.bm-scale{grid-template-columns:repeat(5,1fr)}.bm-foot .bm-btn.ghost{display:none}}
-.sr{position:absolute;left:-9999px}
-@media (max-width:900px){.mentor .wrap{grid-template-columns:1fr}}
-
-/* NIVELES */
-.ranks{background:var(--bg-2)}
-.ranks h2{font-size:var(--s4);line-height:1.08;max-width:20ch}
-.ladder{margin-top:56px;display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:start}
-.rank{display:grid;grid-template-rows:230px auto auto auto;align-content:start;gap:8px;min-width:0}
-.rank .bar{align-self:end}
-.rank .bar{border-radius:10px 10px 3px 3px;background:color-mix(in srgb,var(--accent) calc(10% + var(--i)*13%),var(--surface));border:1px solid var(--line);height:calc(36px + var(--i)*30px)}
-.rank .lvl{font-family:var(--f-mono);font-size:.7rem;color:var(--accent);letter-spacing:.1em;margin-top:6px}
-.rank b{font-family:var(--f-display);font-weight:400;font-size:1.3rem;line-height:1.1;overflow-wrap:anywhere}
-.rank small{color:var(--muted);font-size:.8rem;line-height:1.4}
-@media (max-width:900px){.ladder{grid-template-columns:1fr;gap:10px}.rank{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto;column-gap:16px;row-gap:0;align-items:center}.rank .bar{grid-row:span 3;height:auto;align-self:stretch;min-height:54px;width:calc(14px + var(--i)*8px);border-radius:6px}.rank .lvl{margin-top:0}}
-
 /* PRECIO */
 .price .wrap{display:grid;justify-items:center;text-align:center}
 .price h2{font-size:var(--s4);line-height:1.08;max-width:20ch}
@@ -333,64 +198,6 @@ body::before{background:#0E1430}
 .hero .btn-ghost:hover{background:rgba(255,255,255,.08)}
 footer .adm-link{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 footer .adm-link:hover{color:var(--accent)}
-/* ===== CONVERSA CON ÁUREA (mentor personalizado) ===== */
-.ai{background:var(--bg-2)}
-.ai .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.ai h2{font-size:var(--s4);line-height:1.08}
-.ai .lead{margin-top:20px}
-.ai-feats{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.ai-feat{background:var(--surface);border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(20,26,46,.05),0 14px 30px -22px rgba(20,26,46,.3)}
-.ai-feat b{display:block;font-weight:600;margin-bottom:4px}
-.ai-feat p{color:var(--muted);font-size:.92rem;line-height:1.5}
-.ai-topics{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
-.ai-topics span{font-size:.82rem;padding:.4em .85em;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
-.ai-quota{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:14px 18px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--muted);font-size:.92rem}
-.ai-quota b{color:var(--fg);font-variant-numeric:tabular-nums}
-.aimock{margin:0;border-radius:22px;overflow:hidden;min-width:0;color:#F2F4FB;background:radial-gradient(420px 300px at 80% 0%,rgba(124,92,255,.38),transparent 70%),radial-gradient(380px 300px at 0% 100%,rgba(43,212,180,.22),transparent 70%),var(--ink);box-shadow:0 40px 90px -45px rgba(17,24,51,.8)}
-.aimock .bm-bar{background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.1)}
-.aimock .bm-bar i{background:rgba(255,255,255,.18)}.aimock .bm-bar span{color:#B4BAD3}
-.ai-body{padding:26px 22px 18px;display:grid;gap:16px;min-height:400px;align-content:start}
-.ai-who{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#2FD3B3}
-.ai-who canvas{width:34px;height:34px}
-.ai-ask{justify-self:end;max-width:85%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:16px 16px 4px 16px;padding:12px 14px;font-size:.95rem;line-height:1.5}
-.ai-ans{font-size:1rem;line-height:1.6;color:#F2F4FB;min-height:9.6em}
-.ai-ans .bm-caret{border-left-color:#2FD3B3}
-.ai-acts{display:flex;flex-wrap:wrap;gap:8px;transition:opacity .4s}
-.ai-acts.wait{opacity:0}
-.ai-acts span{font-size:.8rem;font-weight:600;padding:.55em 1em;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
-.ai-acts span:first-child{background:#2FD3B3;color:#06221D;border-color:#2FD3B3}
-.ai-left{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#B4BAD3;padding:12px 22px;border-top:1px solid rgba(255,255,255,.1)}
-@media (max-width:900px){.ai .wrap{grid-template-columns:1fr}.aimock{order:2}}
-@media (max-width:560px){.ai-feats{grid-template-columns:1fr}}
-
-/* ===== DIARIO ===== */
-.diary .wrap{display:grid;gap:0}
-.diary h2{font-size:var(--s4);line-height:1.08;max-width:24ch}
-.diary .lead{margin-top:18px;max-width:64ch}
-.dia-cards{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.dcard{position:relative;overflow:hidden;isolation:isolate;border-radius:22px;padding:28px 26px;display:grid;gap:14px;align-content:start;min-width:0}
-.dcard .dk{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
-.dcard h3{font-size:var(--s2);line-height:1.2;max-width:18ch}
-.dcard .dq{font-family:var(--f-display);font-size:1.15rem;line-height:1.35}
-.dcard .dl{display:grid;gap:6px;font-size:.9rem}
-.dcard .dl span{border-bottom:1px solid var(--dl);padding:.35em 0;opacity:.85}
-.dmoods{display:flex;flex-wrap:wrap;gap:6px}
-.dmoods i{font-style:normal;font-size:.78rem;padding:.3em .75em;border-radius:999px;border:1px solid var(--dl)}
-.dmoods i.on{background:var(--dc);color:var(--dcf);border-color:var(--dc)}
-.dcard.am{--dl:rgba(120,84,40,.2);--dc:#E8912B;--dcf:#fff;color:#1B2036;background:linear-gradient(160deg,#FFF6E4 0%,#FFE3C2 45%,#F9D3D0 100%)}
-.dcard.am .dk{color:#B5651D}
-.dcard.am::before{content:'';position:absolute;z-index:-1;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;border:2px solid rgba(246,169,59,.18);box-shadow:inset 0 0 0 40px rgba(255,214,130,.12),0 0 0 44px rgba(255,214,130,.1)}
-.dcard.am::after{content:'';position:absolute;z-index:-1;right:42px;top:36px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#FFE7A3,#FFC24D 55%,#F39A2D);box-shadow:0 0 0 10px rgba(255,200,90,.16),0 0 40px 14px rgba(255,180,60,.4)}
-.dcard.pm{--dl:rgba(255,255,255,.18);--dc:#2FD3B3;--dcf:#06221D;color:#F3F2FB;background:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 32% 62%,#fff,transparent),radial-gradient(1.4px 1.4px at 58% 28%,#fff,transparent),radial-gradient(1px 1px at 72% 82%,#fff,transparent),radial-gradient(1.2px 1.2px at 88% 48%,#fff,transparent),radial-gradient(1px 1px at 22% 88%,#fff,transparent),radial-gradient(1px 1px at 46% 10%,#fff,transparent),linear-gradient(135deg,#0E1430 0%,#2A2272 55%,#0C6A63 100%)}
-.dcard.pm .dk{color:#2FD3B3}
-.dcard.pm::after{content:'';position:absolute;z-index:-1;right:46px;top:40px;width:34px;height:34px;border-radius:50%;box-shadow:-9px 6px 0 0 rgba(255,236,190,.9)}
-.dia-notes{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.dia-notes div{border-top:1px solid var(--line);padding-top:16px}
-.dia-notes b{display:block;font-weight:600;margin-bottom:4px}
-.dia-notes p{color:var(--muted);font-size:.92rem}
-@media (max-width:820px){.dia-cards,.dia-notes{grid-template-columns:1fr}}
-@media (max-width:560px){.dcard::after{display:none}}
-
 /* ---- Selector de idioma ---- */
 .lang-sw{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px;margin-left:-4px;flex:none;font-size:12px;font-weight:600;letter-spacing:.04em}
 .lang-sw{text-decoration:none;cursor:pointer}
@@ -399,41 +206,72 @@ footer .adm-link:hover{color:var(--accent)}
 nav.top .navlinks{margin-left:auto}
 nav.top .wrap>.btn{margin-left:auto}
 .lang-sw:hover span:not(.on){color:var(--fg)}
-/* ---- Instalar en el celular ---- */
-.getapp{border-top:1px solid var(--line)}
-.getapp .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
-.getapp h2{font-size:var(--s4);line-height:1.08;margin-top:16px}
-.getapp .lead{margin-top:18px}
-.ga-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.ga-btn{display:inline-flex;align-items:center;gap:12px;padding:.75em 1.3em;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;cursor:pointer;text-align:left;transition:transform .2s,border-color .2s}
-.ga-btn:hover{transform:translateY(-1px);border-color:var(--accent)}
-.ga-btn svg{flex:none}
-.ga-btn span{display:grid;line-height:1.2}.ga-btn small{color:var(--muted);font-size:.75rem}.ga-btn b{font-weight:600;font-size:1rem}
-.ga-note{margin-top:18px;color:var(--muted);font-size:.9rem;max-width:52ch}
-.ga-done{display:none;margin-top:28px;color:var(--accent);font-weight:600}
-.is-standalone .ga-btns,.is-standalone .ga-note{display:none}.is-standalone .ga-done{display:block}
-.ga-phone{justify-self:center;width:240px;aspect-ratio:9/18.5;border-radius:38px;padding:12px;background:#0B0F1E;box-shadow:0 40px 80px -40px rgba(10,14,30,.55),inset 0 0 0 2px #252E4D}
-.ga-screen{height:100%;border-radius:28px;background:var(--grad);display:grid;grid-template-columns:repeat(4,1fr);align-content:start;gap:18px 10px;padding:46px 16px}
-.ga-screen i{aspect-ratio:1;border-radius:12px;background:rgba(255,255,255,.12)}
-.ga-screen .me{background:none;display:grid;place-items:center;position:relative}
-.ga-screen .me img{width:100%;border-radius:12px;box-shadow:0 0 0 2px #2BD4B4,0 0 24px rgba(43,212,180,.6)}
-.ga-screen .me b{position:absolute;top:104%;font-size:.62rem;color:#fff;font-weight:500}
-.ga-ov{position:fixed;inset:0;z-index:60;display:grid;place-items:end center;padding:16px;background:rgba(10,14,30,.55)}
-.ga-ov[hidden]{display:none}
-.ga-sheet{width:100%;max-width:440px;background:var(--surface);color:var(--fg);border-radius:24px;padding:26px 24px 22px;position:relative;box-shadow:0 40px 90px -30px rgba(10,14,30,.6)}
-@media (min-width:640px){.ga-ov{place-items:center}}
-.ga-sheet h3{font-family:var(--f-display);font-weight:400;font-size:1.6rem;margin:0 0 14px}
-.ga-sheet ol{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:s}
-.ga-sheet li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;counter-increment:s}
-.ga-sheet li::before{content:counter(s);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:700;font-size:.9rem}
-.ga-sheet li svg{vertical-align:-4px;color:var(--accent)}
-.ga-sheet .x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--fg);cursor:pointer;font-size:1rem}
-.ga-sheet .tip{margin:16px 0 0;color:var(--muted);font-size:.85rem}
-@media (max-width:900px){.getapp .wrap{grid-template-columns:1fr;gap:40px}.ga-phone{width:200px}}
+/* ===== LANDING CORTA (2026-12): tres pasos, cuadrante, precio y llamado ===== */
+.btn-lg{padding:1.05em 1.9em;font-size:1.06rem}
+.hero .pillars-inline{margin-top:30px;opacity:.85}
+section{padding-block:clamp(64px,8vw,104px)}
+.hero h1{font-size:clamp(2.6rem,6.4vw,4.9rem)}
+
+/* CÓMO FUNCIONA */
+.steps h2{font-size:var(--s4);line-height:1.08;max-width:22ch}
+.step-grid{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{position:relative;background:var(--surface);border-radius:20px;padding:28px 26px 26px;display:grid;gap:10px;align-content:start;min-width:0;box-shadow:0 1px 2px rgba(20,26,46,.05),0 18px 40px -24px rgba(20,26,46,.25)}
+.step-ic{width:48px;height:48px;color:var(--fg)}
+.step-n{position:absolute;top:22px;right:24px;font-family:var(--f-display);font-size:2.4rem;line-height:1;color:var(--accent);opacity:.35}
+.step h3{font-size:var(--s2);line-height:1.2;margin-top:6px}
+.step p{color:var(--muted)}
+.steps-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:36px}
+.steps-cta span{color:var(--muted);font-size:.95rem}
+@media (max-width:860px){.step-grid{grid-template-columns:1fr;gap:14px}.step{grid-template-columns:48px 1fr;column-gap:16px;padding:22px}.step-ic{grid-row:span 2}.step h3{margin-top:0}.step-n{display:none}}
+
+/* CUADRANTE DE VIDA PLENA */
+.cuad{--fg:#F2F4FB;--muted:#B4BAD3;--line:rgba(255,255,255,.14);--accent:#2FD3B3;--accent-fg:#06221D;--spirit:#A08BFF;--matter:#F4B848;--vital:#FF8370;
+  color:var(--fg);background:radial-gradient(520px 360px at 90% 0%,rgba(124,92,255,.32),transparent 70%),radial-gradient(460px 340px at 0% 100%,rgba(43,212,180,.2),transparent 70%),var(--ink)}
+.cuad .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,5vw,64px);align-items:center}
+.cuad h2{font-size:var(--s4);line-height:1.08}
+.cuad h2 em{color:var(--glow)}
+.cuad .lead{margin-top:18px}
+.cuad-keys{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cuad-keys li{display:grid;gap:2px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-left:3px solid var(--c)}
+.cuad-keys b{font-family:var(--f-display);font-weight:400;font-size:1.25rem;color:var(--c)}
+.cuad-keys span{color:var(--muted);font-size:.9rem;line-height:1.4}
+[data-q="tl"]{--c:var(--spirit)}[data-q="tr"]{--c:var(--accent)}[data-q="bl"]{--c:var(--vital)}[data-q="br"]{--c:var(--matter)}
+.cuad-cta{margin-top:28px}
+.cq{margin:0;min-width:0;border-radius:24px;padding:22px;background:rgba(255,255,255,.04);border:1px solid var(--line);box-shadow:0 40px 90px -40px rgba(0,0,0,.7)}
+.cq-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.cq-cat{font-family:var(--f-mono);font-size:var(--s-1);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.cq-pct{color:var(--muted);font-size:.9rem}.cq-pct b{font-family:var(--f-display);font-weight:400;font-size:1.7rem;color:var(--fg);font-variant-numeric:tabular-nums}
+.cq-ask{min-height:3em;margin:6px 0 14px;font-family:var(--f-display);font-size:1.15rem;line-height:1.35}
+.cq-ask i{font-style:normal;color:var(--muted)}.cq-ask .y{color:var(--accent)}.cq-ask .n{color:var(--vital)}
+.cq-board{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px 0}
+.cq-board::before,.cq-board::after{content:"";position:absolute;background:var(--line)}
+.cq-board::before{left:50%;top:0;bottom:0;width:1px}.cq-board::after{top:50%;left:0;right:0;height:1px}
+.cq-ax{position:absolute;z-index:1;font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.cq-ax-t{top:0;left:50%;transform:translate(-50%,-50%)}.cq-ax-b{bottom:0;left:50%;transform:translate(-50%,50%)}
+.cq-ax-l{top:50%;left:0;transform:translateY(-50%)}.cq-ax-r{top:50%;right:0;transform:translateY(-50%)}
+.cq-q{min-height:150px;border-radius:16px;padding:14px;background:color-mix(in srgb,var(--c) 9%,transparent);display:flex;flex-direction:column;gap:10px;min-width:0}
+.cq-q>b{font-family:var(--f-display);font-weight:400;font-size:1.3rem;color:var(--c)}
+.cq-items{display:flex;flex-wrap:wrap;gap:6px}
+.cq-chip{display:inline-block;font-size:.8rem;line-height:1.3;padding:5px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:rgba(10,14,30,.55);color:var(--fg);max-width:100%}
+.cq-chip.ghost{visibility:hidden}
+.cq-fly{position:absolute;z-index:3;margin:0;transition:transform .75s cubic-bezier(.6,0,.2,1),opacity .4s;pointer-events:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.cq-items .cq-chip.out{opacity:0;transition:opacity .4s}
+@media (max-width:900px){.cuad .wrap{grid-template-columns:1fr}.cq{order:-1}}
+@media (max-width:520px){.cuad-keys{grid-template-columns:1fr}.cq{padding:16px}.cq-q{min-height:128px;padding:12px}.cq-q>b{font-size:1.1rem}.cq-chip{font-size:.74rem}.cq-ax{font-size:.56rem}}
+
+@media (max-width:900px){.hero-space{min-height:150px}.hero{padding-top:24px}.hero .lead{font-size:1.06rem;margin-top:18px}.hero-cta{margin-top:26px}}
+/* PRECIO compacto */
+.price .plans{margin-top:36px}
+/* BARRA FIJA EN CELULAR */
+.mcta{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,#0E1430 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.1);transform:translateY(110%);transition:transform .35s ease;--accent:#2FD3B3;--accent-fg:#06221D}
+.mcta .btn{width:100%;justify-content:center}
+.mcta.on{transform:none}
+@media (min-width:821px){.mcta{display:none}}
+.lc-edit .mcta{display:none}
 /* ===== Secciones creadas desde Administración → Landing ===== */
 [data-sec][hidden]{display:none!important}
 /* si una sección cambia su color de texto, las tarjetas claras conservan el texto original */
-[data-sec][style*="--fg"] :is(.pillar,.week:not(.next),.seg button:not([aria-pressed="true"]),.stat,.cap,.plan:not(.best),.ai-feat,.ai-topics span,.ga-btn,.lc-card){--fg:var(--fg0);--muted:var(--muted0);color:var(--fg0)}
+[data-sec][style*="--fg"] :is(.step,.pillar,.week:not(.next),.seg button:not([aria-pressed="true"]),.stat,.cap,.plan:not(.best),.ai-feat,.ai-topics span,.ga-btn,.lc-card){--fg:var(--fg0);--muted:var(--muted0);color:var(--fg0)}
 .lc-navoff{display:none!important}
 .lc-bgimg{background-size:cover;background-position:center}
 .lc-pad-s{padding-block:clamp(40px,6vw,64px)!important}
@@ -470,13 +308,10 @@ nav.top .wrap>.btn{margin-left:auto}
       <img src="brand/aurea-mentor-oscuro.png" width="119" height="40" alt="Áurea Mentor">
     </a>
     <div class="navlinks">
-      <a href="#pilares">Pilares</a>
-      <a href="#metodo">Método</a>
-      <a href="#mentor">Mentor</a>
-      <a href="#diario">Diario</a>
-      <a href="#niveles">Niveles</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#cuadrante">Cuadrante de vida plena</a>
       <a href="#precio">Precio</a>
-      <a href="#app">App</a>
+      <a href="#preguntas">Preguntas</a>
     </div>
     <a class="btn btn-primary" href="app.html#login">Entrar a la app</a>
   </div>
@@ -486,266 +321,99 @@ nav.top .wrap>.btn{margin-left:auto}
   <canvas id="spiral" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <p class="eyebrow">Método de mentoría Áurea</p>
-      <h1 style="margin-top:18px">La Espiral de la <em>Plenitud</em></h1>
-      <p class="lead">Mentoría personalizada para tu vida interior, tus finanzas y tu bienestar. Cada semana recibes tres cápsulas breves, una por pilar, dentro de una ruta diseñada a partir de tu Rueda de la Vida. Te acompañan Áurea Mentor, tu mentor personalizado, y un diario para cada mañana y cada noche.</p>
+      <p class="eyebrow">La Espiral de la Plenitud · Mentoría personal</p>
+      <h1 style="margin-top:18px">Tu vida en equilibrio, <em>una semana a la vez</em>.</h1>
+      <p class="lead">Un mentor personalizado que te conoce, te muestra qué te suma y qué te resta, y cada semana te da tres pasos breves para tu espíritu, tu prosperidad y tu vitalidad.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="app.html" data-trial-cta>Empezar el programa</a>
+        <a class="btn btn-ghost" href="app.html#login">Ya tengo cuenta</a>
+      </div>
+      <p class="hero-note">Prueba durante <span data-trial-days>15</span> días, sin compromiso. Hoy no se cobra nada.</p>
       <div class="pillars-inline" aria-label="Los tres pilares">
         <span><i class="dot d-s"></i>Espíritu</span>
         <span><i class="dot d-m"></i>Prosperidad</span>
         <span><i class="dot d-v"></i>Vitalidad</span>
       </div>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="app.html" data-trial-cta>Empezar el programa</a>
-        <a class="btn btn-ghost" href="#metodo">Conocer el método</a>
-      </div>
-      <p class="hero-note">Prueba durante <span data-trial-days>15</span> días, sin compromiso y sin tarjetas.</p>
     </div>
     <div class="hero-space" aria-hidden="true"></div>
   </div>
 </header>
 
-<section class="why" id="por-que" data-sec="por-que" data-sec-name="Por qué un mentor">
+<section class="steps" id="como" data-sec="como" data-sec-name="Cómo funciona">
   <div class="wrap">
-    <p class="eyebrow rv">Por qué un mentor</p>
-    <h2 class="rv" style="margin-top:16px">El conocimiento abunda. Lo que escasea es <em>la guía</em>.</h2>
-    <div class="why-grid">
-      <div class="rv"><h3>Orden</h3><p>Hay miles de videos, libros y consejos, pero sin una secuencia es difícil saber por dónde empezar y qué viene después.</p></div>
-      <div class="rv"><h3>Equilibrio</h3><p>La paz interior, la economía y la salud se influyen entre sí. Avanzar en una sola área suele dejar las otras en pausa.</p></div>
-      <div class="rv"><h3>Acompañamiento</h3><p>Un mentor conoce tu punto de partida, propone un ritmo realista, responde tus dudas y te indica el siguiente paso. Eso es lo que hace Áurea.</p></div>
+    <p class="eyebrow rv">Cómo funciona</p>
+    <h2 class="rv" style="margin-top:14px">Tres pasos. Empiezas <em>hoy mismo</em>.</h2>
+    <ol class="step-grid">
+      <li class="step rv">
+        <svg class="step-ic" viewBox="0 0 48 48" aria-hidden="true"><polygon points="24,5 37.4,10.6 43,24 37.4,37.4 24,43 10.6,37.4 5,24 10.6,10.6" fill="none" stroke="currentColor" stroke-opacity=".3"/><polygon points="24,12 33,15 38,24 31,31 24,34 16,32 11,24 15,15" fill="var(--spirit)" fill-opacity=".18" stroke="var(--spirit)" stroke-width="1.6"/></svg>
+        <span class="step-n">1</span>
+        <h3>Conócete en tres minutos</h3>
+        <p>Responde unas preguntas sencillas y recibe tu Rueda de la vida: cómo estás hoy en ocho áreas y por dónde empezar.</p>
+      </li>
+      <li class="step rv">
+        <svg class="step-ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="17" height="17" rx="4" fill="var(--spirit)" fill-opacity=".22"/><rect x="25" y="6" width="17" height="17" rx="4" fill="var(--accent)" fill-opacity=".3"/><rect x="6" y="25" width="17" height="17" rx="4" fill="var(--vital)" fill-opacity=".22"/><rect x="25" y="25" width="17" height="17" rx="4" fill="var(--matter)" fill-opacity=".26"/><circle cx="33.5" cy="14.5" r="3" fill="var(--accent)"/></svg>
+        <span class="step-n">2</span>
+        <h3>Mira qué te suma y qué te resta</h3>
+        <p>Con el Cuadrante de vida plena ordenas personas, hábitos y rutinas: qué cuidar, qué disfrutar, qué aceptar y qué cambiar.</p>
+      </li>
+      <li class="step rv">
+        <svg class="step-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 24c0-2 2-3 3.5-2s1.5 4-1 5.5-6.5.5-7.5-3 1.5-8.5 6-9 10 3 10 8.5-4.5 11-11 11-13-5-13-13" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/><circle cx="35" cy="19" r="2.6" fill="var(--spirit)"/><circle cx="19" cy="38" r="2.6" fill="var(--matter)"/><circle cx="11" cy="25" r="2.6" fill="var(--vital)"/></svg>
+        <span class="step-n">3</span>
+        <h3>Avanza cada semana</h3>
+        <p>Tres cápsulas de cinco minutos, una por pilar, tu mentor personalizado para cualquier duda y un diario de mañana y noche.</p>
+      </li>
+    </ol>
+    <div class="steps-cta rv">
+      <a class="btn btn-primary btn-lg" href="app.html" data-trial-cta>Empezar el programa</a>
+      <span>Tu ruta dura 3, 6 o 12 meses, según el tiempo que tengas.</span>
     </div>
   </div>
 </section>
 
-<section class="pillars" id="pilares" data-sec="pilares" data-sec-name="Los tres pilares">
-  <div class="wrap">
-    <p class="eyebrow rv">Los tres pilares</p>
-    <h2 class="rv" style="margin-top:16px">Una vida plena se sostiene en tres pilares.</h2>
-    <div class="pillar-grid">
-      <article class="pillar rv" data-p="s">
-        <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="none" stroke="var(--spirit)" stroke-width="2" stroke-dasharray="130 22" stroke-linecap="round" transform="rotate(-60 32 32)"/><path d="M32 44 C26 38 26 30 32 22 C38 30 38 38 32 44Z" fill="var(--spirit)"/></svg>
-        <span class="tag">Pilar I</span>
-        <h3>Espíritu</h3>
-        <p>Ideas de las grandes tradiciones de sabiduría, explicadas en lenguaje cotidiano y aplicadas a tu día a día.</p>
-        <div class="chips"><span>Paz interior</span><span>Propósito</span><span>Aceptación</span><span>Presencia</span><span>Atención plena</span><span>Soltar el control</span><span>Metafísica</span></div>
-      </article>
-      <article class="pillar rv" data-p="m">
-        <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="38" width="8" height="14" rx="2" fill="var(--matter)" opacity=".45"/><rect x="24" y="30" width="8" height="22" rx="2" fill="var(--matter)" opacity=".65"/><rect x="36" y="21" width="8" height="31" rx="2" fill="var(--matter)" opacity=".85"/><rect x="48" y="11" width="8" height="41" rx="2" fill="var(--matter)"/></svg>
-        <span class="tag">Pilar II</span>
-        <h3>Prosperidad</h3>
-        <p>Mentalidad y finanzas prácticas para ganar, ahorrar e invertir con criterio, y construir independencia a tu ritmo.</p>
-        <div class="chips"><span>Creencias limitantes</span><span>Ahorro</span><span>Inversión</span><span>Disciplina</span><span>Propósito profesional</span></div>
-      </article>
-      <article class="pillar rv" data-p="v">
-        <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 52 C20 46 16 36 22 26 C23 32 27 33 29 33 C26 23 31 15 38 10 C37 19 47 23 47 35 C47 44 41 50 32 52Z" fill="var(--vital)"/></svg>
-        <span class="tag">Pilar III</span>
-        <h3>Vitalidad</h3>
-        <p>Medicina del estilo de vida: alimentación, movimiento, descanso y hábitos que sostienen tu energía cada día.</p>
-        <div class="chips"><span>Alimentación</span><span>Movimiento</span><span>Descanso</span><span>Hábitos</span><span>Energía</span></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="method" id="metodo" data-sec="metodo" data-sec-name="El método">
-  <div class="wrap">
-    <div class="method-top">
-      <div class="rv">
-        <p class="eyebrow">El método</p>
-        <h2 style="margin-top:16px">Cada semana, una vuelta <em>completa</em>.</h2>
-      </div>
-      <p class="lead rv">Una vuelta reúne una cápsula de Espíritu, una de Prosperidad y una de Vitalidad. La semana siguiente el ciclo se repite con un nivel más de profundidad, de modo que ningún pilar se queda atrás. Las cápsulas se eligen según tu Rueda de la Vida: primero las de tus áreas más bajas, y cada vuelta se abre al comenzar su semana.</p>
-    </div>
-
-    <div class="weeks">
-      <div class="week rv"><span class="wk">Semana 1</span>
-        <ol>
-          <li><i class="dot d-s"></i><span><small>Espíritu</small>Por qué sufrimos y qué podemos hacer</span></li>
-          <li><i class="dot d-m"></i><span><small>Prosperidad</small>Págate primero a ti</span></li>
-          <li><i class="dot d-v"></i><span><small>Vitalidad</small>Agua y luz al despertar</span></li>
-        </ol></div>
-      <div class="week rv"><span class="wk">Semana 2</span>
-        <ol>
-          <li><i class="dot d-s"></i><span><small>Espíritu</small>Vivir sabiendo que el tiempo es limitado</span></li>
-          <li><i class="dot d-m"></i><span><small>Prosperidad</small>Lo que suma y lo que resta a tu patrimonio</span></li>
-          <li><i class="dot d-v"></i><span><small>Vitalidad</small>Caminar como medicina</span></li>
-        </ol></div>
-      <div class="week rv"><span class="wk">Semana 3</span>
-        <ol>
-          <li><i class="dot d-s"></i><span><small>Espíritu</small>Fluir en lugar de forzar</span></li>
-          <li><i class="dot d-m"></i><span><small>Prosperidad</small>Las creencias que frenan tu economía</span></li>
-          <li><i class="dot d-v"></i><span><small>Vitalidad</small>Volver a la comida real</span></li>
-        </ol></div>
-      <div class="week next rv"><b>Y la ruta continúa</b><span>13, 26 o 52 semanas, según tu disponibilidad. Cada vuelta se abre en su semana y se apoya en la anterior.</span></div>
-    </div>
-
-    <div class="planner rv">
-      <div>
-        <h3>Tu ruta se ajusta a tu tiempo</h3>
-        <p>Eliges qué días y cuántos minutos puedes dedicar cada semana. Con eso, Áurea calcula la duración ideal de tu ruta y reparte tus cápsulas en esos días.</p>
-        <div class="seg" data-lock="plan-seg" role="group" aria-label="Tiempo disponible por semana">
-          <button type="button" id="r3" data-m="3" aria-pressed="false"><b>3 meses</b><span>4 h o más por semana</span><em>Ruta intensiva</em></button>
-          <button type="button" id="r6" data-m="6" aria-pressed="true"><b>6 meses</b><span>2 a 4 h por semana</span><em>Ruta profunda</em></button>
-          <button type="button" id="r12" data-m="12" aria-pressed="false"><b>12 meses</b><span>Menos de 2 h por semana</span><em>Ruta gradual</em></button>
-        </div>
-      </div>
-      <div>
-        <div class="stats" data-lock="plan-stats">
-          <div class="stat"><b id="sWeeks">26</b><span>semanas de ruta</span></div>
-          <div class="stat"><b id="sCaps">78</b><span>cápsulas</span></div>
-          <div class="stat"><b id="sRank" class="word">Claridad</b><span>nivel alcanzable</span></div>
-        </div>
-        <div class="ribbon" id="ribbon" data-lock="plan-ribbon" aria-hidden="true"></div>
-        <p class="ribbon-cap">Cada cuadro es una cápsula: Espíritu, Prosperidad, Vitalidad</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="caps" id="capsulas" data-sec="capsulas" data-sec-name="Así es una cápsula">
-  <div class="wrap">
-    <p class="eyebrow rv">Así es una cápsula</p>
-    <h2 class="rv" style="margin-top:16px">Cinco minutos, una idea y una práctica para la semana.</h2>
-    <div class="cap-grid">
-      <article class="cap rv" data-p="s">
-        <div class="cap-meta"><span>Espíritu</span><span>4 min</span></div>
-        <h3>Vivir sabiendo que el tiempo es limitado</h3>
-        <blockquote>Recordar que nuestro tiempo tiene un final no es pesimismo. Es la forma más directa de dejar de posponer lo importante y soltar lo que no lo es.</blockquote>
-        <p class="task"><b>Práctica:</b> antes de dormir, anota algo valioso de tu día y algo que puedes soltar.</p>
-        <div class="origin"><span>Origen de la idea</span><b>Estoicismo</b><small>La práctica romana del <i>memento mori</i>, “recuerda que morirás”.</small></div>
-      </article>
-      <article class="cap rv" data-p="m">
-        <div class="cap-meta"><span>Prosperidad</span><span>5 min</span></div>
-        <h3>Págate primero a ti</h3>
-        <blockquote>La mayoría de las personas paga todas sus cuentas y ahorra lo que sobra. La idea es invertir el orden: apartar tu parte antes de gastar, aunque sea un porcentaje pequeño.</blockquote>
-        <p class="task"><b>Práctica:</b> programa una transferencia automática a una cuenta de ahorro el día que recibes tus ingresos.</p>
-        <div class="origin"><span>Origen de la idea</span><b>Finanzas personales clásicas</b><small>Principio popularizado por George S. Clason en 1926.</small></div>
-      </article>
-      <article class="cap rv" data-p="v">
-        <div class="cap-meta"><span>Vitalidad</span><span>4 min</span></div>
-        <h3>La luz de la mañana ordena tu día</h3>
-        <blockquote>La luz natural al despertar le indica a tu cuerpo que el día comenzó. Unos minutos al aire libre mejoran tu energía, tu ánimo y la calidad de tu descanso.</blockquote>
-        <p class="task"><b>Práctica:</b> sal a la luz natural durante diez minutos antes de revisar el celular, siete días seguidos.</p>
-        <div class="origin"><span>Origen de la idea</span><b>Medicina del estilo de vida</b><small>Investigación sobre el ritmo circadiano.</small></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="mentor" id="mentor" data-sec="mentor" data-sec-name="Tu mentor">
+<section class="cuad" id="cuadrante" data-sec="cuadrante" data-sec-name="Cuadrante de vida plena">
   <div class="wrap">
     <div class="rv">
-      <p class="eyebrow">Tu mentor</p>
-      <h2 style="margin-top:16px">Primero te conoce. <em>Después</em> te guía.</h2>
-      <p class="lead" style="margin-top:20px">Áurea te hace unas preguntas sencillas, entiende en qué punto estás en cada área de tu vida y diseña tu ruta. Así se ve dentro de la app.</p>
-      <ul>
-        <li><span class="dot d-s" style="margin-top:9px"></span><span><b>Tu Rueda de la Vida.</b> Ocho áreas de tu vida en un gráfico: cómo estás hoy y dónde poner atención primero.</span></li>
-        <li><span class="dot d-m" style="margin-top:9px"></span><span><b>Ruta a tu medida.</b> Empieza por las áreas que más lo necesitan y dura 3, 6 o 12 meses según tu disponibilidad.</span></li>
-        <li><span class="dot d-v" style="margin-top:9px"></span><span><b>Acompañamiento semanal.</b> Tres cápsulas por semana, en los días que tú elijas. Vuelve a evaluarte cuando quieras y compara tu rueda de hoy con la inicial.</span></li>
+      <p class="eyebrow">Nuevo · Cuadrante de vida plena</p>
+      <h2 style="margin-top:14px">Lo que te suma, <em>lo que te resta</em>.</h2>
+      <p class="lead">Todo lo que hay en tu vida cabe en uno de cuatro cuadrantes. Dos preguntas bastan para ubicarlo: ¿lo necesitas? ¿te hace bien?</p>
+      <ul class="cuad-keys">
+        <li data-q="tr"><b>Cuídalo</b><span>Lo necesitas y te hace bien.</span></li>
+        <li data-q="br"><b>Disfrútalo</b><span>Te hace bien, sin que ocupe lo esencial.</span></li>
+        <li data-q="tl"><b>Acéptalo</b><span>Lo necesitas, aunque te cueste. Ponle límites.</span></li>
+        <li data-q="bl"><b>Cámbialo</b><span>Te quita energía. Suéltalo o reemplázalo.</span></li>
       </ul>
+      <p class="cuad-cta"><a class="btn btn-primary" href="app.html">Hacer mi cuadrante</a></p>
     </div>
-    <figure class="botmock rv" data-lock="mock-registro" aria-label="Vista del mentor dentro de la app Áurea">
-      <div class="bm-bar"><i></i><i></i><i></i><span>Áurea · Registro</span></div>
-      <div class="bm-body">
-        <div class="bm-orb"><canvas id="bmOrb"></canvas></div>
-        <p class="bm-q" id="bmQ"></p>
-        <p class="bm-h" id="bmH"></p>
-        <div class="bm-ans" id="bmA"></div>
+    <figure class="cq rv" data-lock="cuad-demo" aria-label="Ejemplo del Cuadrante de vida plena">
+      <div class="cq-top"><span class="cq-cat" id="cqCat">Personas</span><span class="cq-pct"><b id="cqPct">0</b>% te hace bien</span></div>
+      <p class="cq-ask" id="cqAsk">&nbsp;</p>
+      <div class="cq-board" id="cqBoard">
+        <span class="cq-ax cq-ax-t">Lo necesito</span><span class="cq-ax cq-ax-b">No lo necesito</span>
+        <span class="cq-ax cq-ax-l">No me hace bien</span><span class="cq-ax cq-ax-r">Me hace bien</span>
+        <div class="cq-q" data-q="tl"><b>Acéptalo</b><div class="cq-items"></div></div>
+        <div class="cq-q" data-q="tr"><b>Cuídalo</b><div class="cq-items"></div></div>
+        <div class="cq-q" data-q="bl"><b>Cámbialo</b><div class="cq-items"></div></div>
+        <div class="cq-q" data-q="br"><b>Disfrútalo</b><div class="cq-items"></div></div>
       </div>
-      <div class="bm-foot"><span class="bm-btn ghost">← Anterior</span><span class="bm-dots" id="bmD"></span><span class="bm-btn">Siguiente</span></div>
     </figure>
-  </div>
-</section>
-
-<section class="ai" id="conversa" data-sec="conversa" data-sec-name="Conversación personalizada">
-  <div class="wrap">
-    <div class="rv">
-      <p class="eyebrow">Áurea Mentor · Conversación personalizada</p>
-      <h2 style="margin-top:16px">Pregúntale lo que necesites. <em>Te responde a ti.</em></h2>
-      <p class="lead">Áurea conoce tu nombre, tu meta, tu Rueda de la Vida y las cápsulas de tu semana. Por eso sus respuestas no son consejos genéricos: parten de tu situación y terminan en un paso concreto que puedes dar hoy.</p>
-      <div class="ai-feats">
-        <div class="ai-feat"><b>Conversa con Áurea</b><p>Escribe tu duda con tus palabras: una decisión, un mal día, una meta que se estancó.</p></div>
-        <div class="ai-feat"><b>Explora a tu ritmo</b><p>Libros, autores y filosofías elegidos para tus áreas más bajas, explicados en lenguaje sencillo.</p></div>
-        <div class="ai-feat"><b>Tu lista de lectura</b><p>Guarda los libros que te recomienda y tenlos a mano cuando quieras.</p></div>
-        <div class="ai-feat"><b>Del mentor a tu diario</b><p>Lleva cualquier respuesta o idea a tu diario para escribir sobre ella.</p></div>
-      </div>
-      <div class="ai-topics" aria-label="Temas del mentor"><span>Libros</span><span>Autores</span><span>Filosofías</span><span>Los tres pilares</span><span>Tu Rueda de la Vida</span><span>Creencias limitantes</span><span>Una idea para hoy</span></div>
-      <p class="ai-quota"><span>Conversaciones incluidas:</span><span><b data-ai-trial>40</b> en tu periodo de prueba</span><span><b data-ai-paid>300</b> al mes con tu plan</span></p>
-    </div>
-    <figure class="aimock rv" data-lock="mock-mentor" aria-label="Ejemplo de una conversación con Áurea">
-      <div class="bm-bar"><i></i><i></i><i></i><span>Áurea · Mentor</span></div>
-      <div class="ai-body">
-        <p class="ai-ask" id="aiQ"></p>
-        <div class="ai-who"><canvas id="aiOrb"></canvas>Áurea responde</div>
-        <p class="ai-ans" id="aiA"></p>
-        <div class="ai-acts wait" id="aiB"><span>Hacer otra pregunta</span><span>Llevarlo a mi diario</span></div>
-      </div>
-      <p class="ai-left" id="aiL">Te quedan 37 consultas este mes</p>
-    </figure>
-  </div>
-</section>
-
-<section class="diary" id="diario" data-sec="diario" data-sec-name="Diario personal">
-  <div class="wrap">
-    <p class="eyebrow rv">Diario personal</p>
-    <h2 class="rv" style="margin-top:16px">Cada día empieza con una intención y <em>termina con una revisión</em>.</h2>
-    <p class="lead rv">Marco Aurelio escribía cada noche para sí mismo; esas notas son hoy las <i>Meditaciones</i>. Séneca repasaba antes de dormir qué había hecho bien y qué podía mejorar. Tu diario recoge esa misma práctica en dos momentos del día, guiados por Áurea.</p>
-    <div class="dia-cards">
-      <article class="dcard am rv">
-        <span class="dk">Mañana · Intención</span>
-        <h3>¿Cómo te sientes al empezar el día?</h3>
-        <div class="dmoods" aria-hidden="true"><i>Difícil</i><i>Bajo</i><i>Normal</i><i class="on">Bien</i><i>Pleno</i></div>
-        <p class="dq">«¿Qué paso, por pequeño que sea, quieres dar hoy hacia tu meta?»</p>
-        <div class="dl"><span>Tu respuesta</span><span>Mi intención para hoy</span></div>
-      </article>
-      <article class="dcard pm rv">
-        <span class="dk">Noche · Revisión</span>
-        <h3>¿Cómo te sientes al terminar el día?</h3>
-        <div class="dmoods" aria-hidden="true"><i>Difícil</i><i>Bajo</i><i class="on">Normal</i><i>Bien</i><i>Pleno</i></div>
-        <p class="dq">«Antes de dormir, Séneca se preguntaba qué había hecho bien y qué podía mejorar.»</p>
-        <div class="dl"><span>¿Qué hice bien hoy?</span><span>¿Qué haría distinto?</span><span>Tres cosas que agradezco hoy</span></div>
-      </article>
-    </div>
-    <div class="dia-notes">
-      <div class="rv"><b>Preguntas a tu medida</b><p>Cada mañana Áurea te propone una pregunta ligada al pilar que trabajas ese día.</p></div>
-      <div class="rv"><b>Tu constancia, a la vista</b><p>Días seguidos, calendario del mes y tus páginas anteriores para releerte y descubrir patrones.</p></div>
-      <div class="rv"><b>Solo para ti</b><p>Nadie más puede leer lo que escribes, ni siquiera el equipo de Áurea.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="ranks" id="niveles" data-sec="niveles" data-sec-name="Niveles">
-  <div class="wrap">
-    <p class="eyebrow rv">Niveles</p>
-    <h2 class="rv" style="margin-top:16px">Tu progreso, visible en cada etapa.</h2>
-    <p class="lead rv" style="margin-top:18px">Cada cápsula y cada práctica completada suman a tu nivel. Los niveles más altos reconocen la constancia de quienes ya recorrieron el camino y sirven de referencia para quienes comienzan.</p>
-    <div class="ladder">
-      <div class="rank rv" style="--i:0"><div class="bar"></div><span class="lvl">NIVEL I</span><b>Origen</b><small>Comienzas tu ruta.</small></div>
-      <div class="rank rv" style="--i:1"><div class="bar"></div><span class="lvl">NIVEL II</span><b>Despertar</b><small>4 semanas completas.</small></div>
-      <div class="rank rv" style="--i:2"><div class="bar"></div><span class="lvl">NIVEL III</span><b>Práctica</b><small>8 semanas y tus primeros hábitos.</small></div>
-      <div class="rank rv" style="--i:3"><div class="bar"></div><span class="lvl">NIVEL IV</span><b>Constancia</b><small>13 semanas. Ruta de 3 meses.</small></div>
-      <div class="rank rv" style="--i:4"><div class="bar"></div><span class="lvl">NIVEL V</span><b>Claridad</b><small>26 semanas. Ruta de 6 meses.</small></div>
-      <div class="rank rv" style="--i:5"><div class="bar"></div><span class="lvl">NIVEL VI</span><b>Maestría</b><small>39 semanas de práctica.</small></div>
-      <div class="rank rv" style="--i:6"><div class="bar"></div><span class="lvl">NIVEL VII</span><b>Plenitud</b><small>52 semanas. La espiral completa.</small></div>
-    </div>
   </div>
 </section>
 
 <section class="price" id="precio" data-sec="precio" data-sec-name="Precio">
   <div class="wrap">
     <p class="eyebrow rv">Precio</p>
-    <h2 class="rv" style="margin-top:16px" data-trial-h2>Comienza con 15 días de prueba.</h2>
-    <p class="lead rv">Explora el método, conversa con Áurea y escribe tu diario durante <span data-trial-days>15</span> días, sin tarjeta. Después, elige el plan que mejor se ajuste a tu ruta.</p>
+    <h2 class="rv" style="margin-top:14px" data-trial-h2>Comienza con 15 días de prueba.</h2>
+    <p class="lead rv">Usa todo el programa durante <span data-trial-days>15</span> días. Registras tu tarjeta al empezar y no se cobra nada hasta que termine la prueba; puedes cancelar antes.</p>
     <div class="plans">
       <div class="plan rv">
         <span class="eyebrow">Mensual</span>
         <div class="amt">$<span data-price-m>9,99</span> <small>USD / mes</small></div>
         <ul>
           <li data-trial-li>Prueba de 15 días para empezar</li>
-          <li>Ruta personal de 3, 6 o 12 meses según tu Rueda de la Vida</li>
+          <li>Rueda de la vida y Cuadrante de vida plena</li>
           <li>Tres cápsulas nuevas cada semana</li>
-          <li><span>Áurea Mentor: <span data-ai-paid>300</span> conversaciones al mes</span></li>
+          <li><span>Mentor personalizado: <span data-ai-paid>300</span> conversaciones al mes</span></li>
           <li>Diario personal de mañana y noche</li>
-          <li>Niveles y seguimiento de progreso</li>
         </ul>
         <a class="btn btn-ghost" href="app.html">Comenzar</a>
       </div>
@@ -757,7 +425,6 @@ nav.top .wrap>.btn{margin-left:auto}
           <li>Todo lo del plan mensual</li>
           <li><span>Equivale a $<span data-price-am>6,58</span> al mes</span></li>
           <li>Pensado para la ruta de 12 meses</li>
-          <li>Acceso anticipado a nuevas rutas</li>
         </ul>
         <a class="btn btn-primary" href="app.html">Comenzar</a>
       </div>
@@ -765,38 +432,17 @@ nav.top .wrap>.btn{margin-left:auto}
   </div>
 </section>
 
-<section class="getapp" id="app" data-sec="app" data-sec-name="Instalar la app">
-  <div class="wrap">
-    <div class="rv">
-      <p class="eyebrow">Áurea en tu celular</p>
-      <h2>Instálala como una app, <em>sin tiendas</em>.</h2>
-      <p class="lead">Lleva tu ruta, tu diario y a Áurea Mentor en la pantalla de inicio. Se abre a pantalla completa, se actualiza sola y no ocupa casi espacio.</p>
-      <div class="ga-btns" data-lock="instalar">
-        <button type="button" class="ga-btn" id="gaAndroid"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52ZM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z"/></svg><span><small>Instalar en</small><b>Android</b></span></button>
-        <button type="button" class="ga-btn" id="gaIos"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8a4.6 4.6 0 0 0-3.6-2c-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8a4.9 4.9 0 0 0-4.1 2.5c-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4a10.6 10.6 0 0 0 1.4-2.8 4.3 4.3 0 0 1-2.5-4.2ZM14 5.2a4.4 4.4 0 0 0 1-3.2 4.5 4.5 0 0 0-2.9 1.5 4.2 4.2 0 0 0-1.1 3.1 3.7 3.7 0 0 0 3-1.4Z"/></svg><span><small>Instalar en</small><b>iPhone</b></span></button>
-      </div>
-      <p class="ga-note">Sencillo y seguro. No necesitas Play Store ni App Store: se instala directo desde esta página.</p>
-      <p class="ga-done">Ya estás usando Áurea como app. 🌿</p>
-    </div>
-    <div class="ga-phone rv" aria-hidden="true"><div class="ga-screen"><i></i><i></i><i></i><i></i><i></i><span class="me"><img src="icons/aurea-192.png?v=2" alt=""><b>Áurea</b></span><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-  </div>
-</section>
-<div class="ga-ov" id="gaOv" hidden><div class="ga-sheet" role="dialog" aria-modal="true" aria-labelledby="gaT"><button class="x" type="button" aria-label="Cerrar">✕</button><h3 id="gaT"></h3><div id="gaB"></div></div></div>
-
 <section class="faq" id="preguntas" data-sec="preguntas" data-sec-name="Preguntas frecuentes">
   <div class="wrap">
     <div class="rv">
       <p class="eyebrow">Preguntas frecuentes</p>
-      <h2 style="margin-top:16px">Antes de comenzar.</h2>
+      <h2 style="margin-top:14px">Antes de comenzar.</h2>
     </div>
     <div class="rv">
-      <details><summary>¿Necesito conocimientos previos?</summary><p>No. Las cápsulas están escritas para quien empieza. Son breves, claras y cada una termina con una práctica sencilla.</p></details>
-      <details><summary>¿Cuánto tiempo requiere?</summary><p>Entre 5 y 15 minutos, tres días por semana. Tu mentor ajusta la ruta a 3, 6 o 12 meses según tu disponibilidad.</p></details>
-      <details><summary>¿Tiene orientación religiosa?</summary><p>No. Las cápsulas se inspiran en tradiciones filosóficas y de sabiduría de distintas culturas, como el Estoicismo, el Budismo, el Taoísmo, el Hermetismo y la Metafísica, presentadas como herramientas prácticas. Al final de cada una te contamos su origen.</p></details>
-      <details><summary>¿Qué es Áurea Mentor?</summary><p>Es tu mentor personalizado dentro de la app, creado para acompañar el método de La Espiral de la Plenitud. Conoce tu ruta y tus respuestas para orientarte, pero no reemplaza a un profesional de la salud, de la psicología ni de las finanzas.</p></details>
-      <details><summary>¿Cuántas conversaciones con Áurea tengo?</summary><p>Durante el periodo de prueba tienes <span data-ai-trial>40</span> conversaciones en total, y con tu plan, <span data-ai-paid>300</span> al mes. Dentro de la app siempre ves cuántas te quedan.</p></details>
-      <details><summary>¿Mi diario es privado?</summary><p>Sí. Solo tú puedes leer lo que escribes, ni siquiera el equipo de Áurea. Lo único que se usa, sin tus textos, es cómo te sientes, para estadísticas generales.</p></details>
-      <details><summary data-trial-faq>¿Qué ocurre al terminar el periodo de prueba?</summary><p>Te avisamos antes de que termine. Si deseas continuar, eliges tu plan y pagas con tarjeta. Si no, tu acceso se pausa sin ningún cargo.</p></details>
+      <details><summary>¿Cuánto tiempo requiere?</summary><p>Entre 5 y 15 minutos, tres días por semana. Tu ruta dura 3, 6 o 12 meses según tu disponibilidad. No necesitas conocimientos previos.</p></details>
+      <details><summary>¿Tiene orientación religiosa?</summary><p>No. Las cápsulas se inspiran en tradiciones de sabiduría de distintas culturas, presentadas como herramientas prácticas. Al final de cada una te contamos su origen.</p></details>
+      <details><summary>¿Qué es Áurea Mentor?</summary><p>Tu mentor personalizado dentro de la app. Conoce tu ruta y tus respuestas para orientarte, pero no reemplaza a un profesional de la salud, de la psicología ni de las finanzas.</p></details>
+      <details><summary data-trial-faq>¿Qué ocurre al terminar el periodo de prueba?</summary><p>Te avisamos antes de que termine. Si deseas continuar, no haces nada: se cobra el plan que elegiste. Si no, cancelas antes desde Mi perfil y no se hace ningún cargo.</p></details>
       <details><summary>¿Puedo cancelar en cualquier momento?</summary><p>Sí. Cancelas desde tu perfil y conservas tu nivel si decides regresar.</p></details>
     </div>
   </div>
@@ -805,8 +451,9 @@ nav.top .wrap>.btn{margin-left:auto}
 <section class="final" id="final" data-sec="final" data-sec-name="Llamado final">
   <div class="wrap">
     <h2 class="rv">Tu ruta comienza <em>esta semana</em>.</h2>
-    <p class="lead rv">Tres cápsulas, un mentor que te conoce y un diario para cada día. Tu primer paso en cada pilar de tu vida.</p>
-    <div class="hero-cta rv"><a class="btn btn-primary" href="app.html" data-trial-cta>Empezar el programa</a></div>
+    <p class="lead rv">Tres minutos para conocerte. Cinco minutos al día para avanzar.</p>
+    <div class="hero-cta rv"><a class="btn btn-primary btn-lg" href="app.html" data-trial-cta>Empezar el programa</a></div>
+    <p class="hero-note rv">Prueba durante <span data-trial-days>15</span> días, sin compromiso. Hoy no se cobra nada.</p>
   </div>
 </section>
 
@@ -818,6 +465,8 @@ nav.top .wrap>.btn{margin-left:auto}
     <a class="adm-link" href="app.html#admin">Administración</a>
   </div>
 </footer>
+
+<div class="mcta" id="mcta" aria-hidden="true"><a class="btn btn-primary" href="app.html" data-trial-cta data-zona="Barra fija" tabindex="-1">Empezar el programa</a></div>
 
 <script>
 /* Contenido de la landing editable desde Administración → Landing.
@@ -1012,115 +661,48 @@ nav.top .wrap>.btn{margin-left:auto}
   new MutationObserver(function(){readPal(); if(reduce) draw();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   loop();
 
-  /* ---------- Máquina de escribir ---------- */
-  function typeInto(el, text, speed, done){
-    if(reduce){ el.textContent=text; done&&done(); return; }
-    var i=0, caret=document.createElement('span'); caret.className='caret';
-    var node=document.createTextNode(''); el.appendChild(node); el.appendChild(caret);
-    (function step(){ node.data=text.slice(0,++i); if(i<text.length) setTimeout(step, /[.?,]/.test(text[i-1])?speed*8:speed); else { caret.remove(); done&&done(); } })();
-  }
-  /* ---------- Vista del bot (animación en bucle) ---------- */
+  /* ---------- Cuadrante de vida plena: demostración animada ---------- */
   (function(){
-    var q=document.getElementById('bmQ'), h=document.getElementById('bmH'), ans=document.getElementById('bmA'), dots=document.getElementById('bmD'), oc=document.getElementById('bmOrb');
-    if(!q) return;
-    var scenes=[
-      {q:'PARA EMPEZAR, ¿CÓMO TE GUSTA QUE TE LLAMEN?', h:'ASÍ TE LLAMARÉ DURANTE TU RUTA.', a:'<div class="bm-field">'+(LEN?LEN.scenes[0].f:'TU NOMBRE')+'</div>', d:1},
-      {q:'DEL 1 AL 10, ¿CUÁNTA PAZ INTERIOR SIENTES HOY?', h:'NO HAY RESPUESTAS CORRECTAS.', a:'<div class="bm-scale">'+[1,2,3,4,5,6,7,8,9,10].map(function(n){return '<span'+(n===6?' class="on"':'')+'>'+n+'</span>';}).join('')+'</div>', d:3},
-      {q:'¿QUÉ DÍAS Y CUÁNTO TIEMPO PUEDES DEDICARLE A TU CRECIMIENTO?', h:'TU RUTA SE AJUSTA A TU DISPONIBILIDAD.', a:'<div class="bm-cards bm-days">'+[['L',60],['M',0],['X',30],['J',0],['V',60],['S',90],['D',0]].map(function(d,i){ return LEN?[LEN.days[i],d[1]]:d; }).map(function(d){return '<span'+(d[1]?' class="on"':'')+'><b>'+d[0]+'</b>'+(d[1]?'<small>'+d[1]+' min</small>':'<small>—</small>')+'</span>';}).join('')+'</div>', d:2}
-    ];
-    if(LEN) scenes.forEach(function(sc,i){ sc.q=LEN.scenes[i].q; sc.h=LEN.scenes[i].h; });
-    var si=0, busy=false;
-    function typeG(el,text,speed,done){
-      if(reduce){ el.textContent=text; return done(); }
-      var sh=document.createElement('span'), c=document.createElement('span'), rs=document.createElement('span');
-      c.className='bm-caret'; rs.className='bm-ghost'; rs.textContent=text; el.innerHTML=''; el.appendChild(sh); el.appendChild(c); el.appendChild(rs);
-      var i=0; (function st(){ i++; sh.textContent=text.slice(0,i); rs.textContent=text.slice(i); if(i<text.length) setTimeout(st, /[.?,]/.test(text[i-1])?speed*7:speed); else { c.remove(); done(); } })();
+    var board=document.getElementById('cqBoard'), ask=document.getElementById('cqAsk'), cat=document.getElementById('cqCat'), pct=document.getElementById('cqPct');
+    if(!board) return;
+    var T=LEN&&LEN.cuad?LEN.cuad:{need:'¿Lo necesitas?',good:'¿Te hace bien?',yes:'Sí',no:'No',sets:[
+      {c:'Personas',i:[['Mi pareja','tr'],['Mi jefe','tl'],['Un amigo cercano','br'],['Alguien que solo se queja','bl'],['Mis hijos','tr']]},
+      {c:'Hábitos',i:[['Hacer ejercicio','tr'],['Trasnochar','bl'],['Leer antes de dormir','br'],['El trayecto al trabajo','tl'],['Revisar el celular al despertar','bl']]},
+      {c:'Vida digital',i:[['Videollamadas con la familia','tr'],['Notificaciones todo el día','bl'],['Una serie el fin de semana','br'],['Correos del trabajo','tl'],['Redes sin fin antes de dormir','bl']]}]};
+    function box(q){ return board.querySelector('.cq-q[data-q="'+q+'"] .cq-items'); }
+    function yn(v){ return '<span class="'+(v?'y':'n')+'">'+(v?T.yes:T.no)+'</span>'; }
+    var si=0, ii=0, good=0, started=false;
+    function clear(){ [].forEach.call(board.querySelectorAll('.cq-items .cq-chip'),function(c){ c.classList.add('out'); }); setTimeout(function(){ [].forEach.call(board.querySelectorAll('.cq-items'),function(b){ b.innerHTML=''; }); next(); },450); }
+    function next(){
+      var set=T.sets[si];
+      if(ii===0){ cat.textContent=set.c; good=0; pct.textContent='0'; }
+      if(ii>=set.i.length){ ask.innerHTML='&nbsp;'; si=(si+1)%T.sets.length; ii=0; if(!reduce) setTimeout(clear,3200); return; }
+      var it=set.i[ii], q=it[1], need=q[0]==='t', ok=q[1]==='r';
+      var qt=T.qt||['«','»']; ask.innerHTML=qt[0]+it[0]+qt[1]+'<br><i>'+T.need+'</i> '+yn(need)+' · <i>'+T.good+'</i> '+yn(ok);
+      var chip=document.createElement('span'); chip.className='cq-chip ghost'; chip.textContent=it[0]; chip.style.setProperty('--c','var(--'+({tl:'spirit',tr:'accent',bl:'vital',br:'matter'})[q]+')');
+      box(q).appendChild(chip);
+      function land(){ chip.classList.remove('ghost'); if(ok) good++; ii++; pct.textContent=Math.round(good/ii*100); setTimeout(next,reduce?0:900); }
+      if(reduce){ land(); return; }
+      var br=board.getBoundingClientRect(), cr=chip.getBoundingClientRect(), fly=chip.cloneNode(true);
+      fly.className='cq-chip cq-fly'; fly.style.setProperty('--c',chip.style.getPropertyValue('--c'));
+      var x0=br.width/2-cr.width/2, y0=br.height/2-cr.height/2;
+      fly.style.left='0'; fly.style.top='0'; fly.style.transform='translate('+x0+'px,'+y0+'px) scale(1.08)';
+      board.appendChild(fly);
+      setTimeout(function(){ fly.style.transform='translate('+(cr.left-br.left)+'px,'+(cr.top-br.top)+'px)'; },650);
+      setTimeout(function(){ fly.remove(); land(); },1450);
     }
-    function play(){
-      var sc=scenes[si]; ans.classList.add('wait');
-      dots.innerHTML=''; for(var k=0;k<7;k++){ var i=document.createElement('i'); if(k===sc.d) i.className='on'; dots.appendChild(i); }
-      h.innerHTML='<span class="bm-ghost">'+sc.h+'</span>';
-      typeG(q, sc.q, 60, function(){ setTimeout(function(){ typeG(h, sc.h, 30, function(){ ans.innerHTML=sc.a; ans.classList.remove('wait'); si=(si+1)%scenes.length; if(!reduce) setTimeout(play, 3200); }); }, 300); });
-    }
-    function startMock(){ if(busy) return; busy=true; play(); }
-    if('IntersectionObserver' in window){ new IntersectionObserver(function(es,o){ es.forEach(function(e){ if(e.isIntersecting){ startMock(); o.disconnect(); } }); },{threshold:.3}).observe(q); } else startMock();
-    var ot=0;
-    function orb(){
-      ot+=.016*(window.__aureaSpin||1); var d=Math.min(window.devicePixelRatio||1,2), W=oc.clientWidth, H=oc.clientHeight;
-      if(W){ if(oc.width!==W*d){oc.width=W*d;oc.height=H*d;} var x=oc.getContext('2d'); x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,W,H);
-        var cx=W/2, cy=H/2, R=W*.46, br=1+.04*Math.sin(ot*1.4), turns=3.2, b=Math.log((R*.9)/2)/(turns*2*Math.PI), rot=ot*.9;
-        var g=x.createRadialGradient(cx,cy,0,cx,cy,R*br); g.addColorStop(0,pal.a); g.addColorStop(1,'transparent'); x.globalAlpha=.16; x.fillStyle=g; x.beginPath(); x.arc(cx,cy,R*br,0,7); x.fill();
-        x.globalAlpha=.9; x.strokeStyle=pal.a; x.lineWidth=1.5; x.beginPath();
-        for(var t=0;t<=turns*2*Math.PI;t+=.05){var r=2*Math.exp(b*t)*br, px=cx+r*Math.cos(t+rot), py=cy+r*Math.sin(t+rot); t?x.lineTo(px,py):x.moveTo(px,py);} x.stroke();
-        var cs=[pal.s,pal.m,pal.v]; for(var k=1;k<=9;k++){ var t2=k*2*Math.PI/3, r2=2*Math.exp(b*t2)*br; x.fillStyle=cs[(k-1)%3]; x.beginPath(); x.arc(cx+r2*Math.cos(t2+rot),cy+r2*Math.sin(t2+rot),1.3+k*.3,0,7); x.fill(); }
-        x.globalAlpha=1; }
-      if(!reduce) requestAnimationFrame(orb);
-    }
-    orb();
+    function start(){ if(started) return; started=true; next(); }
+    if('IntersectionObserver' in window){ new IntersectionObserver(function(es,o){ es.forEach(function(e){ if(e.isIntersecting){ start(); o.disconnect(); } }); },{threshold:.35}).observe(board); } else start();
   })();
 
-  /* ---------- Conversación de ejemplo con Áurea ---------- */
+  /* ---------- Barra fija con el botón principal (celular) ---------- */
   (function(){
-    var q=document.getElementById('aiQ'), a=document.getElementById('aiA'), b=document.getElementById('aiB'), l=document.getElementById('aiL'), oc=document.getElementById('aiOrb');
-    if(!q) return;
-    var convs=[
-      {q:'Me cuesta ahorrar. Siempre se me va el dinero antes de fin de mes. ¿Por dónde empiezo?',
-       a:'Ana, tu Rueda muestra Finanzas en 3 de 10, así que empecemos pequeño. Esta semana tu cápsula es «Págate primero a ti»: el día que recibas tu ingreso, aparta un 5 % antes de gastar en cualquier otra cosa. Esta noche anota en tu diario cómo te sentiste al hacerlo.',left:37},
-      {q:'Últimamente me siento sin rumbo. Trabajo mucho, pero no sé para qué.',
-       a:'Te entiendo, Ana. Propósito es hoy tu área más baja, y por eso tu ruta empieza ahí. Una idea para hoy: escribe tres momentos del último mes en los que perdiste la noción del tiempo. Ahí suele asomar lo que te importa. Si quieres, te recomiendo un libro para acompañar esta semana.',left:36}
-    ];
-    if(LEN) convs=LEN.convs;
-    function leftTx(n){ return LEN?LEN.left(n):'Te quedan '+n+' consultas este mes'; }
-    var ci=0; q.textContent=convs[0].q;
-    function typeG(el,text,speed,done){
-      if(reduce){ el.textContent=text; return done(); }
-      var sh=document.createElement('span'), c=document.createElement('span'), rs=document.createElement('span');
-      c.className='bm-caret'; rs.className='bm-ghost'; rs.textContent=text; el.innerHTML=''; el.appendChild(sh); el.appendChild(c); el.appendChild(rs);
-      var i=0; (function st(){ i++; sh.textContent=text.slice(0,i); rs.textContent=text.slice(i); if(i<text.length) setTimeout(st, /[.?,:]/.test(text[i-1])?speed*7:speed); else { c.remove(); done(); } })();
-    }
-    function play(){
-      var cv=convs[ci]; b.classList.add('wait'); a.innerHTML='<span class="bm-ghost">'+cv.a+'</span>'; q.textContent=cv.q; l.textContent=leftTx(cv.left+1);
-      setTimeout(function(){ typeG(a, cv.a, 22, function(){ b.classList.remove('wait'); l.textContent=leftTx(cv.left); ci=(ci+1)%convs.length; if(!reduce) setTimeout(play, 5200); }); }, 900);
-    }
-    if('IntersectionObserver' in window){ new IntersectionObserver(function(es,o){ es.forEach(function(e){ if(e.isIntersecting){ play(); o.disconnect(); } }); },{threshold:.3}).observe(a); } else play();
-    var ot=0;
-    function orb(){
-      ot+=.016*(window.__aureaSpin||1); var d=Math.min(window.devicePixelRatio||1,2), W=oc.clientWidth, H=oc.clientHeight;
-      if(W){ if(oc.width!==W*d){oc.width=W*d;oc.height=H*d;} var x=oc.getContext('2d'); x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,W,H);
-        var cx=W/2, cy=H/2, R=W*.46, turns=2.6, bb=Math.log((R*.9)/1.5)/(turns*2*Math.PI), rot=ot*.9;
-        x.globalAlpha=.95; x.strokeStyle='#2FD3B3'; x.lineWidth=1.3; x.beginPath();
-        for(var t=0;t<=turns*2*Math.PI;t+=.06){var r=1.5*Math.exp(bb*t), px=cx+r*Math.cos(t+rot), py=cy+r*Math.sin(t+rot); t?x.lineTo(px,py):x.moveTo(px,py);} x.stroke();
-        var cs=['#A08BFF','#F4B848','#FF8370']; for(var k=1;k<=6;k++){ var t2=k*2*Math.PI/3, r2=1.5*Math.exp(bb*t2); x.fillStyle=cs[(k-1)%3]; x.beginPath(); x.arc(cx+r2*Math.cos(t2+rot),cy+r2*Math.sin(t2+rot),1+k*.25,0,7); x.fill(); }
-        x.globalAlpha=1; }
-      if(!reduce) requestAnimationFrame(orb);
-    }
-    orb();
+    var bar=document.getElementById('mcta'); if(!bar||!('IntersectionObserver' in window)) return;
+    var a=bar.querySelector('a'), vis={};
+    function upd(){ var on=!Object.keys(vis).some(function(k){ return vis[k]; }); bar.classList.toggle('on',on); bar.setAttribute('aria-hidden',on?'false':'true'); a.tabIndex=on?0:-1; }
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ vis[e.target.getAttribute('data-sec')]=e.isIntersecting; }); upd(); });
+    ['inicio','final','pie'].forEach(function(id){ var s=document.querySelector('[data-sec="'+id+'"]'); if(s) io.observe(s); });
   })();
-
-  /* ---------- Recuadros «Origen de la idea» del mismo alto en las tres cápsulas ---------- */
-  function eqOrigins(){
-    var os=[].slice.call(document.querySelectorAll('.cap-grid .origin')); os.forEach(function(o){ o.style.minHeight=''; });
-    var cs=os.map(function(o){ return o.closest('.cap')||o; });
-    if(os.length<2||Math.abs(cs[0].getBoundingClientRect().top-cs[1].getBoundingClientRect().top)>2) return;
-    var h=Math.max.apply(null,os.map(function(o){ return o.offsetHeight; })); os.forEach(function(o){ o.style.minHeight=h+'px'; });
-  }
-  eqOrigins(); window.addEventListener('resize',eqOrigins); document.addEventListener('aurea:landing',eqOrigins); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(eqOrigins);
-
-  /* ---------- Planificador ---------- */
-  var weeksBy={3:13,6:26,12:52}, rankBy=LEN?LEN.rankBy:{3:'Constancia',6:'Claridad',12:'Plenitud'};
-  var ribbon=document.getElementById('ribbon');
-  function setPlan(m){
-    document.querySelectorAll('.seg button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.m==m?'true':'false'); });
-    var w=weeksBy[m];
-    document.getElementById('sWeeks').textContent=w;
-    document.getElementById('sCaps').textContent=w*3;
-    document.getElementById('sRank').textContent=rankBy[m];
-    ribbon.innerHTML='';
-    var cs=['var(--spirit)','var(--matter)','var(--vital)'];
-    for(var i=0;i<w*3;i++){ var c=document.createElement('i'); c.style.background=cs[i%3]; ribbon.appendChild(c); }
-  }
-  document.querySelectorAll('.seg button').forEach(function(b){ b.addEventListener('click', function(){ setPlan(b.dataset.m); }); });
-  setPlan(6);
 
   /* ---------- Revelado al hacer scroll ---------- */
   if(!reduce && 'IntersectionObserver' in window){
@@ -1172,41 +754,6 @@ nav.top .wrap>.btn{margin-left:auto}
 
 
 <script>
-(function(){
-  var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-  if(standalone) document.documentElement.classList.add('is-standalone');
-  var ua=navigator.userAgent, isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  var isSafari=isIOS&&!/CriOS|FxiOS|EdgiOS|GSA/.test(ua);
-  var deferred=null;
-  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; });
-  window.addEventListener('appinstalled',function(){ deferred=null; document.documentElement.classList.add('is-standalone'); });
-  var ov=document.getElementById('gaOv'), T=document.getElementById('gaT'), B=document.getElementById('gaB');
-  if(!ov) return;
-  function open(t,b){ T.textContent=t; B.innerHTML=b; ov.hidden=false; document.body.style.overflow='hidden'; ov.querySelector('.x').focus(); }
-  function close(){ ov.hidden=true; document.body.style.overflow=''; }
-  ov.querySelector('.x').onclick=close; ov.addEventListener('mousedown',function(e){ if(e.target===ov) close(); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!ov.hidden) close(); });
-  var share='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
-  var plus='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
-  var dots='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
-  var LEN=window.AUREA_LANG==='en'?window.AUREA_LANDING_EN:null;
-  function openEn(t){ var i=t.indexOf('|'); open(t.slice(0,i),t.slice(i+1)); }
-  document.getElementById('gaIos').onclick=function(){
-    if(LEN) return openEn(LEN.ios(isIOS,isSafari,share,plus));
-    open('Instalar en iPhone', (isIOS&&!isSafari?'<p class="tip" style="margin:0 0 14px">Abre esta página en <b>Safari</b>: en iPhone, solo Safari permite instalar apps desde la web.</p>':'')+
-      '<ol><li><span>Abre <b>aureamentor.com</b> en <b>Safari</b>.</span></li><li><span>Toca el botón <b>Compartir</b> '+share+' en la barra de abajo.</span></li><li><span>Elige <b>Agregar a inicio</b> '+plus+'. Si no lo ves, desliza la lista hacia arriba.</span></li><li><span>Toca <b>Agregar</b>. Áurea aparecerá en tu pantalla de inicio.</span></li></ol>'+
-      (!isIOS?'<p class="tip">Estás en una computadora: haz estos pasos desde tu iPhone.</p>':''));
-  };
-  document.getElementById('gaAndroid').onclick=function(){
-    if(deferred){ deferred.prompt(); deferred.userChoice.finally(function(){ deferred=null; }); return; }
-    if(LEN) return openEn(LEN.android(isIOS,dots));
-    open('Instalar en Android','<ol><li><span>Abre <b>aureamentor.com</b> en <b>Chrome</b>.</span></li><li><span>Toca el menú '+dots+' arriba a la derecha.</span></li><li><span>Elige <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.</span></li><li><span>Confirma con <b>Instalar</b>. Áurea quedará junto a tus apps.</span></li></ol>'+
-      (isIOS?'<p class="tip">Estás en un iPhone: usa la opción «Instalar en iPhone».</p>':'<p class="tip">Si estás en una computadora, haz estos pasos desde tu celular Android.</p>'));
-  };
-})();
-</script>
-
-<script>
 /* Tráfico de la landing (sin cookies ni servicios externos): una vista por visita y un evento por clic, a /api/t.
    Solo se guardan contadores por hora; la ubicación es la zona horaria del navegador. */
 (function(){
@@ -1217,10 +764,10 @@ nav.top .wrap>.btn{margin-left:auto}
   var ref=''; try{ if(document.referrer){ var r=new URL(document.referrer); if(r.hostname!==location.hostname) ref=r.hostname; } }catch(e){}
   var tz=''; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){}
   send({t:'v',n:nuevo,tz:tz,r:ref,m:(matchMedia('(pointer:coarse)').matches||/Mobi|Android/i.test(navigator.userAgent))?1:0,l:document.documentElement.lang==='en'?'en':'es'});
-  var NOMBRES={nav:'Menú',inicio:'Inicio',metodo:'Método',mentor:'Mentor',conversa:'Conversa',diario:'Diario',precio:'Precio',app:'Instalar app',preguntas:'Preguntas',final:'Final',pie:'Pie'};
+  var NOMBRES={nav:'Menú',inicio:'Inicio',como:'Cómo funciona',cuadrante:'Cuadrante',precio:'Precio',preguntas:'Preguntas',final:'Final',pie:'Pie'};
   document.addEventListener('click',function(e){
     var el=e.target.closest&&e.target.closest('a,button,summary'); if(!el) return;
-    var sec=el.closest('[data-sec]'), sid=sec?sec.getAttribute('data-sec'):'', zona=NOMBRES[sid]||(sec&&sec.getAttribute('data-sec-name'))||'Página';
+    var sec=el.closest('[data-sec]'), sid=sec?sec.getAttribute('data-sec'):'', zona=el.getAttribute('data-zona')||NOMBRES[sid]||(sec&&sec.getAttribute('data-sec-name'))||'Página';
     var plan=el.closest('.plan'), pl=plan&&plan.querySelector('.eyebrow')?plan.querySelector('.eyebrow').textContent.trim()+' · ':'';
     var txt=(el.getAttribute('data-trk')||el.getAttribute('aria-label')||el.textContent||'').replace(/\s+/g,' ').trim().slice(0,40);
     if(el.id==='gaAndroid') txt='Instalar en Android'; else if(el.id==='gaIos') txt='Instalar en iPhone'; else if(el.id==='langSw'||/^(ES|EN)\s*(ES|EN)?$/.test(txt)) txt='Cambiar idioma';
