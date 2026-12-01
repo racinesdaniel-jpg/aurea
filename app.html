@@ -486,9 +486,9 @@ body{background:var(--bg)}
 .chip.tb-trial{font:inherit;cursor:pointer;background:none;border-color:color-mix(in srgb,var(--accent) 50%,var(--line));color:var(--accent)}
 .avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-size:1.05rem;color:#fff;background:linear-gradient(135deg,var(--spirit),var(--accent));flex:none}
 .app-main{max-width:1180px;margin:0 auto;padding-block:24px 110px;display:grid;gap:24px}
-.bnav{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:40;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;border-radius:22px;
+.bnav{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:40;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:6px;border-radius:22px;
   background:color-mix(in srgb,var(--ink) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 40px -16px rgba(10,14,30,.55)}
-.bnav-b{display:grid;justify-items:center;gap:2px;padding:8px 4px;border:0;border-radius:16px;background:transparent;color:#A9B0CC;font-size:.72rem;font-weight:600;cursor:pointer}
+.bnav-b{display:grid;justify-items:center;gap:2px;padding:8px 2px;border:0;border-radius:16px;background:transparent;color:#A9B0CC;font-size:.68rem;min-width:0;white-space:nowrap;letter-spacing:-.01em;font-weight:600;cursor:pointer}
 .bnav-b[aria-current="page"]{background:rgba(255,255,255,.1);color:#fff}
 .bnav-b[aria-current="page"] svg{color:var(--glow)}
 @media (max-width:420px){.chip.tb-trial{display:none}}
@@ -1049,6 +1049,178 @@ body{background:var(--bg)}
 .le-tpl b{font-size:.9rem}.le-tpl small{color:var(--muted);font-size:.78rem;line-height:1.35}
 .le-drop{display:grid;place-items:center;gap:6px;border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;cursor:pointer;color:var(--muted)}
 .le-drop:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---- Cuadrante de vida plena ---- */
+.q-cuida{--q:var(--accent)}.q-disfruta{--q:var(--matter)}.q-acepta{--q:var(--spirit)}.q-cambia{--q:var(--vital)}
+.cq-banner{grid-template-columns:1fr}
+@media (min-width:760px){.cq-banner:not(.pg-banner){grid-template-columns:minmax(0,1fr) 240px;align-items:center}}
+.cq-banner .kpis{margin-top:22px}
+.cq-cta{margin-top:20px}
+.cq-go{background:#fff;color:#111833}.cq-go:hover{transform:translateY(-1px)}
+.cq-hero{width:100%;max-width:240px;justify-self:center;overflow:visible}
+.cq-banner::after{display:none}
+@media (max-width:759px){.cq-hero{display:none}}
+.cqh-ax{stroke:rgba(255,255,255,.55);stroke-width:1.4;stroke-dasharray:200;stroke-dashoffset:200;animation:cqDraw 1.1s cubic-bezier(.6,.1,.2,1) .15s forwards}
+.cqh-ax.h{animation-delay:.45s}
+.cqh-ar{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:0;animation:cqFade .4s ease 1.1s forwards}.cqh-ar.h{animation-delay:1.3s}
+.cqh-d{fill:var(--c);filter:drop-shadow(0 0 6px var(--c));opacity:0;animation:cqDot 1.2s cubic-bezier(.2,.9,.25,1.15) forwards;animation-delay:calc(1.3s + var(--k)*.22s)}
+.cqh-w text{font-family:var(--f-display);font-size:15px;fill:#fff;text-anchor:middle;opacity:0;animation:cqFade .7s ease forwards;animation-delay:calc(1.9s + var(--k)*.22s)}
+@keyframes cqDraw{to{stroke-dashoffset:0}}
+@keyframes cqFade{to{opacity:1}}
+@keyframes cqDot{0%{opacity:0;transform:translate(0,0) scale(.4)}100%{opacity:1;transform:translate(var(--x),var(--y)) scale(1)}}
+.cq-how ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+@media (min-width:760px){.cq-how ol{grid-template-columns:repeat(3,1fr)}}
+.cq-steps li{display:flex;gap:12px;align-items:flex-start;animation:rise .5s ease both;animation-delay:calc(var(--k)*90ms)}
+.cq-steps li>span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);border:1px solid var(--line);color:var(--accent)}
+.cq-steps b{display:block;font-weight:600}.cq-steps small{color:var(--muted);font-size:.88rem;line-height:1.45;display:block}
+.cq-four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:900px){.cq-four{grid-template-columns:repeat(4,1fr)}}
+.cq-q4{border-radius:16px;padding:14px;background:color-mix(in srgb,var(--q) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--q) 24%,var(--line));display:grid;gap:4px;align-content:start;animation:rise .5s ease both;animation-delay:calc(200ms + var(--k)*90ms)}
+.cq-q4 b{font-family:var(--f-display);font-weight:400;font-size:1.35rem;color:var(--q)}
+.cq-q4 small{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cq-q4 p{font-size:.88rem;line-height:1.45}
+/* Mapa */
+.cq-top{display:grid;gap:24px}
+@media (min-width:1000px){.cq-top{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+.cq-mh p{color:var(--muted);font-size:.9rem;margin-top:2px}
+.cq-map{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;gap:34px 18px;padding:32px 0;isolation:isolate}
+.cq-map::before{content:"";position:absolute;left:50%;top:22px;bottom:22px;width:1px;background:var(--fg);opacity:.35;z-index:-1}
+.cq-map::after{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:var(--fg);opacity:.35;z-index:-1}
+.cq-al{position:absolute;z-index:2;font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--surface);padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.cq-al.t{top:0;left:50%;transform:translateX(-50%)}.cq-al.b{bottom:0;left:50%;transform:translateX(-50%)}
+.cq-al.l{left:0;top:50%;transform:translateY(-50%)}.cq-al.r{right:0;top:50%;transform:translateY(-50%)}
+.cq-cell{min-width:0;min-height:170px;padding:16px 14px;display:flex;flex-direction:column;gap:10px;border-radius:18px;background:color-mix(in srgb,var(--q) 6%,transparent);transition:background .3s}
+.cq-ch{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.cq-ch h3{font-size:clamp(1.2rem,2.4vw,1.6rem);color:var(--q)}
+.cq-ch em{font-style:normal;font-family:var(--f-display);font-size:1.1rem;color:var(--muted)}
+.cq-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cq-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:.4em .8em;border-radius:16px;border:1px solid color-mix(in srgb,var(--q) 35%,var(--line));background:var(--surface);color:var(--fg);font-size:.82rem;font-weight:500;cursor:pointer;animation:cqPop .45s cubic-bezier(.2,.9,.25,1.2) both;animation-delay:calc(var(--k,0)*45ms);transition:transform .15s,border-color .15s}
+.cq-chip:hover{transform:translateY(-1px);border-color:var(--q)}
+.cq-chip svg{flex:none;color:var(--q)}.cq-chip span{min-width:0;overflow-wrap:anywhere;text-align:left;line-height:1.3}
+@keyframes cqPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.cq-empty{color:var(--muted);font-size:.82rem;font-style:italic;opacity:.8}
+@media (max-width:560px){.cq-map{gap:30px 10px}.cq-cell{min-height:130px;padding:12px 10px}.cq-chip{font-size:.76rem;padding:.35em .65em}.cq-al{font-size:.58rem;padding:2px 6px;letter-spacing:.06em}}
+/* Lectura */
+.cq-score{display:flex;align-items:baseline;gap:12px}
+.cq-score b{font-family:var(--f-display);font-weight:300;font-size:4rem;line-height:1;color:var(--accent)}
+.cq-score b small{font-size:.5em}
+.cq-score span{color:var(--muted);font-size:.92rem;line-height:1.35}
+.cq-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;background:var(--line)}
+.cq-bar i{background:var(--q);animation:cqGrow .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+@keyframes cqGrow{from{transform:scaleX(0)}to{transform:none}}
+.cq-leg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.88rem}
+.cq-leg li{display:flex;align-items:center;gap:8px}.cq-leg i{width:9px;height:9px;border-radius:50%;background:var(--q)}.cq-leg b{margin-left:auto;font-family:var(--f-display);font-weight:400}
+.cq-msg{font-family:var(--f-display);font-style:italic;font-size:1.15rem;line-height:1.4;border-top:1px solid var(--line);padding-top:14px}
+.cq-delta{font-size:.85rem;font-weight:600}.cq-delta.up{color:var(--accent)}.cq-delta.down{color:var(--danger)}
+/* Primer paso */
+.cq-focus{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--surface));grid-template-columns:1fr;align-items:center}
+@media (min-width:760px){.cq-focus:has(.cqf-b){grid-template-columns:1fr auto}}
+.cqf-h{display:grid;gap:6px}.cqf-h h2{font-size:clamp(1.4rem,3vw,1.9rem)}
+.cqf-v{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--q)}.cqf-v i{width:8px;height:8px;border-radius:50%;background:var(--q)}
+.cqf-a{color:var(--muted);line-height:1.5}
+.cqf-b{display:flex;gap:10px;flex-wrap:wrap}
+.cqf-pick{display:flex;flex-wrap:wrap;gap:8px}.cqf-pick .cq-chip{font-size:.9rem;padding:.55em 1em}
+.cqf-ok{font-size:.9rem;font-weight:600;color:var(--accent)}
+/* Plan */
+.cq-pg{display:grid;gap:14px}
+@media (min-width:760px){.cq-pg{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.cq-pc{border-radius:18px;border:1px solid color-mix(in srgb,var(--q) 24%,var(--line));background:color-mix(in srgb,var(--q) 5%,var(--surface));padding:16px;display:grid;gap:10px;align-content:start}
+.cq-pch b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.5rem;color:var(--q)}
+.cq-pch small{color:var(--muted);font-size:.86rem;line-height:1.45;display:block}
+.cq-pc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cq-pc li button{width:100%;text-align:left;border:0;background:var(--surface);border-radius:12px;padding:10px 12px;cursor:pointer;display:grid;gap:2px;transition:transform .15s}
+.cq-pc li button:hover{transform:translateX(3px)}
+.cq-pc li b{font-weight:600;font-size:.92rem}.cq-pc li span{color:var(--muted);font-size:.85rem;line-height:1.4}
+/* Categorías */
+.cq-cats-w{display:grid;gap:14px}
+.cq-ch2 h2{font-size:1.4rem}.cq-ch2 p{color:var(--muted);font-size:.9rem}
+.cq-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:760px){.cq-cats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cq-cat{position:relative;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:16px;cursor:pointer;display:grid;gap:4px;align-content:start;min-height:118px;animation:rise .5s ease both;animation-delay:calc(var(--k)*50ms);transition:transform .2s,border-color .2s,box-shadow .2s;overflow:hidden}
+.cq-cat:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:var(--shadow)}
+.cq-ci{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-bottom:6px}
+.cq-cat b{font-weight:600;line-height:1.25}.cq-cat small{color:var(--muted);font-size:.8rem}
+.cq-cat.on::after{content:"✓";position:absolute;top:12px;right:14px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;background:var(--accent);color:var(--accent-fg)}
+.cq-why{gap:0}
+/* Detalle */
+.cq-sh{display:grid;gap:12px}
+.cq-shc{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.cq-shv{border-radius:16px;padding:14px 16px;background:color-mix(in srgb,var(--q) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--q) 30%,var(--line))}
+.cq-shv b{display:block;font-family:var(--f-display);font-weight:400;font-size:2rem;color:var(--q);line-height:1.1}
+.cq-shv small{color:var(--muted);font-size:.85rem}
+.cq-sha span{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.cq-sha p{font-family:var(--f-display);font-size:1.2rem;line-height:1.4;margin-top:4px}
+.cq-shb{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
+/* Experiencia guiada (pantalla completa) */
+.cq-ov{--accent:#2FD3B3;--matter:#F4B848;--spirit:#A08BFF;--vital:#FF8370;--fg:#EEF0F7;--muted:#A9B0CC;--line:rgba(255,255,255,.14);--surface:#151C35;
+  background:#0B0F24;color:#EEF0F7;display:block;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none;animation:cqFade .35s ease both;opacity:0}
+.cq-glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(520px 420px at 10% 0%,rgba(124,92,255,.28),transparent 70%),radial-gradient(520px 420px at 100% 100%,rgba(43,212,180,.2),transparent 70%)}
+.cq-top-b{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:14px;padding:max(14px,env(safe-area-inset-top,0px)) clamp(16px,4vw,32px) 14px;background:linear-gradient(#0B0F24 70%,transparent)}
+.cq-tc{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.9rem;white-space:nowrap;color:#fff}.cq-tc svg{color:var(--accent)}
+.cq-prog{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}.cq-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#8E7BFF);transition:width .6s ease}
+.cq-x{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer;flex:none}
+.cq-stage{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:8px 16px 48px}
+.cq-pane{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;animation:rise .45s ease both}
+.cq-eb{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.cq-qt{font-family:var(--f-display);font-weight:300;font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;min-height:1.2em;color:#fff}
+.cq-hint{color:var(--muted);line-height:1.5}
+.cq-sug,.cq-own{display:flex;flex-wrap:wrap;gap:8px}
+.cq-s{display:inline-flex;align-items:center;gap:6px;padding:.6em 1.05em;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#E6E9F5;font:inherit;font-size:.92rem;cursor:pointer;transition:background .2s,border-color .2s,transform .15s;animation:cqPop .4s cubic-bezier(.2,.9,.25,1.2) both;animation-delay:calc(var(--k,0)*40ms)}
+.cq-s:hover:not(:disabled){border-color:rgba(255,255,255,.4)}
+.cq-s[aria-pressed="true"],.cq-s.on{background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:var(--accent);color:#fff}
+.cq-s[aria-pressed="true"]::before{content:"✓";font-size:.8em;color:var(--accent)}
+.cq-s:disabled{opacity:.35;cursor:default}
+.cq-s button{border:0;background:none;color:inherit;cursor:pointer;padding:0 0 0 4px;opacity:.7;font-size:.8em}
+.cq-add{display:flex;gap:8px}
+.cq-add input{flex:1;min-width:0;font:inherit;font-size:1rem;color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:.75em 1em;outline:none}
+.cq-add input:focus{border-color:var(--accent)}
+.cq-add .btn-ghost{color:#fff;border-color:rgba(255,255,255,.25)}
+.cq-have{font-size:.85rem;color:var(--muted)}
+.cq-next{background:var(--accent);color:#06221D;justify-self:start}
+.cq-next:disabled{opacity:.4;cursor:default}
+.cq-gh{color:#fff;border-color:rgba(255,255,255,.25)}
+/* Plano */
+.cq-plane{position:relative;width:min(100%,540px);aspect-ratio:1;margin:4px auto 0;border-radius:28px;overflow:hidden;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.1);touch-action:none;user-select:none;-webkit-user-select:none}
+.cq-plane::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.28)}
+.cq-plane::after{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:rgba(255,255,255,.28)}
+.cq-pq{position:absolute;width:50%;height:50%;display:flex;padding:7% 8%;transition:background .7s ease}
+.cq-pq[data-q="10"]{left:0;top:0;align-items:flex-start;justify-content:flex-start}.cq-pq[data-q="11"]{right:0;top:0;align-items:flex-start;justify-content:flex-end}
+.cq-pq[data-q="00"]{left:0;bottom:0;align-items:flex-end;justify-content:flex-start}.cq-pq[data-q="01"]{right:0;bottom:0;align-items:flex-end;justify-content:flex-end}
+.cq-pq b{font-family:var(--f-display);font-weight:400;font-size:clamp(1.05rem,3.8vw,1.55rem);line-height:1;color:var(--q);opacity:.32;transition:opacity .6s,transform .6s cubic-bezier(.2,.9,.25,1.3)}
+.cq-plane[data-n="1"] .cq-pq[data-q^="1"],.cq-plane[data-n="0"] .cq-pq[data-q^="0"]{background:rgba(255,255,255,.05)}
+.cq-plane[data-n="1"] .cq-pq[data-q^="0"] b,.cq-plane[data-n="0"] .cq-pq[data-q^="1"] b{opacity:.12}
+.cq-pq.on{background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--q) 40%,transparent),color-mix(in srgb,var(--q) 14%,transparent)) !important}
+.cq-pq.on b{opacity:1;transform:scale(1.18)}
+.cq-pl{position:absolute;z-index:1;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);background:#0F1430;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.cq-pl.t{top:8px;left:50%;transform:translateX(-50%)}.cq-pl.b{bottom:8px;left:50%;transform:translateX(-50%)}
+.cq-pl.l{left:8px;top:50%;transform:translateY(-50%)}.cq-pl.r{right:8px;top:50%;transform:translateY(-50%)}
+.cq-ghost{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:rgba(255,255,255,.35)}
+.cq-tok{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:38%;padding:.55em 1em;border-radius:999px;background:#fff;color:#111833;font-weight:600;font-size:.92rem;line-height:1.25;text-align:center;overflow-wrap:anywhere;cursor:grab;
+  box-shadow:0 10px 30px -8px rgba(0,0,0,.6),0 0 0 6px rgba(255,255,255,.08);transition:left .8s cubic-bezier(.2,.9,.25,1.12),top .8s cubic-bezier(.2,.9,.25,1.12),box-shadow .5s;animation:cqIn .6s cubic-bezier(.2,.9,.25,1.3) both}
+@keyframes cqIn{from{opacity:0;transform:translate(-50%,-50%) scale(.5)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.cq-plane[data-n="1"] .cq-tok{top:30%}.cq-plane[data-n="0"] .cq-tok{top:68%}
+.cq-plane[data-b="1"] .cq-tok{left:75%}.cq-plane[data-b="0"] .cq-tok{left:25%}
+@media (max-width:480px){.cq-tok{font-size:.8rem;padding:.5em .8em}}
+.cq-tok.land{box-shadow:0 10px 30px -8px rgba(0,0,0,.6),0 0 0 6px color-mix(in srgb,var(--q) 45%,transparent),0 0 40px color-mix(in srgb,var(--q) 60%,transparent)}
+.cq-tok.land::after{content:"";position:absolute;inset:-6px;border-radius:999px;border:2px solid var(--q);animation:cqRing 1s ease-out forwards}
+@keyframes cqRing{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.8)}}
+.cq-qa{display:grid;gap:12px;min-height:220px}
+.cq-ans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cq-a{display:flex;align-items:center;justify-content:center;gap:10px;padding:1em .8em;border-radius:18px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,transform .15s;animation:rise .4s ease both}
+.cq-a:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4);transform:translateY(-1px)}
+.cq-a span{font-size:1.2rem;color:var(--accent)}
+.cq-kb{font-size:.78rem;color:rgba(255,255,255,.45)}
+.cq-res{display:grid;gap:8px;padding:18px;border-radius:20px;background:color-mix(in srgb,var(--q) 12%,transparent);border:1px solid color-mix(in srgb,var(--q) 40%,transparent);animation:rise .5s ease .45s both}
+.cq-rk{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cq-res b{font-family:var(--f-display);font-weight:300;font-size:clamp(2.2rem,8vw,3rem);line-height:1;color:var(--q)}
+.cq-res p{font-family:var(--f-display);font-size:1.18rem;line-height:1.4;color:#fff}
+.cq-rb{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px}
+.cq-undo{border:0;background:none;color:var(--muted);font:inherit;font-size:.88rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cq-done .cq-map{--surface:#0F1430;width:100%;max-width:640px;justify-self:center}
+.cq-done .cq-map::before,.cq-done .cq-map::after{background:#fff}
+.cq-done .cq-chip{background:#151C35;color:#EEF0F7;cursor:default}
+.cq-db{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+@media (prefers-reduced-motion:reduce){.cq-tok,.cq-pq,.cq-pq b{transition:none}.cqh-ax,.cqh-ar,.cqh-d,.cqh-w text{animation-duration:.01s;animation-delay:0s}}
 </style>
 
 <div id="root"></div>
@@ -1658,10 +1830,10 @@ function fdateL(t){ return t?new Date(t).toLocaleDateString(LOC,{day:'numeric',m
 /* Volver a evaluar la rueda: se guarda en el historial y la ruta pendiente se reordena */
 function reWheel(){
   var tmp={};
-  runSteps({phase:LX('Tu rueda de la vida','Your wheel of life'),steps:[{key:'_i',type:'info',q:LX('Veamos cómo está hoy tu rueda, '+S.reg.name+'.','Let’s see how your wheel looks today, '+S.reg.name+'.'),hint:LX('Son las mismas 8 preguntas del inicio. Responde según cómo te sientes ahora, con lo primero que te venga a la mente.','They are the same 8 questions from the start. Answer according to how you feel now, with the first thing that comes to mind.'),cta:LX('Comenzar','Begin')}].concat(wheelSteps()),store:tmp,onBackFirst:function(){ renderApp('perfil'); },
+  runSteps({phase:LX('Tu rueda de la vida','Your wheel of life'),steps:[{key:'_i',type:'info',q:LX('Veamos cómo está hoy tu rueda, '+S.reg.name+'.','Let’s see how your wheel looks today, '+S.reg.name+'.'),hint:LX('Son las mismas 8 preguntas del inicio. Responde según cómo te sientes ahora, con lo primero que te venga a la mente.','They are the same 8 questions from the start. Answer according to how you feel now, with the first thing that comes to mind.'),cta:LX('Comenzar','Begin')}].concat(wheelSteps()),store:tmp,onBackFirst:function(){ renderApp('rueda'); },
     onDone:function(){
       var w=wheelFrom(tmp); S.wheelHist=(S.wheelHist||[]).concat([{t:Date.now()+S.dayOffset*86400000,w:w}]);
-      reorderRoute(w); save(); renderApp('perfil'); window.scrollTo(0,0);
+      reorderRoute(w); save(); renderApp('rueda'); window.scrollTo(0,0);
       toast(LX('Tu rueda se actualizó y tus próximas cápsulas se ajustaron.','Your wheel was updated and your next capsules were adjusted.'));
     }});
 }
@@ -1822,6 +1994,8 @@ var tab='ruta';
 var NAV_IC={
   ruta:'<path d="M12 12a1.5 1.5 0 0 1 1.5 1.5A3 3 0 0 1 10.5 16.5 4.5 4.5 0 0 1 6 12a6 6 0 0 1 6-6 7.5 7.5 0 0 1 7.5 7.5A9 9 0 0 1 10.5 21.5"/>',
   progreso:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  rueda:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/><circle cx="12" cy="12" r="2.2"/>',
+  cuadrante:'<path d="M12 2.5v19M2.5 12h19M9.5 5 12 2.5 14.5 5M9.5 19l2.5 2.5 2.5-2.5M5 9.5 2.5 12 5 14.5M19 9.5l2.5 2.5-2.5 2.5"/><circle cx="17" cy="7" r="1.6"/>',
   mentor:'<path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15ZM5 15l.6 1.4L7 17l-1.4.6L5 19l-.6-1.4L3 17l1.4-.6L5 15Z"/>',
   diario:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4ZM5 17a3 3 0 0 1 3-3h11M9 8h6"/>',
   perfil:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/>'};
@@ -1832,7 +2006,7 @@ function renderApp(t){
   root.innerHTML='';
   var L=level(), N=nextLevel(), w=weeksDone(), left=trialLeft();
   var lp=N?Math.round((w-L.w)/(N.w-L.w)*100):100;
-  var TABS=LX([['ruta','Mi ruta','Mi ruta'],['progreso','Progreso','Progreso'],['mentor','Mentor','Mentor'],['diario','Diario personal','Diario']],[['ruta','My path','Path'],['progreso','Progress','Progress'],['mentor','Mentor','Mentor'],['diario','Personal journal','Journal']]);
+  var TABS=LX([['ruta','Mi ruta','Ruta'],['progreso','Progreso','Progreso'],['rueda','Rueda de la vida','Rueda'],['cuadrante','Cuadrante de vida plena','Cuadrante'],['mentor','Mentor','Mentor'],['diario','Diario personal','Diario']],[['ruta','My path','Path'],['progreso','Progress','Progress'],['rueda','Wheel of life','Wheel'],['cuadrante','Full-life quadrant','Quadrant'],['mentor','Mentor','Mentor'],['diario','Personal journal','Journal']]);
   var nav=function(cls){ return TABS.map(function(x){ return '<button type="button" class="'+cls+'" data-t="'+x[0]+'"'+(tab===x[0]?' aria-current="page"':'')+'>'+navIcon(x[0])+'<span>'+(cls==='bnav-b'?x[2]:x[1])+'</span></button>'; }).join(''); };
   var today=new Date(Date.now()+S.dayOffset*86400000).toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'});
   var el=document.createElement('div'); el.className='app';
@@ -1856,7 +2030,7 @@ function renderApp(t){
   wireUserMenu(el); wireLang(el.querySelector('.tb-r'));
   var main=el.querySelector('#main');
   if(tab!=='mentor') mentorRun++;
-  if(tab==='ruta') viewRoute(main); else if(tab==='progreso') viewProgress(main); else if(tab==='mentor') viewMentor(main); else if(tab==='diario') viewDiary(main); else viewProfile(main);
+  if(tab==='ruta') viewRoute(main); else if(tab==='progreso') viewProgress(main); else if(tab==='rueda') viewWheel(main); else if(tab==='cuadrante') viewCuad(main); else if(tab==='mentor') viewMentor(main); else if(tab==='diario') viewDiary(main); else viewProfile(main);
   if(locked()) setTimeout(paywall,300);
 }
 function capState(id,wi){ if(S.done[id]) return 'done'; return wi<=currentWeek()?'open':'lock'; }
@@ -1937,7 +2111,6 @@ function spiralSVG(total,cw){
   return out+'</svg>';
 }
 function viewProgress(main){
-  setTimeout(function(){ var b=main.querySelector('#pgWheel'); if(b) b.onclick=function(){ renderApp('perfil'); window.scrollTo(0,0); }; },0);
   var L=level(), N=nextLevel(), w=weeksDone(), d=S.diag, total=S.route.length;
   var lp=N?(w-L.w)/(N.w-L.w):1, R=54, C=2*Math.PI*R;
   var per={s:0,m:0,v:0}, avail={s:0,m:0,v:0};
@@ -1947,12 +2120,299 @@ function viewProgress(main){
       '<div class="bn-txt"><p class="eyebrow">'+LX('Tu progreso','Your progress')+'</p><h1>'+(N?LX('Vas camino a '+esc(N.name)+'.','You are on your way to '+esc(N.name)+'.'):LX('Llegaste a la Plenitud.','You reached Fulfillment.'))+'</h1><p class="goal">'+(N?LX('Te '+((N.w-w)===1?'falta 1 vuelta':'faltan '+(N.w-w)+' vueltas')+' para el siguiente nivel. Cada cápsula suma 10 puntos y cada práctica, 5.',((N.w-w)===1?'1 turn':(N.w-w)+' turns')+' to go until the next level. Each capsule adds 10 points and each practice, 5.'):LX('Completaste todos los niveles de tu ruta.','You completed every level of your path.'))+'</p></div>'+
       '<div class="kpis kpis3"><div class="kpi"><span>'+LX('Cápsulas','Capsules')+'</span><b>'+doneCount()+'</b></div><div class="kpi"><span>'+LX('Vueltas','Turns')+'</span><b>'+w+'</b></div><div class="kpi"><span>'+LX('Puntos','Points')+'</span><b>'+points()+'</b></div></div></section>'+
     '<div class="pg-grid"><section class="pcard"><h2>'+LX('Tus tres pilares','Your three pillars')+'</h2>'+['s','m','v'].map(function(p){ var a=avail[p]||1, pc=Math.round(per[p]/a*100); return '<div class="pil '+PILLARS[p].cls+'"><div class="pil-h"><span><i></i>'+PILLARS[p].name+'</span><b>'+per[p]+' <small>'+LX('de ','of ')+avail[p]+'</small></b></div><div class="pil-bar"><i style="width:'+pc+'%"></i></div></div>'; }).join('')+
-      '<h2 style="margin-top:10px">'+LX('Tu rueda de la vida','Your wheel of life')+'</h2><div class="pg-radar">'+radarSVG(S.wheelHist&&S.wheelHist.length?[{w:wheelStart().w,cls:'rd-ghost'},{w:wheelNow().w,cls:'rd-b'}]:[{w:wheelNow().w,cls:'rd-b'}],{label:LX('Tu rueda de la vida','Your wheel of life')})+'</div><p class="pg-note">'+LX('Cada 4 semanas vuelve a evaluarte para ver cómo se equilibra.','Every 4 weeks, assess yourself again to see how it balances out.')+' <button type="button" class="pd-ed" id="pgWheel">'+LX('Ver comparación','See comparison')+'</button></p></section>'+
+      '</section>'+
       '<section class="pcard"><h2>'+LX('Niveles de tu ruta','Levels of your path')+'</h2><ol class="lpath">'+reach.map(function(l){ var st=l===L?'cur':(w>=l.w?'ok':''); return '<li class="'+st+'"><span class="lp-dot">'+(st==='ok'?'✓':l.n)+'</span><div><b>'+esc(l.name)+'</b><small>'+esc(l.d)+'</small></div>'+(st==='cur'?'<em>'+LX('Tu nivel','Your level')+'</em>':'')+'</li>'; }).join('')+'</ol></section></div>';
+}
+/* ================= CUADRANTE DE VIDA PLENA ================= */
+/* Dos preguntas por cada cosa de la vida (¿lo necesito?, ¿me hace bien?) la ubican en uno de cuatro cuadrantes,
+   y cada cuadrante trae una acción: Cuídalo, Disfrútalo, Acéptalo, Cámbialo. Todo vive en S.cuad, que se sincroniza con el perfil. */
+var CQ={
+  '11':{k:'cuida',n:LX('Cuídalo','Care for it'),ax:LX('Lo necesito y me hace bien','I need it and it is good for me'),
+    d:LX('Es lo que sostiene tu vida. Protégelo, agradécelo y dale tiempo.','It is what holds your life together. Protect it, be grateful for it and give it time.')},
+  '01':{k:'disfruta',n:LX('Disfrútalo','Enjoy it'),ax:LX('No lo necesito, pero me hace bien','I do not need it, but it is good for me'),
+    d:LX('Es un regalo. Vívelo sin culpa y con medida, sin que ocupe el lugar de lo esencial.','It is a gift. Live it without guilt and in moderation, without letting it take the place of what is essential.')},
+  '10':{k:'acepta',n:LX('Acéptalo','Accept it'),ax:LX('Lo necesito, aunque no me hace bien','I need it, even though it is not good for me'),
+    d:LX('Hoy no puedes soltarlo. Cambia la forma en que lo vives y ponle límites.','You cannot let go of it today. Change the way you live it and set limits.')},
+  '00':{k:'cambia',n:LX('Cámbialo','Change it'),ax:LX('No lo necesito y no me hace bien','I do not need it and it is not good for me'),
+    d:LX('Te quita energía sin darte nada a cambio. Suéltalo, redúcelo o reemplázalo.','It drains your energy and gives nothing back. Let it go, reduce it or replace it.')}};
+var CQ_ORDER=['10','11','00','01'];
+var CQ_AX={n1:LX('Lo necesito','I need it'),n0:LX('No lo necesito','I don’t need it'),b1:LX('Me hace bien','It’s good for me'),b0:LX('No me hace bien','It’s not good for me')};
+var CQC=[
+ {k:'personas',ic:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M18 14.5a7 7 0 0 1 4 6.5',
+  n:LX('Personas','People'),ask:LX('¿Qué personas ocupan tu vida hoy?','Which people take up space in your life today?'),
+  tip:LX('Puedes usar un apodo o sus iniciales. Solo tú lo ves.','You can use a nickname or their initials. Only you can see it.'),
+  q1:LX('¿Es una parte necesaria de tu vida hoy?','Is this person a necessary part of your life today?'),h1:LX('Familia, trabajo o compromisos que no puedes o no quieres dejar.','Family, work or commitments you cannot or do not want to leave.'),
+  q2:LX('¿Cómo te sientes después de estar con esta persona?','How do you feel after being with this person?'),h2:LX('Piensa en cómo quedas tú, no en cómo es la otra persona.','Think about how you end up feeling, not about what the other person is like.'),
+  sug:LX(['Mi pareja','Mi mamá','Mi papá','Mis hijos','Un amigo cercano','Mi jefe','Un compañero de trabajo','Un familiar'],['My partner','My mother','My father','My children','A close friend','My boss','A coworker','A relative']),
+  a:LX({cuida:'Dedícale tiempo de calidad esta semana y dile lo que significa para ti.',disfruta:'Disfruta su compañía sin obligación: un café, una llamada, una risa.',acepta:'Pon límites claros y amables. Cuida tu energía antes y después de verla.',cambia:'Toma distancia con respeto. No todos los vínculos tienen que quedarse.'},
+       {cuida:'Give this person quality time this week and tell them what they mean to you.',disfruta:'Enjoy their company with no obligation: a coffee, a call, a laugh.',acepta:'Set clear, kind limits. Look after your energy before and after seeing them.',cambia:'Step back with respect. Not every bond has to stay.'})},
+ {k:'habitos',ic:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2',
+  n:LX('Hábitos','Habits'),ask:LX('¿Qué hábitos forman parte de tus días?','Which habits are part of your days?'),
+  tip:LX('Incluye los que te gustan y los que quisieras dejar.','Include the ones you like and the ones you would like to drop.'),
+  q1:LX('¿Cumple una función necesaria en tu día?','Does it serve a necessary purpose in your day?'),h1:LX('Algo que, si lo quitas, tu día no funciona igual.','Something that, if you remove it, your day does not work the same.'),
+  q2:LX('¿Te deja mejor de lo que estabas?','Does it leave you better than you were?'),h2:LX('Fíjate en cómo te sientes una hora después, no en el momento.','Notice how you feel an hour later, not in the moment.'),
+  sug:LX(['Hacer ejercicio','Revisar el celular al despertar','Leer antes de dormir','Comer a deshoras','Meditar','Trasnochar','Tomar café','Postergar'],['Exercising','Checking my phone when I wake up','Reading before bed','Eating at odd hours','Meditating','Staying up late','Drinking coffee','Procrastinating']),
+  a:LX({cuida:'Protégelo en tu agenda como una cita contigo.',disfruta:'Mantenlo como un gusto, sin que ocupe el lugar de lo importante.',acepta:'Busca una versión más sana del mismo hábito.',cambia:'Reemplázalo por uno pequeño que te sume. Empieza con 5 minutos.'},
+       {cuida:'Protect it in your schedule like an appointment with yourself.',disfruta:'Keep it as a treat, without letting it take the place of what matters.',acepta:'Look for a healthier version of the same habit.',cambia:'Replace it with a small one that adds to your life. Start with 5 minutes.'})},
+ {k:'cosas',ic:'M3 8l9-5 9 5v8l-9 5-9-5V8ZM3 8l9 5 9-5M12 13v8',
+  n:LX('Cosas materiales','Material things'),ask:LX('¿Qué cosas materiales tienen peso en tu vida?','Which material things carry weight in your life?'),
+  tip:LX('Lo que usas, lo que guardas y lo que te gustaría tener.','What you use, what you keep and what you would like to have.'),
+  q1:LX('¿Lo usas o lo necesitas de verdad?','Do you really use it or need it?'),h1:LX('Sé honesto: ¿lo usaste en los últimos meses?','Be honest: have you used it in recent months?'),
+  q2:LX('¿Te da alegría o te pesa tenerlo?','Does it bring you joy, or is it a weight to have?'),h2:LX('Piensa en lo que sientes al verlo, mantenerlo o pagarlo.','Think about how you feel when you see it, maintain it or pay for it.'),
+  sug:LX(['Mi auto','Mi celular','Ropa que no uso','Mi casa','Cosas guardadas «por si acaso»','Mi computadora','Un objeto con recuerdos','Mis libros'],['My car','My phone','Clothes I don’t wear','My home','Things kept “just in case”','My computer','An object full of memories','My books']),
+  a:LX({cuida:'Dale mantenimiento y agradece lo que te permite hacer.',disfruta:'Úsalo y disfrútalo, sin apegarte.',acepta:'Simplifícalo: busca la forma de que te pese menos.',cambia:'Regálalo, véndelo o suéltalo. Libera espacio para lo nuevo.'},
+       {cuida:'Look after it and be grateful for what it lets you do.',disfruta:'Use it and enjoy it, without clinging to it.',acepta:'Simplify it: find a way for it to weigh on you less.',cambia:'Give it away, sell it or let it go. Make room for what is new.'})},
+ {k:'actividades',ic:'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4',
+  n:LX('Actividades y tiempo','Activities and time'),ask:LX('¿En qué se va tu tiempo durante la semana?','Where does your time go during the week?'),
+  tip:LX('Trabajo, ocio, obligaciones, todo cuenta.','Work, leisure, obligations: everything counts.'),
+  q1:LX('¿Es necesaria en tu vida hoy?','Is it necessary in your life today?'),h1:LX('Algo que sostiene tu economía, tu familia o tu salud.','Something that sustains your finances, your family or your health.'),
+  q2:LX('¿Te llena de energía o te la quita?','Does it fill you with energy or drain it?'),h2:LX('Recuerda cómo terminas después de hacerla.','Remember how you end up after doing it.'),
+  sug:LX(['Mi trabajo','Ver series','Cocinar','Hacer trámites','Salir con amigos','Horas extra','Viajar','Ver noticias'],['My job','Watching shows','Cooking','Running errands','Going out with friends','Overtime','Traveling','Watching the news']),
+  a:LX({cuida:'Dale un lugar fijo en tu semana.',disfruta:'Regálate ese tiempo sin sentir que lo pierdes.',acepta:'Hazla más liviana: con música, compañía o en un mejor horario.',cambia:'Recorta el tiempo que le das y úsalo en algo que te sume.'},
+       {cuida:'Give it a fixed place in your week.',disfruta:'Gift yourself that time without feeling you are wasting it.',acepta:'Make it lighter: with music, company or at a better time.',cambia:'Cut the time you give it and use it on something that adds to your life.'})},
+ {k:'pensamientos',ic:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z',
+  n:LX('Pensamientos y creencias','Thoughts and beliefs'),ask:LX('¿Qué pensamientos te acompañan con frecuencia?','Which thoughts are often with you?'),
+  tip:LX('Las frases que te repites, aunque sea en silencio.','The phrases you repeat to yourself, even in silence.'),
+  q1:LX('¿Te sirve para vivir o decidir mejor?','Does it help you live or decide better?'),h1:LX('Un pensamiento necesario te orienta, te protege o te impulsa.','A necessary thought guides you, protects you or drives you forward.'),
+  q2:LX('¿Te da paz o te quita paz?','Does it give you peace or take it away?'),h2:LX('Obsérvalo como si fuera de otra persona.','Look at it as if it belonged to someone else.'),
+  sug:LX(['«No soy suficiente»','«Todo pasa por algo»','«El dinero es difícil de ganar»','Preocuparme por el futuro','Compararme con otros','«Puedo aprender lo que sea»','Recordar errores del pasado','«Tengo que hacerlo todo yo»'],['“I am not enough”','“Everything happens for a reason”','“Money is hard to earn”','Worrying about the future','Comparing myself to others','“I can learn anything”','Replaying past mistakes','“I have to do everything myself”']),
+  a:LX({cuida:'Repítelo cada mañana y guárdalo en Mis frases.',disfruta:'Déjalo ser una inspiración, sin exigirte.',acepta:'Obsérvalo sin pelear con él y pregúntate: ¿es del todo cierto?',cambia:'Cada vez que aparezca, reemplázalo por una frase que te sume.'},
+       {cuida:'Repeat it every morning and save it in My sentences.',disfruta:'Let it be an inspiration, without demanding anything of yourself.',acepta:'Observe it without fighting it and ask yourself: is it entirely true?',cambia:'Every time it shows up, replace it with a sentence that adds to your life.'})},
+ {k:'entornos',ic:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9Z',
+  n:LX('Lugares y entornos','Places and surroundings'),ask:LX('¿En qué lugares pasas tu vida?','In which places do you spend your life?'),
+  tip:LX('Espacios físicos y también grupos o ambientes.','Physical spaces and also groups or settings.'),
+  q1:LX('¿Necesitas estar en este lugar?','Do you need to be in this place?'),h1:LX('Por trabajo, familia o porque hoy no hay otra opción.','For work, family or because there is no other option today.'),
+  q2:LX('¿Te sientes en calma cuando estás ahí?','Do you feel calm when you are there?'),h2:LX('Tu cuerpo lo sabe: fíjate si te relajas o te tensas.','Your body knows: notice whether you relax or tense up.'),
+  sug:LX(['Mi casa','Mi lugar de trabajo','El tráfico','La naturaleza','Mi barrio','Un grupo o comunidad','El gimnasio','Mi habitación'],['My home','My workplace','Traffic','Nature','My neighborhood','A group or community','The gym','My bedroom']),
+  a:LX({cuida:'Ordénalo y llénalo de detalles que te hagan bien.',disfruta:'Visítalo más seguido: es tu recarga.',acepta:'Mejora lo que sí depende de ti: orden, luz, música.',cambia:'Reduce el tiempo que pasas ahí o busca una alternativa.'},
+       {cuida:'Tidy it up and fill it with details that do you good.',disfruta:'Go there more often: it recharges you.',acepta:'Improve what does depend on you: order, light, music.',cambia:'Reduce the time you spend there or look for an alternative.'})},
+ {k:'compromisos',ic:'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',
+  n:LX('Compromisos','Commitments'),ask:LX('¿Qué compromisos llevas hoy contigo?','Which commitments are you carrying today?'),
+  tip:LX('Deudas, favores, responsabilidades, membresías.','Debts, favors, responsibilities, memberships.'),
+  q1:LX('¿Es una obligación que de verdad te corresponde?','Is it an obligation that is truly yours?'),h1:LX('Algo que asumiste y que hoy no puedes dejar de lado.','Something you took on and cannot set aside today.'),
+  q2:LX('¿Cumplirlo te da satisfacción?','Does fulfilling it give you satisfaction?'),h2:LX('Aunque cueste, ¿te deja en paz contigo?','Even if it is hard, does it leave you at peace with yourself?'),
+  sug:LX(['Una deuda','Un favor que no quiero hacer','Pagar las cuentas','Cuidar a un familiar','Un grupo de chat','Una membresía que no uso','Mis estudios','Un voluntariado'],['A debt','A favor I don’t want to do','Paying the bills','Caring for a relative','A group chat','A membership I don’t use','My studies','Volunteering']),
+  a:LX({cuida:'Cúmplelo con orgullo: habla de quién eres.',disfruta:'Hazlo mientras te sume, sin culpa si algún día lo dejas.',acepta:'Organízalo para que pese menos: un plan, una fecha, pide ayuda.',cambia:'Aprende a decir que no. Cancélalo o delégalo.'},
+       {cuida:'Fulfill it with pride: it speaks of who you are.',disfruta:'Do it while it adds to your life, with no guilt if you drop it someday.',acepta:'Organize it so it weighs less: a plan, a date, ask for help.',cambia:'Learn to say no. Cancel it or delegate it.'})},
+ {k:'digital',ic:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM11 18h2',
+  n:LX('Vida digital','Digital life'),ask:LX('¿Qué ocupa tu pantalla cada día?','What fills your screen every day?'),
+  tip:LX('Apps, redes, cuentas que sigues, notificaciones.','Apps, social media, accounts you follow, notifications.'),
+  q1:LX('¿Lo necesitas para tu trabajo o tu vida diaria?','Do you need it for your work or daily life?'),h1:LX('Si mañana desapareciera, ¿te haría falta de verdad?','If it disappeared tomorrow, would you truly miss it?'),
+  q2:LX('¿Después de usarlo te sientes mejor?','Do you feel better after using it?'),h2:LX('No pienses en el rato que pasas, sino en cómo quedas.','Don’t think about the time you spend, but about how you end up.'),
+  sug:LX(['Instagram','WhatsApp','TikTok','Mi correo','Noticias en el celular','Videojuegos','YouTube','Las notificaciones'],['Instagram','WhatsApp','TikTok','My email','News on my phone','Video games','YouTube','Notifications']),
+  a:LX({cuida:'Úsalo con intención y mantenlo en orden.',disfruta:'Ponle un horario y disfrútalo sin culpa.',acepta:'Apaga las notificaciones y define horas para revisarlo.',cambia:'Elimínalo o déjalo de seguir 7 días y observa cómo te sientes.'},
+       {cuida:'Use it with intention and keep it tidy.',disfruta:'Give it a time slot and enjoy it guilt-free.',acepta:'Turn off notifications and set times to check it.',cambia:'Delete it or unfollow for 7 days and notice how you feel.'})}];
+function cqCat(k){ for(var i=0;i<CQC.length;i++) if(CQC[i].k===k) return CQC[i]; return CQC[0]; }
+function cq(){ var c=S.cuad; if(!c||typeof c!=='object') c=S.cuad={items:[],hist:[],focus:null}; if(!Array.isArray(c.items)) c.items=[]; if(!Array.isArray(c.hist)) c.hist=[]; return c; }
+function cqKey(it){ return (it.n?'1':'0')+(it.b?'1':'0'); }
+function cqIc(d,s){ return '<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'; }
+function cqStats(items){ var c={'11':0,'01':0,'10':0,'00':0}; items.forEach(function(it){ c[cqKey(it)]++; }); var t=items.length; return {c:c,t:t,good:t?Math.round((c['11']+c['01'])/t*100):0}; }
+function cqAct(it){ return cqCat(it.c).a[CQ[cqKey(it)].k]; }
+function cqFind(id){ var a=cq().items; for(var i=0;i<a.length;i++) if(a[i].i===id) return a[i]; return null; }
+function cqSnap(){ var c=cq(), s=cqStats(c.items), now=Date.now()+S.dayOffset*86400000, h=c.hist, l=h[h.length-1];
+  if(l && now-l.t<6*3600000) h[h.length-1]={t:l.t,p:s.good,n:s.t}; else h.push({t:now,p:s.good,n:s.t}); if(h.length>40) c.hist=h.slice(-40); }
+
+/* Ilustración de la cabecera: los ejes se dibujan y cuatro luces van a su cuadrante */
+function cqHero(){
+  return '<svg class="cq-hero" viewBox="-120 -120 240 240" aria-hidden="true">'+
+    '<line class="cqh-ax" x1="0" y1="96" x2="0" y2="-96"/><line class="cqh-ax h" x1="-96" y1="0" x2="96" y2="0"/>'+
+    '<path class="cqh-ar" d="M-5 -88 0 -97 5 -88"/><path class="cqh-ar" d="M-5 88 0 97 5 88"/><path class="cqh-ar h" d="M88 -5 97 0 88 5"/><path class="cqh-ar h" d="M-88 -5 -97 0 -88 5"/>'+
+    '<g class="cqh-o"><circle class="cqh-d" style="--x:46px;--y:-46px;--c:#2BD4B4;--k:0" r="7"/><circle class="cqh-d" style="--x:46px;--y:46px;--c:#F4B848;--k:1" r="7"/><circle class="cqh-d" style="--x:-46px;--y:-46px;--c:#A08BFF;--k:2" r="7"/><circle class="cqh-d" style="--x:-46px;--y:46px;--c:#FF8370;--k:3" r="7"/></g>'+
+    '<g class="cqh-w"><text x="46" y="-70" style="--k:0">'+esc(CQ['11'].n)+'</text><text x="46" y="80" style="--k:1">'+esc(CQ['01'].n)+'</text><text x="-46" y="-70" style="--k:2">'+esc(CQ['10'].n)+'</text><text x="-46" y="80" style="--k:3">'+esc(CQ['00'].n)+'</text></g></svg>';
+}
+/* Mapa 2×2 con los ejes del pizarrón: arriba «lo necesito», a la derecha «me hace bien» */
+function cqMap(items,opt){ opt=opt||{};
+  var by={'11':[],'01':[],'10':[],'00':[]}; items.forEach(function(it){ by[cqKey(it)].push(it); });
+  return '<div class="cq-map'+(opt.small?' sm':'')+'"><span class="cq-al t">'+CQ_AX.n1+'</span><span class="cq-al b">'+CQ_AX.n0+'</span><span class="cq-al l">'+CQ_AX.b0+'</span><span class="cq-al r">'+CQ_AX.b1+'</span>'+
+    CQ_ORDER.map(function(q,qi){ var Q=CQ[q], L=by[q];
+      return '<div class="cq-cell q-'+Q.k+'"><div class="cq-ch"><h3>'+esc(Q.n)+'</h3><em>'+L.length+'</em></div>'+
+        (L.length?'<div class="cq-chips">'+L.map(function(it,j){ return '<button type="button" class="cq-chip" data-it="'+esc(it.i)+'" style="--k:'+(qi*3+j)+'" title="'+esc(cqCat(it.c).n)+'">'+cqIc(cqCat(it.c).ic,13)+'<span>'+esc(it.t)+'</span></button>'; }).join('')+'</div>'
+          :'<p class="cq-empty">'+LX('Aún vacío','Empty for now')+'</p>')+'</div>'; }).join('')+'</div>';
+}
+function viewCuad(main){
+  var c=cq(), items=c.items, st=cqStats(items), has=items.length>0;
+  var catsDone=CQC.filter(function(k){ return items.some(function(it){ return it.c===k.k; }); }).length;
+  var nextCat=CQC.filter(function(k){ return !items.some(function(it){ return it.c===k.k; }); })[0];
+  var html='<section class="banner cq-banner"><div class="bn-txt"><p class="eyebrow">'+LX('Cuadrante de vida plena','Full-life quadrant')+'</p>'+
+      '<h1>'+LX('Lo que te suma,<br>lo que te resta.','What adds to you,<br>what takes away.')+'</h1>'+
+      '<p class="goal">'+LX('Todo lo que hay en tu vida cabe en uno de cuatro cuadrantes. Dos preguntas bastan para saber qué cuidar, qué disfrutar, qué aceptar y qué cambiar.','Everything in your life fits into one of four quadrants. Two questions are enough to know what to care for, what to enjoy, what to accept and what to change.')+'</p>'+
+      '<div class="cq-cta"><button type="button" class="btn cq-go" data-cat="'+(has?(nextCat||CQC[0]).k:'personas')+'">'+(has?(nextCat?LX('Explorar ','Explore ')+esc(nextCat.n.toLowerCase()):LX('Agregar más','Add more')):LX('Empezar mi cuadrante','Start my quadrant'))+' <span aria-hidden="true">→</span></button></div>'+
+      (has?'<div class="kpis kpis3"><div class="kpi"><span>'+LX('Elementos','Items')+'</span><b>'+st.t+'</b></div><div class="kpi"><span>'+LX('Te hace bien','Good for you')+'</span><b>'+st.good+'<small>%</small></b></div><div class="kpi"><span>'+LX('Categorías','Categories')+'</span><b>'+catsDone+'<small> / '+CQC.length+'</small></b></div></div>':'')+
+    '</div>'+cqHero()+'</section>';
+  if(!has){
+    html+='<section class="pcard cq-how"><h2>'+LX('Cómo funciona','How it works')+'</h2><ol class="cq-steps">'+
+      [[LX('Elige una parte de tu vida','Choose a part of your life'),LX('Personas, hábitos, cosas, tu tiempo, tus pensamientos…','People, habits, things, your time, your thoughts…')],
+       [LX('Responde dos preguntas','Answer two questions'),LX('¿Lo necesitas? ¿Te hace bien? Cada respuesta lo mueve por el cuadrante.','Do you need it? Is it good for you? Each answer moves it across the quadrant.')],
+       [LX('Recibe tu plan','Get your plan'),LX('Una acción concreta para cada cosa y un primer paso para esta semana.','A concrete action for each thing and a first step for this week.')]].map(function(s,i){ return '<li style="--k:'+i+'"><span>'+(i+1)+'</span><div><b>'+s[0]+'</b><small>'+s[1]+'</small></div></li>'; }).join('')+'</ol>'+
+      '<div class="cq-four">'+['11','01','10','00'].map(function(q,i){ var Q=CQ[q]; return '<div class="cq-q4 q-'+Q.k+'" style="--k:'+i+'"><b>'+esc(Q.n)+'</b><small>'+esc(Q.ax)+'</small><p>'+esc(Q.d)+'</p></div>'; }).join('')+'</div></section>';
+  } else {
+    var reading=(function(){ var c=st.c, m='11', best=-1; ['00','10','01','11'].forEach(function(q){ if(c[q]>best){ best=c[q]; m=q; } });
+      return ({'11':LX('Tu vida está sostenida por cosas valiosas. Tu tarea principal es protegerlas.','Your life is held up by valuable things. Your main task is to protect them.'),
+        '01':LX('Tienes muchas fuentes de alegría. Disfrútalas con medida para que no reemplacen lo esencial.','You have many sources of joy. Enjoy them in moderation so they don’t replace what is essential.'),
+        '10':LX('Cargas varias cosas necesarias que te pesan. No puedes soltarlas hoy, pero sí cambiar cómo las vives.','You carry several necessary things that weigh on you. You can’t let go of them today, but you can change how you live them.'),
+        '00':LX('Hoy hay más cosas que te restan de las que te suman. La buena noticia: ya sabes por dónde empezar.','Right now more things take away from you than add to you. The good news: you already know where to start.')})[m]; })();
+    var h=c.hist, first=h.length>1?h[0]:null, delta=first?st.good-first.p:0;
+    html+='<div class="cq-top"><section class="pcard cq-mapcard"><div class="cq-mh"><h2>'+LX('Tu cuadrante','Your quadrant')+'</h2><p>'+LX('Toca cualquier elemento para ver qué hacer con él.','Tap any item to see what to do with it.')+'</p></div>'+cqMap(items)+'</section>'+
+      '<section class="pcard cq-read"><h2>'+LX('Tu lectura','Your reading')+'</h2><div class="cq-score"><b>'+st.good+'<small>%</small></b><span>'+LX('de lo que hay en tu vida te hace bien','of what is in your life is good for you')+'</span></div>'+
+        '<div class="cq-bar" role="img" aria-label="'+CQ_ORDER.map(function(q){ return esc(CQ[q].n)+' '+st.c[q]; }).join(', ')+'">'+['11','01','10','00'].map(function(q){ return st.c[q]?'<i class="q-'+CQ[q].k+'" style="flex:'+st.c[q]+'"></i>':''; }).join('')+'</div>'+
+        '<ul class="cq-leg">'+['11','01','10','00'].map(function(q){ return '<li class="q-'+CQ[q].k+'"><i></i>'+esc(CQ[q].n)+'<b>'+st.c[q]+'</b></li>'; }).join('')+'</ul>'+
+        '<p class="cq-msg">'+reading+'</p>'+
+        (first&&delta?'<p class="cq-delta '+(delta>0?'up':'down')+'">'+(delta>0?LX('Subiste ','Up ')+delta+LX(' puntos desde el ',' points since ')+fdateL(first.t):LX('Bajaste ','Down ')+(-delta)+LX(' puntos desde el ',' points since ')+fdateL(first.t))+'</p>':'')+'</section></div>';
+    /* Primer paso: una sola cosa para trabajar esta semana */
+    var cand=items.filter(function(it){ return cqKey(it)==='00'; }).concat(items.filter(function(it){ return cqKey(it)==='10'; }));
+    var f=c.focus&&cqFind(c.focus.id);
+    html+='<section class="pcard cq-focus">';
+    if(f && !c.focus.done){
+      html+='<div class="cqf-h"><p class="eyebrow">'+LX('Tu primer paso esta semana','Your first step this week')+'</p><h2>'+esc(f.t)+'</h2><p class="cqf-v q-'+CQ[cqKey(f)].k+'"><i></i>'+esc(CQ[cqKey(f)].n)+'</p><p class="cqf-a">'+esc(cqAct(f))+'</p></div>'+
+        '<div class="cqf-b"><button type="button" class="btn btn-primary" id="cqDone">'+LX('Lo logré','I did it')+'</button><button type="button" class="btn btn-ghost" id="cqOther">'+LX('Elegir otro','Choose another')+'</button></div>';
+    } else if(cand.length){
+      html+=(f&&c.focus.done?'<p class="cqf-ok">'+LX('Lograste tu paso con «','You completed your step with “')+esc(f.t)+LX('». ¿Vamos por el siguiente?','”. Shall we go for the next one?')+'</p>':'')+
+        '<div class="cqf-h"><p class="eyebrow">'+LX('Tu primer paso','Your first step')+'</p><h2>'+LX('Elige una sola cosa para trabajar esta semana.','Choose just one thing to work on this week.')+'</h2><p class="cqf-a">'+LX('Un cambio a la vez es el que se sostiene. Empieza por lo que más energía te quita.','One change at a time is the one that lasts. Start with whatever drains you most.')+'</p></div>'+
+        '<div class="cqf-pick">'+cand.slice(0,8).map(function(it){ return '<button type="button" class="cq-chip q-'+CQ[cqKey(it)].k+'" data-fc="'+esc(it.i)+'"><span>'+esc(it.t)+'</span></button>'; }).join('')+'</div>';
+    } else {
+      html+='<div class="cqf-h"><p class="eyebrow">'+LX('Tu primer paso','Your first step')+'</p><h2>'+LX('Nada que cambiar por ahora.','Nothing to change for now.')+'</h2><p class="cqf-a">'+LX('Todo lo que ubicaste te sostiene o te alegra. Tu trabajo esta semana es cuidarlo.','Everything you placed holds you up or brings you joy. Your work this week is to care for it.')+'</p></div>';
+    }
+    html+='</section>';
+    /* Plan: una acción por elemento, agrupado por cuadrante */
+    html+='<section class="pcard cq-plan"><h2>'+LX('Tu plan de vida plena','Your full-life plan')+'</h2><div class="cq-pg">'+['11','01','10','00'].filter(function(q){ return st.c[q]; }).map(function(q){ var Q=CQ[q];
+        return '<div class="cq-pc q-'+Q.k+'"><div class="cq-pch"><b>'+esc(Q.n)+'</b><small>'+esc(Q.d)+'</small></div><ul>'+items.filter(function(it){ return cqKey(it)===q; }).map(function(it){ return '<li><button type="button" data-it="'+esc(it.i)+'"><b>'+esc(it.t)+'</b><span>'+esc(cqAct(it))+'</span></button></li>'; }).join('')+'</ul></div>'; }).join('')+'</div></section>';
+  }
+  html+='<section class="cq-cats-w"><div class="cq-ch2"><h2>'+(has?LX('Sigue explorando','Keep exploring'):LX('Elige por dónde empezar','Choose where to begin'))+'</h2><p>'+LX('Cada categoría toma un par de minutos. Puedes volver cuando quieras.','Each category takes a couple of minutes. You can come back whenever you like.')+'</p></div><div class="cq-cats">'+
+    CQC.map(function(k,i){ var n=items.filter(function(it){ return it.c===k.k; }).length;
+      return '<button type="button" class="cq-cat'+(n?' on':'')+'" data-cat="'+k.k+'" style="--k:'+i+'"><span class="cq-ci">'+cqIc(k.ic,22)+'</span><b>'+esc(k.n)+'</b><small>'+(n?n+(n===1?LX(' elemento',' item'):LX(' elementos',' items')):LX('Sin explorar','Not explored'))+'</small></button>'; }).join('')+'</div></section>';
+  html+='<details class="pcard wc-orig cq-why"><summary>'+LX('¿Por qué funciona?','Why does it work?')+'</summary><p>'+LX('Casi nunca nos detenemos a mirar lo que llena nuestra vida: lo vamos acumulando. Dos preguntas simples separan lo que te sostiene de lo que te desgasta. No se trata de juzgar, sino de decidir con claridad: lo valioso se cuida, lo que alegra se disfruta, lo que hoy no puedes cambiar se acepta con límites y lo que sobra se suelta. Repite el ejercicio cada mes: verás cómo tu vida se va inclinando hacia el lado que te hace bien.','We rarely stop to look at what fills our life: we just keep piling things up. Two simple questions separate what holds you up from what wears you down. It is not about judging, but about deciding clearly: what is valuable is cared for, what brings joy is enjoyed, what you cannot change today is accepted with limits, and what is left over is let go. Repeat the exercise every month: you will see your life lean toward the side that is good for you.')+'</p>'+
+    (has?'<p style="margin-top:12px"><button type="button" class="pd-ed" id="cqReset">'+LX('Empezar de nuevo','Start over')+'</button></p>':'')+'</details>';
+  main.innerHTML=html;
+  main.querySelectorAll('[data-cat]').forEach(function(b){ b.onclick=function(){ cqFlow(b.dataset.cat); }; });
+  main.querySelectorAll('[data-it]').forEach(function(b){ b.onclick=function(){ cqSheet(b.dataset.it); }; });
+  main.querySelectorAll('[data-fc]').forEach(function(b){ b.onclick=function(){ c.focus={id:b.dataset.fc,at:Date.now()}; save(); renderApp('cuadrante'); toast(LX('Listo. Este es tu foco de la semana.','Done. This is your focus for the week.')); }; });
+  var dn=main.querySelector('#cqDone'); if(dn) dn.onclick=function(){ c.focus.done=Date.now(); save(); renderApp('cuadrante');
+    toast(LX('Bien hecho. Un paso a la vez es como cambia una vida.','Well done. One step at a time is how a life changes.'));
+    var it=cqFind(c.focus.id); if(it) setTimeout(function(){ askOk(LX('¿Lo volvemos a ubicar?','Shall we place it again?'),LX('Después de este paso, quizá «'+it.t+'» ya no esté en el mismo lugar de tu cuadrante.','After this step, “'+it.t+'” may no longer be in the same place in your quadrant.'),LX('Volver a ubicar','Place it again'),function(){ cqFlow(it.c,{redo:[it.i]}); }); },500); };
+  var ot=main.querySelector('#cqOther'); if(ot) ot.onclick=function(){ c.focus=null; save(); renderApp('cuadrante'); };
+  var rs=main.querySelector('#cqReset'); if(rs) rs.onclick=function(){ askOk(LX('¿Empezar de nuevo?','Start over?'),LX('Se borrarán todos los elementos de tu cuadrante. Tu historial de avance se conserva.','All the items in your quadrant will be deleted. Your progress history is kept.'),LX('Sí, empezar de nuevo','Yes, start over'),function(){ c.items=[]; c.focus=null; save(); renderApp('cuadrante'); window.scrollTo(0,0); }); };
+}
+/* Detalle de un elemento: qué significa su cuadrante y qué hacer */
+function cqSheet(id){
+  var it=cqFind(id); if(!it) return; var Q=CQ[cqKey(it)], K=cqCat(it.c);
+  modal(it.t,'<div class="cq-sh q-'+Q.k+'"><p class="cq-shc">'+cqIc(K.ic,15)+esc(K.n)+'</p><div class="cq-shv"><b>'+esc(Q.n)+'</b><small>'+esc(Q.ax)+'</small></div><p>'+esc(Q.d)+'</p><div class="cq-sha"><span>'+LX('Qué hacer','What to do')+'</span><p>'+esc(cqAct(it))+'</p></div>'+
+    '<div class="cq-shb"><button type="button" class="btn btn-ghost" id="cqDel">'+LX('Quitar','Remove')+'</button><button type="button" class="btn btn-primary" id="cqRe">'+LX('Volver a ubicar','Place it again')+'</button></div></div>',
+    function(ov,close){
+      ov.querySelector('#cqRe').onclick=function(){ close(); cqFlow(it.c,{redo:[it.i]}); };
+      ov.querySelector('#cqDel').onclick=function(){ close(); askOk(LX('¿Quitar «'+it.t+'»?','Remove “'+it.t+'”?'),LX('Saldrá de tu cuadrante y de tu plan.','It will be removed from your quadrant and your plan.'),LX('Quitar','Remove'),function(){ var c=cq(); c.items=c.items.filter(function(x){ return x.i!==it.i; }); if(c.focus&&c.focus.id===it.i) c.focus=null; cqSnap(); save(); renderApp('cuadrante'); }); };
+    });
+}
+/* Experiencia guiada a pantalla completa: elegir → ubicar (dos preguntas, el elemento se mueve por el plano) → ver cómo quedó */
+function cqFlow(catK,opt){
+  opt=opt||{}; var K=cqCat(catK), c=cq();
+  var ov=document.createElement('div'); ov.className='ov cq-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label',LX('Cuadrante de vida plena','Full-life quadrant')+' · '+K.n);
+  ov.innerHTML='<div class="cq-glow" aria-hidden="true"></div><div class="cq-top-b"><span class="cq-tc">'+cqIc(K.ic,18)+esc(K.n)+'</span><div class="cq-prog"><i></i></div><button type="button" class="cq-x" aria-label="'+LX('Cerrar','Close')+'">✕</button></div><div class="cq-stage"></div>';
+  document.body.appendChild(ov); document.body.style.overflow='hidden';
+  var stage=ov.querySelector('.cq-stage'), prog=ov.querySelector('.cq-prog i'), sorted=[], keyH=null;
+  function close(){ if(keyH) document.removeEventListener('keydown',keyH); document.removeEventListener('keydown',esc0); if(typingJob) typingJob.cancel(); ov.remove(); document.body.style.overflow=''; renderApp('cuadrante'); window.scrollTo(0,0); }
+  function esc0(e){ if(e.key==='Escape') close(); }
+  document.addEventListener('keydown',esc0);
+  ov.querySelector('.cq-x').onclick=close;
+  function setProg(p){ prog.style.width=Math.round(p*100)+'%'; }
+
+  /* 1. Elegir */
+  function choose(){
+    setProg(0.04); var sel=[], have=c.items.filter(function(it){ return it.c===K.k; });
+    var haveT={}; have.forEach(function(it){ haveT[it.t.toLowerCase()]=1; });
+    stage.innerHTML='<div class="cq-pane cq-choose"><p class="cq-eb">'+LX('Paso 1 de 2 · Elige','Step 1 of 2 · Choose')+'</p><h2 class="cq-qt" id="cqAsk"></h2><p class="cq-hint">'+esc(K.tip)+' '+LX('Elige hasta 8.','Pick up to 8.')+'</p>'+
+      '<div class="cq-sug">'+K.sug.filter(function(s){ return !haveT[s.toLowerCase()]; }).map(function(s,i){ return '<button type="button" class="cq-s" style="--k:'+i+'" aria-pressed="false">'+esc(s)+'</button>'; }).join('')+'</div>'+
+      '<form class="cq-add"><input id="cqIn" maxlength="40" autocomplete="off" placeholder="'+LX('Escribe otro…','Type another…')+'" aria-label="'+LX('Agregar otro','Add another')+'"><button type="submit" class="btn btn-ghost">'+LX('Agregar','Add')+'</button></form>'+
+      '<div class="cq-own"></div>'+
+      (have.length?'<p class="cq-have">'+LX('Ya en tu cuadrante: ','Already in your quadrant: ')+have.map(function(it){ return esc(it.t); }).join(' · ')+'</p>':'')+
+      '<button type="button" class="btn cq-next" id="cqGo" disabled>'+LX('Ubicar en mi cuadrante','Place in my quadrant')+'</button></div>';
+    var go=stage.querySelector('#cqGo'), own=stage.querySelector('.cq-own'), inp=stage.querySelector('#cqIn');
+    typeText(stage.querySelector('#cqAsk'),K.ask,30);
+    function upd(){ go.disabled=!sel.length; go.textContent=LX('Ubicar en mi cuadrante','Place in my quadrant')+(sel.length?' ('+sel.length+')':'');
+      stage.querySelectorAll('.cq-s').forEach(function(b){ var on=sel.indexOf(b.textContent)>=0; b.setAttribute('aria-pressed',on); b.disabled=!on&&sel.length>=8; });
+      var sugT=K.sug; own.innerHTML=sel.filter(function(t){ return sugT.indexOf(t)<0; }).map(function(t){ return '<span class="cq-s on">'+esc(t)+'<button type="button" data-rm="'+esc(t)+'" aria-label="'+LX('Quitar ','Remove ')+esc(t)+'">✕</button></span>'; }).join('');
+      own.querySelectorAll('[data-rm]').forEach(function(b){ b.onclick=function(){ sel=sel.filter(function(x){ return x!==b.dataset.rm; }); upd(); }; }); }
+    stage.querySelectorAll('.cq-s').forEach(function(b){ b.onclick=function(){ var t=b.textContent, i=sel.indexOf(t); if(i>=0) sel.splice(i,1); else if(sel.length<8) sel.push(t); upd(); }; });
+    stage.querySelector('.cq-add').onsubmit=function(e){ e.preventDefault(); var t=inp.value.replace(/\s+/g,' ').trim().slice(0,40); if(!t) return;
+      if(sel.length>=8){ toast(LX('Ya elegiste 8. Ubícalos y luego vuelve por más.','You already chose 8. Place them, then come back for more.')); return; }
+      if(sel.some(function(x){ return x.toLowerCase()===t.toLowerCase(); })||haveT[t.toLowerCase()]){ inp.value=''; return; }
+      sel.push(t); inp.value=''; upd(); inp.focus(); };
+    go.onclick=function(){ if(!sel.length) return; var now=Date.now();
+      var q=sel.map(function(t,i){ return {i:(now+i).toString(36)+Math.random().toString(36).slice(2,6),c:K.k,t:t,n:null,b:null,isNew:1}; }); sortQ(q,0); };
+    upd();
+  }
+  /* 2. Ubicar */
+  function sortQ(q,idx){
+    if(idx>=q.length){ cqSnap(); save(); done(); return; }
+    var it=q[idx], step=0, ans={};
+    setProg(0.12+0.8*idx/q.length);
+    stage.innerHTML='<div class="cq-pane cq-sort"><p class="cq-eb" id="cqEb"></p>'+
+      '<div class="cq-plane" id="cqPl"><div class="cq-pq q-acepta" data-q="10"><b>'+esc(CQ['10'].n)+'</b></div><div class="cq-pq q-cuida" data-q="11"><b>'+esc(CQ['11'].n)+'</b></div><div class="cq-pq q-cambia" data-q="00"><b>'+esc(CQ['00'].n)+'</b></div><div class="cq-pq q-disfruta" data-q="01"><b>'+esc(CQ['01'].n)+'</b></div>'+
+        '<span class="cq-pl t">'+CQ_AX.n1+'</span><span class="cq-pl b">'+CQ_AX.n0+'</span><span class="cq-pl l">'+CQ_AX.b0+'</span><span class="cq-pl r">'+CQ_AX.b1+'</span>'+
+        q.slice(0,idx).map(function(p){ return '<i class="cq-ghost" style="left:'+(p.b?75:25)+'%;top:'+(p.n?30:68)+'%"></i>'; }).join('')+
+        '<div class="cq-tok" id="cqTok">'+esc(it.t)+'</div></div>'+
+      '<div class="cq-qa" id="cqQa"></div></div>';
+    var pl=stage.querySelector('#cqPl'), tok=stage.querySelector('#cqTok'), qa=stage.querySelector('#cqQa'), eb=stage.querySelector('#cqEb');
+    function ask(){
+      var first=step===0;
+      eb.textContent=(q.length>1?LX('Elemento ','Item ')+(idx+1)+LX(' de ',' of ')+q.length+' · ':'')+LX('Pregunta ','Question ')+(step+1)+LX(' de 2',' of 2');
+      qa.innerHTML='<h2 class="cq-qt" id="cqQt"></h2><p class="cq-hint">'+esc(first?K.h1:K.h2)+'</p>'+
+        '<div class="cq-ans'+(first?' v':'')+'">'+(first?
+          '<button type="button" class="cq-a" data-v="1"><span aria-hidden="true">↑</span>'+CQ_AX.n1+'</button><button type="button" class="cq-a" data-v="0"><span aria-hidden="true">↓</span>'+CQ_AX.n0+'</button>':
+          '<button type="button" class="cq-a" data-v="0"><span aria-hidden="true">←</span>'+CQ_AX.b0+'</button><button type="button" class="cq-a" data-v="1">'+CQ_AX.b1+'<span aria-hidden="true">→</span></button>')+'</div>'+
+        '<p class="cq-kb">'+LX('También puedes deslizar el elemento o usar las flechas del teclado.','You can also swipe the item or use the arrow keys.')+'</p>';
+      typeText(qa.querySelector('#cqQt'),first?K.q1:K.q2,30);
+      qa.querySelectorAll('.cq-a').forEach(function(b){ b.onclick=function(){ answer(+b.dataset.v); }; });
+    }
+    function answer(v){
+      if(step===0){ ans.n=v; pl.dataset.n=v; step=1; ask(); return; }
+      if(step!==1) return; step=2; ans.b=v; pl.dataset.b=v;
+      var key=(ans.n?'1':'0')+(ans.b?'1':'0'), Q=CQ[key];
+      setTimeout(function(){ var cell=pl.querySelector('[data-q="'+key+'"]'); if(cell) cell.classList.add('on'); tok.classList.add('land','q-'+Q.k); },reduce?0:560);
+      it.n=ans.n; it.b=ans.b; it.at=Date.now();
+      if(it.isNew){ delete it.isNew; c.items.push(it); } else { var ex=cqFind(it.i); if(ex){ ex.n=it.n; ex.b=it.b; ex.at=it.at; } }
+      if(c.items.length>120) c.items=c.items.slice(-120);
+      save(); sorted.push(it);
+      qa.innerHTML='<div class="cq-res q-'+Q.k+'"><span class="cq-rk">'+esc(Q.ax)+'</span><b>'+esc(Q.n)+'</b><p>'+esc(cqAct(it))+'</p>'+
+        '<div class="cq-rb"><button type="button" class="cq-undo">'+LX('Cambiar respuesta','Change answer')+'</button><button type="button" class="btn cq-next" id="cqNx">'+(idx+1<q.length?LX('Siguiente','Next'):LX('Ver cómo quedó','See the result'))+' <span aria-hidden="true">→</span></button></div></div>';
+      qa.querySelector('#cqNx').onclick=function(){ sortQ(q,idx+1); };
+      qa.querySelector('#cqNx').focus({preventScroll:true});
+      qa.querySelector('.cq-undo').onclick=function(){ sorted.pop(); if(c.items.indexOf(it)>=0 && q[idx].i===it.i && !opt.redo){ c.items=c.items.filter(function(x){ return x!==it; }); it.isNew=1; } save(); sortQ(q,idx); };
+    }
+    /* Teclado y deslizar */
+    if(keyH) document.removeEventListener('keydown',keyH);
+    keyH=function(e){ if(e.target&&e.target.tagName==='INPUT') return; var k=e.key;
+      if(step===0&&(k==='ArrowUp'||k==='ArrowDown')){ e.preventDefault(); answer(k==='ArrowUp'?1:0); }
+      else if(step===1&&(k==='ArrowLeft'||k==='ArrowRight')){ e.preventDefault(); answer(k==='ArrowRight'?1:0); } };
+    document.addEventListener('keydown',keyH);
+    var sx=null, sy=null;
+    pl.addEventListener('pointerdown',function(e){ sx=e.clientX; sy=e.clientY; });
+    pl.addEventListener('pointerup',function(e){ if(sx==null) return; var dx=e.clientX-sx, dy=e.clientY-sy; sx=null; if(step>1) return;
+      if(step===0&&Math.abs(dy)>36&&Math.abs(dy)>Math.abs(dx)) answer(dy<0?1:0); else if(step===1&&Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)) answer(dx>0?1:0); });
+    ask();
+  }
+  /* 3. Cómo quedó */
+  function done(){
+    setProg(1); if(keyH){ document.removeEventListener('keydown',keyH); keyH=null; }
+    var all=c.items.filter(function(it){ return it.c===K.k; }), next=CQC.filter(function(k){ return !c.items.some(function(it){ return it.c===k.k; }); })[0];
+    var st=cqStats(all);
+    stage.innerHTML='<div class="cq-pane cq-done"><p class="cq-eb">'+LX('Así quedó','Here is how it looks')+' · '+esc(K.n)+'</p><h2 class="cq-qt" id="cqDt"></h2>'+cqMap(all,{small:true})+
+      '<div class="cq-db">'+(next&&!opt.redo?'<button type="button" class="btn btn-ghost cq-gh" id="cqNc">'+LX('Seguir con ','Continue with ')+esc(next.n.toLowerCase())+' <span aria-hidden="true">→</span></button>':'')+'<button type="button" class="btn cq-next" id="cqSee">'+LX('Ver mi cuadrante completo','See my full quadrant')+'</button></div></div>';
+    typeText(stage.querySelector('#cqDt'),st.good>=50?LX('En '+K.n.toLowerCase()+', '+st.good+'% te hace bien.','In '+K.n.toLowerCase()+', '+st.good+'% is good for you.'):LX('En '+K.n.toLowerCase()+' hay trabajo por hacer, y ya sabes por dónde empezar.','In '+K.n.toLowerCase()+' there is work to do, and you already know where to start.'),28);
+    stage.querySelector('#cqSee').onclick=close;
+    stage.querySelectorAll('.cq-chip').forEach(function(b){ b.tabIndex=-1; });
+    var nc=stage.querySelector('#cqNc'); if(nc) nc.onclick=function(){ ov.remove(); document.body.style.overflow=''; document.removeEventListener('keydown',esc0); cqFlow(next.k); };
+  }
+  if(opt.redo){ var q=opt.redo.map(function(id){ var x=cqFind(id); return x?{i:x.i,c:x.c,t:x.t,n:null,b:null}:null; }).filter(Boolean); if(q.length) sortQ(q,0); else close(); }
+  else choose();
+}
+function viewWheel(main){
+  setTimeout(function(){ var b=main.querySelector('#reWheel'); if(b) b.onclick=reWheel; },0);
+  var a=wheelStart(), b=wheelNow(), low=areasByNeed(b.w)[0], high=areasByNeed(b.w).slice(-1)[0];
+  main.innerHTML='<section class="banner wh-banner"><div class="bn-txt"><p class="eyebrow">'+LX('Rueda de la vida','Wheel of life')+'</p><h1>'+LX('Tu equilibrio, en una imagen.','Your balance, in one picture.')+'</h1><p class="goal">'+LX('Ocho áreas de tu vida, del 1 al 10. Tus cápsulas se ordenan según las que más atención necesitan.','Eight areas of your life, from 1 to 10. Your capsules are ordered by the ones that need the most attention.')+'</p></div>'+
+    '<div class="kpis kpis3"><div class="kpi"><span>'+LX('Necesita atención','Needs attention')+'</span><b class="kw">'+esc(low.n)+'</b></div><div class="kpi"><span>'+LX('Tu fortaleza','Your strength')+'</span><b class="kw">'+esc(high.n)+'</b></div><div class="kpi"><span>'+LX('Evaluaciones','Assessments')+'</span><b>'+(1+((S.wheelHist&&S.wheelHist.length)||0))+'</b></div></div></section>'+wheelCard();
 }
 function tc(x){ return String(x||'').toLowerCase().replace(/(^|[\s-])(\S)/g,function(m,a,b){return a+b.toUpperCase();}); }
 function viewProfile(main){
-  setTimeout(function(){ var b=main.querySelector('#reWheel'); if(b) b.onclick=reWheel; },0);
   var r=S.reg, d=S.diag, L=level(), left=trialLeft();
   var since=r.registeredAt?new Date(r.registeredAt).toLocaleDateString(LOC,{day:'numeric',month:'long',year:'numeric'}):'';
   var tot=totalMin(d.avail||{});
@@ -1961,7 +2421,7 @@ function viewProfile(main){
   main.innerHTML='<section class="phero"><div class="pav" aria-hidden="true">'+esc((r.name||'?').charAt(0).toUpperCase())+'</div>'+
       '<div class="pid"><h1>'+esc(tc(r.name))+'</h1><p>'+esc(r.email)+'</p><p class="pmeta">'+esc(tc(r.city))+', '+esc(tc(r.country))+(since?LX(' · Miembro desde el ',' · Member since ')+since:'')+'</p></div>'+
       '<div class="pbadges"><div><span>'+LX('Nivel','Level')+'</span><b>'+esc(L.name)+'</b></div><div><span>'+LX('Puntos','Points')+'</span><b>'+points()+'</b></div><div><span>'+LX('Cápsulas','Capsules')+'</span><b>'+doneCount()+'</b></div></div></section>'+
-    wheelCard()+'<div class="pgrid">'+
+    '<div class="pgrid">'+
       '<section class="pcard"><h2>'+LX('Tu ruta','Your path')+'</h2><div class="proute"><b>'+d.months+LX(' meses',' months')+'</b><span>'+LX('Ruta '+esc(ROUTE_NAME[d.months]||'')+' · '+(WEEKS[d.months]||13)+' semanas',esc(tc(ROUTE_NAME[d.months]||''))+' path · '+(WEEKS[d.months]||13)+' weeks')+'</span></div>'+
         '<div class="pfocus '+PILLARS[areasByNeed(wheelNow().w)[0].p].cls+'"><i></i><span>'+LX('Área que más atención necesita','Area that needs most attention')+'</span><b>'+esc(areasByNeed(wheelNow().w)[0].n)+'</b></div>'+
         '<div class="pavail"><div class="pavail-h"><span>'+LX('Disponibilidad','Availability')+'</span><b>'+fmtMin(tot)+LX(' por semana',' per week')+'</b></div><div class="pdays">'+days+'</div></div></section>'+
