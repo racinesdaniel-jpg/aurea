@@ -74,7 +74,9 @@ exports.mentor = onCall(
     // El plan de pago se toma de subs/{uid}, que el usuario no puede escribir (no de su propio documento)
     const subSnap = await db.doc(`subs/${uid}`).get();
     const sd = subSnap.exists ? subSnap.data() : {};
-    const paid = sd.active === true && !(sd.currentPeriodEnd && sd.currentPeriodEnd < Date.now());
+    // Durante la prueba con tarjeta rigen los límites de la prueba; si ya terminó y PayPal está por registrar el cobro, cuenta como pagada
+    const enPrueba = sd.enPrueba === true && (!sd.autoRenew || !(sd.trialEnd < Date.now()));
+    const paid = sd.active === true && !enPrueba && !(sd.currentPeriodEnd && sd.currentPeriodEnd < Date.now());
     const lim = paid ? [c.aiPaidDay, c.aiPaidMonth] : [c.aiTrialDay, c.aiTrialMonth];
     // Sin suscripción, la prueba debe estar vigente (la fecha de fin la calcula el servidor, no el navegador)
     if (!paid && (await finPrueba(uid)) < Date.now()) throw new HttpsError("failed-precondition", "Tu periodo de prueba terminó. Con la suscripción podrás seguir conversando con Áurea.", { scope: "trial-ended" });
@@ -185,8 +187,11 @@ exports.paypalConfirm = pagos.paypalConfirm;
 exports.paypalWebhook = pagos.paypalWebhook;
 exports.subCancel = pagos.subCancel;
 
-// Prueba gratuita calculada en el servidor
+// Periodo de prueba calculado en el servidor
 exports.miPrueba = miPrueba;
+
+// Códigos promocionales (los crea el administrador en Configuración)
+exports.canjearCodigo = require("./promos").canjearCodigo;
 
 // Administración de cuentas (eliminar usuarios por completo)
 exports.adminCuentas = require("./cuentas").adminCuentas;
