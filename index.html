@@ -87,7 +87,7 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:
 .navlinks a{text-decoration:none}
 .navlinks a:hover{color:var(--fg)}
 nav .btn{padding:.6em 1.15em;font-size:.9rem}
-@media (max-width:820px){.navlinks{display:none}}
+@media (max-width:1060px){.navlinks{display:none}}
 
 /* HERO */
 .hero{position:relative;padding-block:clamp(48px,8vw,104px) clamp(64px,9vw,120px);overflow:hidden}
@@ -260,6 +260,53 @@ section{padding-block:clamp(64px,8vw,104px)}
 @media (max-width:520px){.cuad-keys{grid-template-columns:1fr}.cq{padding:16px}.cq-q{min-height:128px;padding:12px}.cq-q>b{font-size:1.1rem}.cq-chip{font-size:.74rem}.cq-ax{font-size:.56rem}}
 
 @media (max-width:900px){.hero-space{min-height:150px}.hero{padding-top:24px}.hero .lead{font-size:1.06rem;margin-top:18px}.hero-cta{margin-top:26px}}
+/* TODO LO QUE INCLUYE */
+.feats{background:var(--bg-2)}
+.feats h2{font-size:var(--s4);line-height:1.08;max-width:22ch}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.feat{background:var(--surface);border-radius:20px;padding:18px 18px 22px;display:grid;gap:8px;align-content:start;min-width:0;box-shadow:0 1px 2px rgba(20,26,46,.05),0 18px 40px -26px rgba(20,26,46,.25)}
+.feat h3{font-size:var(--s2);line-height:1.2;margin-top:8px}
+.feat p{color:var(--muted);font-size:.95rem}
+.fv{height:150px;border-radius:14px;background:var(--bg);position:relative;overflow:hidden;display:grid;place-items:center;padding:14px}
+.fv svg{width:100%;height:100%}
+.fv-leg{position:absolute;right:12px;bottom:10px;font-size:.7rem;color:var(--muted);display:flex;align-items:center;gap:5px}
+.fv-leg i{width:12px;height:2px;display:inline-block}.fv-leg .ini{border-top:2px dashed var(--muted)}.fv-leg .hoy{background:var(--accent);margin-left:6px}
+.rd-hoy{transform-origin:0 0;transform-box:view-box}
+.js .feat.pre .rd-hoy{transform:scale(.55)}
+.rd-hoy{transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .3s}
+.mini-cap{width:100%;max-width:270px;background:var(--surface);border-radius:12px;border-top:3px solid var(--spirit);padding:12px 14px;display:grid;gap:6px;box-shadow:0 10px 24px -16px rgba(20,26,46,.4)}
+.mini-cap span{display:flex;justify-content:space-between;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--spirit)}
+.mini-cap span b{font-weight:600}.mini-cap span em{font-style:normal;color:var(--muted)}
+.mini-cap strong{font-family:var(--f-display);font-weight:400;font-size:1.05rem;line-height:1.2}
+.mini-cap small{color:var(--muted);font-size:.75rem;line-height:1.35}
+.fv-chat{display:flex;flex-direction:column;justify-content:center;gap:8px;align-items:stretch}
+.fv-chat p{margin:0;font-size:.8rem;line-height:1.35;padding:8px 12px;border-radius:14px;max-width:85%}
+.b-me{align-self:flex-end;background:var(--accent);color:var(--accent-fg);font-weight:500;border-bottom-right-radius:4px}
+.feat .fv-chat .b-me{color:var(--accent-fg)}.feat .fv-chat .b-mt{color:var(--fg)}
+.b-mt{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+.js .feat.pre .fv-chat p{opacity:0;transform:translateY(8px)}
+.fv-chat p{transition:opacity .5s,transform .5s}.fv-chat .b-mt{transition-delay:.9s}
+.fv-libros{display:flex;align-items:flex-end;justify-content:center;gap:10px}
+.bk{width:30%;max-width:84px;aspect-ratio:2/3;border-radius:4px 8px 8px 4px;background:linear-gradient(160deg,color-mix(in srgb,var(--b) 85%,#fff),var(--b));color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:8px 7px;box-shadow:inset 4px 0 0 rgba(0,0,0,.15),0 8px 16px -8px rgba(20,26,46,.5);text-align:left}
+.bk b{font-family:var(--f-display);font-weight:400;font-size:.72rem;line-height:1.15}
+.bk small{font-size:.56rem;opacity:.85}
+.bk:nth-child(2){transform:translateY(-8px)}
+.fv-diario{display:grid;gap:10px;align-content:center;place-items:stretch}
+.dr{background:var(--surface);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:6px;font-size:.75rem;box-shadow:0 6px 16px -12px rgba(20,26,46,.4)}
+.dr span{flex:1;color:var(--matter);font-weight:600;letter-spacing:.04em}
+.dr i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line)}.dr i.on{background:var(--accent);border-color:var(--accent)}
+.dr.pm{flex-direction:column;align-items:flex-start;gap:4px}.dr.pm span{color:var(--spirit)}.dr.pm em{font-style:normal;color:var(--muted);border-bottom:1px solid var(--line);width:100%;padding-bottom:4px}
+.fv-prog{background:radial-gradient(160px 120px at 40% 50%,color-mix(in srgb,var(--spirit) 22%,transparent),transparent),var(--ink)}
+.fv-prog .sp{stroke-dasharray:420;stroke-dashoffset:0;transition:stroke-dashoffset 2s ease .3s;--accent:#2FD3B3}
+.js .feat.pre .fv-prog .sp{stroke-dashoffset:420}
+.fv-prog{--accent:#2FD3B3;--spirit:#A08BFF;--matter:#F4B848;--vital:#FF8370}
+.lvl-tag{position:absolute;right:14px;bottom:12px;color:#fff;font-family:var(--f-display);font-size:1.15rem;display:grid;text-align:right;line-height:1.1}
+.lvl-tag small{font-family:var(--f-body);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:#2FD3B3}
+@media (max-width:980px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.feat-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:4px max(16px,env(safe-area-inset-left,0px)) 18px;scrollbar-width:none}
+  .feat-grid::-webkit-scrollbar{display:none}.feat{flex:0 0 82%;scroll-snap-align:center}}
+.swipe{display:none;color:var(--muted);font-size:.85rem;text-align:center;margin-top:-4px}
+@media (max-width:640px){.swipe{display:block}}
 /* PRECIO compacto */
 .price .plans{margin-top:36px}
 /* BARRA FIJA EN CELULAR */
@@ -271,7 +318,7 @@ section{padding-block:clamp(64px,8vw,104px)}
 /* ===== Secciones creadas desde Administración → Landing ===== */
 [data-sec][hidden]{display:none!important}
 /* si una sección cambia su color de texto, las tarjetas claras conservan el texto original */
-[data-sec][style*="--fg"] :is(.step,.pillar,.week:not(.next),.seg button:not([aria-pressed="true"]),.stat,.cap,.plan:not(.best),.ai-feat,.ai-topics span,.ga-btn,.lc-card){--fg:var(--fg0);--muted:var(--muted0);color:var(--fg0)}
+[data-sec][style*="--fg"] :is(.step,.feat,.pillar,.week:not(.next),.seg button:not([aria-pressed="true"]),.stat,.cap,.plan:not(.best),.ai-feat,.ai-topics span,.ga-btn,.lc-card){--fg:var(--fg0);--muted:var(--muted0);color:var(--fg0)}
 .lc-navoff{display:none!important}
 .lc-bgimg{background-size:cover;background-position:center}
 .lc-pad-s{padding-block:clamp(40px,6vw,64px)!important}
@@ -310,6 +357,7 @@ section{padding-block:clamp(64px,8vw,104px)}
     <div class="navlinks">
       <a href="#como">Cómo funciona</a>
       <a href="#cuadrante">Cuadrante de vida plena</a>
+      <a href="#incluye">Qué incluye</a>
       <a href="#precio">Precio</a>
       <a href="#preguntas">Preguntas</a>
     </div>
@@ -396,6 +444,76 @@ section{padding-block:clamp(64px,8vw,104px)}
         <div class="cq-q" data-q="br"><b>Disfrútalo</b><div class="cq-items"></div></div>
       </div>
     </figure>
+  </div>
+</section>
+
+<section class="feats" id="incluye" data-sec="incluye" data-sec-name="Todo lo que incluye">
+  <div class="wrap">
+    <p class="eyebrow rv">Todo lo que incluye</p>
+    <h2 class="rv" style="margin-top:14px">Un programa completo, <em>en tu bolsillo</em>.</h2>
+    <div class="feat-grid">
+      <article class="feat rv">
+        <div class="fv fv-rueda" aria-hidden="true">
+          <svg viewBox="30 5 140 140"><g transform="translate(100 75)" fill="none">
+            <polygon points="0,-62 43.8,-43.8 62,0 43.8,43.8 0,62 -43.8,43.8 -62,0 -43.8,-43.8" stroke="var(--line)"/>
+            <polygon points="0,-31 21.9,-21.9 31,0 21.9,21.9 0,31 -21.9,21.9 -31,0 -21.9,-21.9" stroke="var(--line)"/>
+            <polygon class="rd-ini" points="0,-25 26,-26 31,0 17,17 0,43 -26,26 -43,0 -13,-13" stroke="var(--muted)" stroke-dasharray="4 4"/>
+            <polygon class="rd-hoy" points="0,-43 39,-39 50,0 30,30 0,50 -35,35 -50,0 -30,-30" fill="var(--accent)" fill-opacity=".18" stroke="var(--accent)" stroke-width="2"/>
+          </g></svg>
+          <span class="fv-leg"><i class="ini"></i>Inicial <i class="hoy"></i>Hoy</span>
+        </div>
+        <h3>Rueda de la vida</h3>
+        <p>Ocho áreas de tu vida en un gráfico. Repite el test cuando quieras y compara tu rueda inicial con la de hoy.</p>
+      </article>
+      <article class="feat rv">
+        <div class="fv fv-cap" aria-hidden="true">
+          <div class="mini-cap"><span><b>Espíritu</b><em>4 min</em></span><strong>Vivir sabiendo que el tiempo es limitado</strong><small>Práctica: antes de dormir, anota algo valioso de tu día.</small></div>
+        </div>
+        <h3>Cápsulas semanales</h3>
+        <p>Tres por semana, una por pilar: una idea clara y una práctica sencilla, elegidas según tu Rueda de la vida.</p>
+      </article>
+      <article class="feat rv">
+        <div class="fv fv-chat" aria-hidden="true">
+          <p class="b-me">Me cuesta ahorrar. ¿Por dónde empiezo?</p>
+          <p class="b-mt">Empecemos pequeño: esta semana aparta un 5 % el día que recibes tu ingreso.</p>
+        </div>
+        <h3>Tu mentor personalizado</h3>
+        <p>Conversa con él cuando lo necesites. Conoce tu ruta y te responde con un paso concreto para hoy.</p>
+      </article>
+      <article class="feat rv">
+        <div class="fv fv-libros" aria-hidden="true">
+          <span class="bk" style="--b:var(--spirit)"><b>Meditaciones</b><small>Marco Aurelio</small></span>
+          <span class="bk" style="--b:var(--matter)"><b>El hombre más rico de Babilonia</b><small>G. S. Clason</small></span>
+          <span class="bk" style="--b:var(--vital)"><b>Hábitos atómicos</b><small>James Clear</small></span>
+        </div>
+        <h3>Libros recomendados</h3>
+        <p>Libros, autores y filosofías para tus áreas más bajas, explicados en simple. Guárdalos en tu lista de lecturas.</p>
+      </article>
+      <article class="feat rv">
+        <div class="fv fv-diario" aria-hidden="true">
+          <div class="dr"><span>Mañana · Intención</span><i></i><i></i><i></i><i class="on"></i><i></i></div>
+          <div class="dr pm"><span>Noche · Revisión</span><em>Tres cosas que agradezco hoy</em></div>
+        </div>
+        <h3>Diario personal</h3>
+        <p>Una intención cada mañana y una revisión cada noche. Solo tú puedes leer lo que escribes.</p>
+      </article>
+      <article class="feat rv">
+        <div class="fv fv-prog" aria-hidden="true">
+          <svg viewBox="0 0 200 150"><g transform="translate(78 78)">
+            <path class="sp" d="M0 0 C 4 -6 12 -2 10 6 C 8 16 -8 18 -14 8 C -22 -6 -10 -24 8 -24 C 30 -24 40 -2 32 18 C 24 38 -6 46 -26 34 C -46 22 -50 -10 -34 -32 C -20 -52 12 -58 36 -46 C 58 -34 68 -8 64 16" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="10" cy="6" r="3.5" fill="var(--spirit)"/><circle cx="-14" cy="8" r="3.5" fill="var(--matter)"/><circle cx="8" cy="-24" r="4" fill="var(--vital)"/><circle cx="32" cy="18" r="4" fill="var(--spirit)"/><circle cx="-26" cy="34" r="4.5" fill="var(--matter)"/><circle cx="-34" cy="-32" r="4.5" fill="var(--vital)"/>
+          </g></svg>
+          <span class="lvl-tag"><small>Nivel III</small>Práctica</span>
+        </div>
+        <h3>Tu progreso</h3>
+        <p>Tu avance se dibuja como una espiral que puedes girar, y cada semana completada te acerca a un nuevo nivel.</p>
+      </article>
+    </div>
+    <p class="swipe" aria-hidden="true">Desliza para ver más →</p>
+    <div class="steps-cta rv">
+      <a class="btn btn-primary btn-lg" href="app.html" data-trial-cta>Empezar el programa</a>
+      <span>Todo incluido en tu plan, desde el primer día.</span>
+    </div>
   </div>
 </section>
 
@@ -764,7 +882,7 @@ section{padding-block:clamp(64px,8vw,104px)}
   var ref=''; try{ if(document.referrer){ var r=new URL(document.referrer); if(r.hostname!==location.hostname) ref=r.hostname; } }catch(e){}
   var tz=''; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){}
   send({t:'v',n:nuevo,tz:tz,r:ref,m:(matchMedia('(pointer:coarse)').matches||/Mobi|Android/i.test(navigator.userAgent))?1:0,l:document.documentElement.lang==='en'?'en':'es'});
-  var NOMBRES={nav:'Menú',inicio:'Inicio',como:'Cómo funciona',cuadrante:'Cuadrante',precio:'Precio',preguntas:'Preguntas',final:'Final',pie:'Pie'};
+  var NOMBRES={nav:'Menú',inicio:'Inicio',como:'Cómo funciona',cuadrante:'Cuadrante',incluye:'Qué incluye',precio:'Precio',preguntas:'Preguntas',final:'Final',pie:'Pie'};
   document.addEventListener('click',function(e){
     var el=e.target.closest&&e.target.closest('a,button,summary'); if(!el) return;
     var sec=el.closest('[data-sec]'), sid=sec?sec.getAttribute('data-sec'):'', zona=el.getAttribute('data-zona')||NOMBRES[sid]||(sec&&sec.getAttribute('data-sec-name'))||'Página';
