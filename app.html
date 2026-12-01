@@ -2111,7 +2111,6 @@ function spiralSVG(total,cw){
   return out+'</svg>';
 }
 function viewProgress(main){
-  setTimeout(function(){ var b=main.querySelector('#pgWheel'); if(b) b.onclick=function(){ renderApp('rueda'); window.scrollTo(0,0); }; },0);
   var L=level(), N=nextLevel(), w=weeksDone(), d=S.diag, total=S.route.length;
   var lp=N?(w-L.w)/(N.w-L.w):1, R=54, C=2*Math.PI*R;
   var per={s:0,m:0,v:0}, avail={s:0,m:0,v:0};
@@ -2121,7 +2120,7 @@ function viewProgress(main){
       '<div class="bn-txt"><p class="eyebrow">'+LX('Tu progreso','Your progress')+'</p><h1>'+(N?LX('Vas camino a '+esc(N.name)+'.','You are on your way to '+esc(N.name)+'.'):LX('Llegaste a la Plenitud.','You reached Fulfillment.'))+'</h1><p class="goal">'+(N?LX('Te '+((N.w-w)===1?'falta 1 vuelta':'faltan '+(N.w-w)+' vueltas')+' para el siguiente nivel. Cada cápsula suma 10 puntos y cada práctica, 5.',((N.w-w)===1?'1 turn':(N.w-w)+' turns')+' to go until the next level. Each capsule adds 10 points and each practice, 5.'):LX('Completaste todos los niveles de tu ruta.','You completed every level of your path.'))+'</p></div>'+
       '<div class="kpis kpis3"><div class="kpi"><span>'+LX('Cápsulas','Capsules')+'</span><b>'+doneCount()+'</b></div><div class="kpi"><span>'+LX('Vueltas','Turns')+'</span><b>'+w+'</b></div><div class="kpi"><span>'+LX('Puntos','Points')+'</span><b>'+points()+'</b></div></div></section>'+
     '<div class="pg-grid"><section class="pcard"><h2>'+LX('Tus tres pilares','Your three pillars')+'</h2>'+['s','m','v'].map(function(p){ var a=avail[p]||1, pc=Math.round(per[p]/a*100); return '<div class="pil '+PILLARS[p].cls+'"><div class="pil-h"><span><i></i>'+PILLARS[p].name+'</span><b>'+per[p]+' <small>'+LX('de ','of ')+avail[p]+'</small></b></div><div class="pil-bar"><i style="width:'+pc+'%"></i></div></div>'; }).join('')+
-      '<h2 style="margin-top:10px">'+LX('Tu rueda de la vida','Your wheel of life')+'</h2><div class="pg-radar">'+radarSVG(S.wheelHist&&S.wheelHist.length?[{w:wheelStart().w,cls:'rd-ghost'},{w:wheelNow().w,cls:'rd-b'}]:[{w:wheelNow().w,cls:'rd-b'}],{label:LX('Tu rueda de la vida','Your wheel of life')})+'</div><p class="pg-note">'+LX('Cada 4 semanas vuelve a evaluarte para ver cómo se equilibra.','Every 4 weeks, assess yourself again to see how it balances out.')+' <button type="button" class="pd-ed" id="pgWheel">'+LX('Ver comparación','See comparison')+'</button></p></section>'+
+      '</section>'+
       '<section class="pcard"><h2>'+LX('Niveles de tu ruta','Levels of your path')+'</h2><ol class="lpath">'+reach.map(function(l){ var st=l===L?'cur':(w>=l.w?'ok':''); return '<li class="'+st+'"><span class="lp-dot">'+(st==='ok'?'✓':l.n)+'</span><div><b>'+esc(l.name)+'</b><small>'+esc(l.d)+'</small></div>'+(st==='cur'?'<em>'+LX('Tu nivel','Your level')+'</em>':'')+'</li>'; }).join('')+'</ol></section></div>';
 }
 /* ================= CUADRANTE DE VIDA PLENA ================= */
