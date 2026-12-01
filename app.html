@@ -563,6 +563,29 @@ body{background:var(--bg)}
 .ring span{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.66);font-weight:600}
 .ring b{font-family:var(--f-display);font-weight:400;font-size:1.3rem;color:#fff}
 @media (max-width:560px){.pg-banner{grid-template-columns:1fr;justify-items:center;text-align:center}}
+/* Espiral 3D de Progreso */
+.sp3{gap:14px;padding:22px 22px 18px;overflow:hidden}
+.s3-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.s3-head p{margin:6px 0 0;color:var(--muted);font-size:.9rem;max-width:56ch}
+.s3-ctl{display:flex;gap:6px;flex:none}
+.s3-ctl button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--fg);font-size:1.15rem;line-height:1;display:grid;place-items:center;cursor:pointer}
+.s3-ctl button:hover{background:rgba(255,255,255,.12)}
+.s3-ctl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.s3-stage{position:relative;margin:0 -22px}
+.s3-stage canvas{display:block;width:100%;height:420px;touch-action:none;cursor:grab}
+.s3-stage canvas:active{cursor:grabbing}
+.s3-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-size:.78rem;color:var(--muted);background:rgba(17,24,51,.7);padding:.35em .9em;border-radius:999px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+.s3-hint.off{opacity:0}
+.s3-foot{display:grid;gap:12px}
+.s3-leg{display:flex;flex-wrap:wrap;gap:16px;font-size:.85rem;color:var(--muted)}
+.s3-leg span{display:flex;align-items:center;gap:7px}.s3-leg i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.s3-info{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.s3-info:empty{display:none}
+.s3-info>div{flex:1;min-width:0;display:grid;gap:2px}.s3-info small{color:var(--muted);font-size:.78rem}
+.s3-info b{font-family:var(--f-display);font-weight:400;font-size:1.1rem}
+.s3-dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c);box-shadow:0 0 10px var(--c)}
+.s3-info .btn{flex:none;padding:.55em 1.1em;font-size:.85rem}
+@media (max-width:560px){.sp3{padding:18px 16px 14px}.s3-stage{margin:0 -16px}.s3-stage canvas{height:340px}.s3-head p{font-size:.85rem}.s3-ctl button{width:32px;height:32px}}
 .pg-grid{display:grid;gap:20px}
 @media (min-width:900px){.pg-grid{grid-template-columns:1.1fr 1fr}}
 .pcard{border:0;box-shadow:var(--shadow)}
@@ -2110,6 +2133,137 @@ function spiralSVG(total,cw){
   out+='<g class="sp-center"><text x="0" y="-6">'+(cw+1)+'</text><text class="sm" x="0" y="14">'+LX('de ','of ')+total+'</text></g>';
   return out+'</svg>';
 }
+/* La espiral 3D de Progreso: una espiral horizontal que crece vuelta a vuelta (cada vuelta = una semana, 3 cápsulas).
+   Se dibuja en canvas con una proyección 3D propia (sin librerías). Se gira arrastrando (ratón o dedo), se acerca con
+   los botones o pellizcando, y gira sola sobre su eje con luces que recorren el camino ya andado. */
+function spiral3D(host){
+  var cv=host.querySelector('canvas'), ctx=cv.getContext('2d'), info=host.querySelector('.s3-info'), hint=host.querySelector('.s3-hint');
+  var total=S.route.length, cw=currentWeek(), RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var css=getComputedStyle(host), COL={s:css.getPropertyValue('--spirit').trim()||'#A08BFF',m:css.getPropertyValue('--matter').trim()||'#F4B848',v:css.getPropertyValue('--vital').trim()||'#FF8370',a:'#2FD3B3'};
+  var ORD=['s','m','v'];
+  // geometría: eje X horizontal, radio que crece de r0 a r1
+  var A=520*Math.sqrt(total/13), pitch=A/total, r0=46, r1=118;
+  function rad(t){ return r0+(r1-r0)*(t/total); }
+  // cápsulas en orden y hasta dónde llega el progreso
+  var dots=[], lastDone=-1, cur=null;
+  for(var w=0;w<total;w++) for(var j=0;j<3;j++){
+    var id=S.route[w]&&S.route[w][j], p=id&&CAP[id]?CAP[id].p:ORD[j], dn=!!(id&&S.done[id]);
+    var d={w:w,j:j,id:id,p:p,dn:dn,t:w+(j+.5)/3}; dots.push(d);
+    if(dn&&lastDone===dots.length-2) lastDone=dots.length-1;
+    if(!cur&&!dn&&w>=cw&&id) cur=d;
+  }
+  if(!cur) cur=dots.filter(function(d){return !d.dn;})[0]||null;
+  var tProg=lastDone>=0?dots[lastDone].t:0;
+  var marks=LEVELS.filter(function(l){ return l.w<=total; });
+  // cámara
+  var yaw=-.42, tilt=.38, zoom=1, z0=1, spin=0, grow=RM?1:0, sel=null, W=0, H=0, DPR=1, proj=[];
+  function size(){ var r=cv.getBoundingClientRect(); DPR=Math.min(2,window.devicePixelRatio||1); W=r.width; H=r.height; cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); z0=W<640?Math.min(2.2,Math.max(1,(640/W)*(total/13>1?1.15:.9))):1; }
+  var curX=cur?(cur.t-total/2)*pitch:(tProg-total/2)*pitch;
+  function P(x,y,z){ // rota (yaw en Y, tilt en X) y proyecta en perspectiva
+    var Z=zoom*z0; x-=curX*Math.max(0,Math.min(1,(Z-1)/1.2)); var cy=Math.cos(yaw), sy=Math.sin(yaw), x1=x*cy+z*sy, z1=-x*sy+z*cy;
+    var ct=Math.cos(tilt), st=Math.sin(tilt), y1=y*ct-z1*st, z2=y*st+z1*ct;
+    var s=Math.min(W/(A*1.18),H/(r1*2.9))*Z, D=1100, k=D/(D+z2);
+    return [W/2+x1*s*k, H/2+y1*s*k, z2, k*s];
+  }
+  function hel(t,ph){ var th=2*Math.PI*t+(ph||0), r=rad(t); return [(t-total/2)*pitch, -r*Math.cos(th), r*Math.sin(th)]; }
+  function pt(t){ var h=hel(t,spin); return P(h[0],h[1],h[2]); }
+  function frame(now){
+    if(!cv.isConnected) return;
+    var dt=Math.min(.05,(now-(frame.last||now))/1000); frame.last=now;
+    if(!RM&&!drag) spin+=dt*.32;
+    if(grow<1) grow=Math.min(1,grow+dt*.55);
+    draw(now/1000);
+    if(visible) requestAnimationFrame(frame); else frame.last=0;
+  }
+  function draw(time){
+    ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
+    var items=[], step=1/40, tg=tProg*(1-Math.pow(1-grow,3));
+    // camino: tramos cortos con profundidad para pintarlos de atrás hacia adelante
+    var prev=pt(0);
+    for(var t=step;t<=total+1e-6;t+=step*2){
+      var a=pt(Math.min(t,total)), b=pt(Math.min(t+step,total));
+      items.push({z:(prev[2]+b[2])/2,k:'seg',p:[prev,a,b],on:t<=tg,w:prev[3]}); prev=b;
+    }
+    // anillos de los niveles
+    marks.forEach(function(l){ var t=l.w, x=(t-total/2)*pitch, r=rad(t)+14, ring=[];
+      for(var i=0;i<=36;i++){ var th=i/36*2*Math.PI; ring.push(P(x,-r*Math.cos(th),r*Math.sin(th))); }
+      items.push({z:P(x,0,0)[2]+r1,k:'ring',ring:ring,l:l,on:weeksDone()>=l.w,top:P(x,-r-12,0)}); });
+    // cápsulas
+    proj=[];
+    dots.forEach(function(d){ var q=pt(d.t); proj.push([q,d]); items.push({z:q[2],k:'dot',q:q,d:d}); });
+    items.sort(function(a,b){ return b.z-a.z; }); var labels=[];
+    var zMax=r1*1.4;
+    items.forEach(function(it){
+      if(it.k==='seg'){
+        var f=.35+.65*Math.max(0,Math.min(1,.5-it.z/(2*zMax)));
+        ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(it.p[0][0],it.p[0][1]); ctx.lineTo(it.p[1][0],it.p[1][1]); ctx.lineTo(it.p[2][0],it.p[2][1]);
+        if(it.on){ ctx.strokeStyle='rgba(47,211,179,'+(.18*f)+')'; ctx.lineWidth=9*it.w*1.4; ctx.stroke(); ctx.strokeStyle='rgba(120,240,214,'+(.95*f)+')'; ctx.lineWidth=Math.max(1.6,3*it.w*1.4); ctx.stroke(); }
+        else { ctx.strokeStyle='rgba(205,212,240,'+(.30*f)+')'; ctx.lineWidth=Math.max(1,1.5*it.w*1.4); ctx.stroke(); }
+      } else if(it.k==='ring'){
+        ctx.beginPath(); it.ring.forEach(function(p,i){ i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]); });
+        ctx.setLineDash([2,5]); ctx.strokeStyle=it.on?'rgba(47,211,179,.45)':'rgba(255,255,255,.16)'; ctx.lineWidth=1; ctx.stroke(); ctx.setLineDash([]);
+        labels.push(it);
+      } else {
+        var d=it.d, q=it.q, c=COL[d.p], f2=.45+.55*Math.max(0,Math.min(1,.5-q[2]/(2*zMax))), r=(d.dn?4.6:3.4)*q[3]*1.5;
+        if(d===sel){ ctx.beginPath(); ctx.arc(q[0],q[1],r+7,0,7); ctx.strokeStyle='rgba(255,255,255,.85)'; ctx.lineWidth=1.5; ctx.stroke(); }
+        ctx.globalAlpha=f2;
+        if(d.dn){ var g=ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],r*3.2); g.addColorStop(0,c); g.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=g; ctx.globalAlpha=f2*.45; ctx.beginPath(); ctx.arc(q[0],q[1],r*3.2,0,7); ctx.fill(); ctx.globalAlpha=f2; ctx.fillStyle=c; ctx.beginPath(); ctx.arc(q[0],q[1],r,0,7); ctx.fill(); }
+        else { ctx.fillStyle=d.id?'#141B3A':'rgba(255,255,255,.08)'; ctx.strokeStyle=d.id?c:'rgba(255,255,255,.25)'; ctx.lineWidth=1.3; ctx.beginPath(); ctx.arc(q[0],q[1],r,0,7); ctx.fill(); ctx.stroke(); }
+        ctx.globalAlpha=1;
+        if(d===cur){ var pu=(Math.sin(time*2.4)+1)/2; ctx.beginPath(); ctx.arc(q[0],q[1],r+5+pu*7,0,7); ctx.strokeStyle='rgba(47,211,179,'+(.75-pu*.55)+')'; ctx.lineWidth=2; ctx.stroke(); }
+      }
+    });
+    // nombres de los niveles, sin encimarse (primero el siguiente nivel y el actual)
+    var NL=nextLevel(), CL=level(), boxes=[];
+    if(cur&&grow>=1){ var qb=pt(cur.t); boxes.push([qb[0],qb[1]-22*Math.max(.8,qb[3]*1.4)-10,LX('Estás aquí','You are here').length*7+16]); } ctx.font='500 '+(W<520?11.5:12.5)+'px "Newsreader",Georgia,serif'; ctx.textAlign='center';
+    labels.sort(function(a,b){ function pr(x){ return x.l===NL?0:x.l===CL?1:2; } return pr(a)-pr(b); }).forEach(function(it){
+      var tw=ctx.measureText(it.l.name).width+10, x=it.top[0], y=it.top[1];
+      if(x<-tw/2||x>W+tw/2) return; x=Math.max(tw/2,Math.min(W-tw/2,x));
+      if(boxes.some(function(b){ return Math.abs(b[0]-x)<(b[2]+tw)/2&&Math.abs(b[1]-y)<16; })) return;
+      boxes.push([x,y,tw]); ctx.fillStyle=it.l===NL?'rgba(255,255,255,.92)':it.on?'rgba(160,245,225,.95)':'rgba(220,226,248,.55)'; ctx.fillText(it.l.name,x,y); });
+    // luces que recorren la espiral ya andada
+    if(tg>.05){ var nP=Math.max(4,Math.min(22,Math.round(tg*2.2)));
+      for(var i=0;i<nP;i++){ var u=(time*.45/tg+i/nP)%1, q=pt(u*tg), a=Math.sin(u*Math.PI);
+        var g2=ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],9*q[3]*1.4); g2.addColorStop(0,'rgba(255,255,255,'+(.95*a)+')'); g2.addColorStop(.35,'rgba(120,240,214,'+(.6*a)+')'); g2.addColorStop(1,'rgba(47,211,179,0)');
+        ctx.fillStyle=g2; ctx.beginPath(); ctx.arc(q[0],q[1],9*q[3]*1.4,0,7); ctx.fill(); }
+    }
+    // etiqueta «Estás aquí»
+    if(cur&&grow>=1){ var q=pt(cur.t); ctx.font='600 11px system-ui,sans-serif'; ctx.textAlign='center'; var tx=LX('Estás aquí','You are here'), tw=ctx.measureText(tx).width+16, ly=q[1]-22*Math.max(.8,q[3]*1.4)-10;
+      ctx.fillStyle='rgba(47,211,179,.95)'; rr(q[0]-tw/2,ly-11,tw,20,10); ctx.fill(); ctx.fillStyle='#06221D'; ctx.fillText(tx,q[0],ly+3); }
+  }
+  function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+  // detalle de la cápsula o vuelta elegida
+  function show(d){
+    sel=d; if(!d){ info.innerHTML=''; return; }
+    var c=d.id&&CAP[d.id], st=d.id?capState(d.id,d.w):'soon';
+    var stx=st==='done'?LX('Completada','Completed'):st==='open'?LX('Disponible','Available'):st==='lock'?LX('Se abre en su semana','Opens in its week'):LX('Próximamente','Coming soon');
+    info.innerHTML='<span class="s3-dot '+PILLARS[d.p].cls+'"></span><div><small>'+LX('Vuelta ','Turn ')+(d.w+1)+' · '+esc(PILLARS[d.p].name)+' · '+stx+'</small><b>'+(c?esc(c.title):LX('Tres cápsulas nuevas te esperan aquí.','Three new capsules are waiting here.'))+'</b></div>'+
+      (c&&st!=='lock'?'<button type="button" class="btn btn-primary s3-open">'+(st==='done'?LX('Repasar','Review'):LX('Abrir','Open'))+'</button>':'');
+    var b=info.querySelector('.s3-open'); if(b) b.onclick=function(){ openCap(d.id); };
+    if(RM||!visible) draw(performance.now()/1000);
+  }
+  // interacción: arrastrar para girar, pellizcar para acercar, tocar una cápsula para verla
+  var drag=null, pts={}, pinch=0, idle;
+  cv.addEventListener('pointerdown',function(e){ cv.setPointerCapture(e.pointerId); pts[e.pointerId]=[e.clientX,e.clientY]; drag={x:e.clientX,y:e.clientY,m:0}; hint.classList.add('off'); clearTimeout(idle);
+    var k=Object.keys(pts); if(k.length===2){ pinch=Math.hypot(pts[k[0]][0]-pts[k[1]][0],pts[k[0]][1]-pts[k[1]][1]); } });
+  cv.addEventListener('pointermove',function(e){ if(!drag||!pts[e.pointerId]) return; pts[e.pointerId]=[e.clientX,e.clientY]; var k=Object.keys(pts);
+    if(k.length===2){ var dd=Math.hypot(pts[k[0]][0]-pts[k[1]][0],pts[k[0]][1]-pts[k[1]][1]); if(pinch) setZoom(zoom*dd/pinch); pinch=dd; drag.m=99; return; }
+    var dx=e.clientX-drag.x, dy=e.clientY-drag.y; drag.x=e.clientX; drag.y=e.clientY; drag.m+=Math.abs(dx)+Math.abs(dy);
+    yaw+=dx*.007; tilt=Math.max(-1.3,Math.min(1.3,tilt+dy*.005)); if(RM||!visible) draw(0); });
+  function up(e){ if(!pts[e.pointerId]) return; delete pts[e.pointerId]; if(Object.keys(pts).length) return;
+    if(drag&&drag.m<8){ var r=cv.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top, best=null, bd=22;
+      proj.forEach(function(p){ var dd=Math.hypot(p[0][0]-x,p[0][1]-y); if(dd<bd){ bd=dd; best=p[1]; } }); if(best) show(best); }
+    drag=null; pinch=0; }
+  cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+  function setZoom(z){ zoom=Math.max(.7,Math.min(3.2,z)); if(RM||!visible) draw(0); }
+  host.querySelector('.s3-in').onclick=function(){ setZoom(zoom*1.25); };
+  host.querySelector('.s3-out').onclick=function(){ setZoom(zoom/1.25); };
+  host.querySelector('.s3-reset').onclick=function(){ yaw=-.42; tilt=.38; zoom=1; if(RM||!visible) draw(0); };
+  var visible=true;
+  if('IntersectionObserver' in window) new IntersectionObserver(function(en){ var was=visible; visible=en[0].isIntersecting&&!RM; if(visible&&!was) requestAnimationFrame(frame); }).observe(cv);
+  window.addEventListener('resize',function(){ if(cv.isConnected){ size(); draw(performance.now()/1000); } });
+  size(); show(cur); if(RM){ visible=false; draw(0); } else requestAnimationFrame(frame);
+}
 function viewProgress(main){
   var L=level(), N=nextLevel(), w=weeksDone(), d=S.diag, total=S.route.length;
   var lp=N?(w-L.w)/(N.w-L.w):1, R=54, C=2*Math.PI*R;
@@ -2119,9 +2273,11 @@ function viewProgress(main){
   main.innerHTML='<section class="banner pg-banner"><div class="ring"><svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="'+R+'" class="rg-bg"/><circle cx="64" cy="64" r="'+R+'" class="rg-fg" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-lp)).toFixed(1)+'"/></svg><div><span>'+LX('Nivel ','Level ')+L.n+'</span><b>'+esc(L.name)+'</b></div></div>'+
       '<div class="bn-txt"><p class="eyebrow">'+LX('Tu progreso','Your progress')+'</p><h1>'+(N?LX('Vas camino a '+esc(N.name)+'.','You are on your way to '+esc(N.name)+'.'):LX('Llegaste a la Plenitud.','You reached Fulfillment.'))+'</h1><p class="goal">'+(N?LX('Te '+((N.w-w)===1?'falta 1 vuelta':'faltan '+(N.w-w)+' vueltas')+' para el siguiente nivel. Cada cápsula suma 10 puntos y cada práctica, 5.',((N.w-w)===1?'1 turn':(N.w-w)+' turns')+' to go until the next level. Each capsule adds 10 points and each practice, 5.'):LX('Completaste todos los niveles de tu ruta.','You completed every level of your path.'))+'</p></div>'+
       '<div class="kpis kpis3"><div class="kpi"><span>'+LX('Cápsulas','Capsules')+'</span><b>'+doneCount()+'</b></div><div class="kpi"><span>'+LX('Vueltas','Turns')+'</span><b>'+w+'</b></div><div class="kpi"><span>'+LX('Puntos','Points')+'</span><b>'+points()+'</b></div></div></section>'+
+    '<section class="pcard spcard sp3" id="sp3"><div class="s3-head"><div><h2>'+LX('Tu espiral','Your spiral')+'</h2><p>'+LX('Cada vuelta es una semana y cada punto, una cápsula. Lo iluminado es el camino que ya recorriste.','Each turn is a week and each dot, a capsule. What glows is the path you have already walked.')+'</p></div>'+'<div class="s3-ctl"><button type="button" class="s3-out" aria-label="'+LX('Alejar','Zoom out')+'">−</button><button type="button" class="s3-in" aria-label="'+LX('Acercar','Zoom in')+'">+</button><button type="button" class="s3-reset" aria-label="'+LX('Volver a la vista inicial','Reset view')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg></button></div></div>'+'<div class="s3-stage"><canvas role="img" aria-label="'+LX('Tu espiral en 3D: '+w+' de '+total+' vueltas completas','Your spiral in 3D: '+w+' of '+total+' turns complete')+'"></canvas><span class="s3-hint">'+LX('Arrastra para girar la espiral','Drag to rotate the spiral')+'</span></div>'+'<div class="s3-foot"><div class="s3-leg">'+['s','m','v'].map(function(p){ return '<span class="'+PILLARS[p].cls+'"><i></i>'+esc(PILLARS[p].name)+'</span>'; }).join('')+'</div><div class="s3-info" aria-live="polite"></div></div></section>'+
     '<div class="pg-grid"><section class="pcard"><h2>'+LX('Tus tres pilares','Your three pillars')+'</h2>'+['s','m','v'].map(function(p){ var a=avail[p]||1, pc=Math.round(per[p]/a*100); return '<div class="pil '+PILLARS[p].cls+'"><div class="pil-h"><span><i></i>'+PILLARS[p].name+'</span><b>'+per[p]+' <small>'+LX('de ','of ')+avail[p]+'</small></b></div><div class="pil-bar"><i style="width:'+pc+'%"></i></div></div>'; }).join('')+
       '</section>'+
       '<section class="pcard"><h2>'+LX('Niveles de tu ruta','Levels of your path')+'</h2><ol class="lpath">'+reach.map(function(l){ var st=l===L?'cur':(w>=l.w?'ok':''); return '<li class="'+st+'"><span class="lp-dot">'+(st==='ok'?'✓':l.n)+'</span><div><b>'+esc(l.name)+'</b><small>'+esc(l.d)+'</small></div>'+(st==='cur'?'<em>'+LX('Tu nivel','Your level')+'</em>':'')+'</li>'; }).join('')+'</ol></section></div>';
+  spiral3D(main.querySelector('#sp3'));
 }
 /* ================= CUADRANTE DE VIDA PLENA ================= */
 /* Dos preguntas por cada cosa de la vida (¿lo necesito?, ¿me hace bien?) la ubican en uno de cuatro cuadrantes,
