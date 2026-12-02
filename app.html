@@ -4081,14 +4081,16 @@ function admConfig(m){
 
 /* ---- Códigos promocionales (promos/{CÓDIGO}); la persona los canjea en la pantalla de planes ---- */
 function prNorm(c){ return String(c||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/\s+/g,''); }
-function prDesc(p){ return p.tipo==='prueba'?(p.dias+' días de prueba'+(p.sinTarjeta?' · sin tarjeta':' · con tarjeta')):(p.pct+'% de descuento · '+(+p.ciclos?(+p.ciclos===1?'primer cobro':'primeros '+p.ciclos+' cobros'):'todos los cobros')); }
+function prDesc(p){ return p.tipo==='prueba'?(p.dias+' días de prueba'+(p.sinTarjeta?' · sin tarjeta':' · con tarjeta, primer cobro al terminar')):(p.pct+'% de descuento · '+(+p.ciclos?(+p.ciclos===1?'primer cobro':'primeros '+p.ciclos+' cobros'):'todos los cobros')); }
 function admPromos(box){
   if(!cloud()){ box.innerHTML='<h2>Códigos promocionales</h2><p class="m-note">Disponible con la app en la nube.</p>'; return; }
   box.innerHTML='<h2>Códigos promocionales</h2><div class="pr-list" id="prList"><p class="m-note">Cargando…</p></div>'+
     '<form class="login mform" id="prF" novalidate><h3 class="ia-h">Nuevo código</h3>'+fld('pr-c','Código','','text','maxlength="40" autocomplete="off" autocapitalize="characters" placeholder="ALMEIDA&CONSULTORES"')+
     '<label><span>Qué da el código</span><select class="lfield" id="pr-t"><option value="prueba">Tiempo de prueba</option><option value="descuento">Porcentaje de descuento</option></select></label>'+
     '<div id="pr-tp">'+fld('pr-d','Días de prueba (30 = un mes, 60 = dos meses)','60','number','min="1" max="365" inputmode="numeric"')+
-      '<div class="ia-sw"><input type="checkbox" id="pr-st"><label for="pr-st">Sin tarjeta: la prueba empieza al canjear el código (si no, la persona registra su tarjeta y el primer cobro llega al terminar estos días)</label></div></div>'+
+      '<p class="m-note" style="margin:6px 0 2px"><b>¿Cómo empieza la prueba con este código?</b></p>'+
+      '<div class="ia-sw"><input type="radio" name="pr-modo" id="pr-ct" checked><label for="pr-ct">Con tarjeta (recomendado): la persona registra su tarjeta, no paga nada durante estos días y el primer cobro llega solo al terminar.</label></div>'+
+      '<div class="ia-sw"><input type="radio" name="pr-modo" id="pr-st"><label for="pr-st">Sin tarjeta: la prueba empieza apenas escribe el código. Al terminar, si quiere seguir, elige un plan y paga.</label></div></div>'+
     '<div id="pr-dp" hidden><div class="m2">'+fld('pr-p','Descuento (%)','20','number','min="1" max="99" inputmode="numeric"')+fld('pr-n','Cobros con descuento (0 = todos)','1','number','min="0" max="36" inputmode="numeric"')+'</div></div>'+
     '<div class="m2">'+fld('pr-v','Vence (opcional)','','date')+fld('pr-m','Máximo de usos (0 = sin límite)','0','number','min="0" inputmode="numeric"')+'</div>'+
     '<p class="m-note">Cada cuenta puede usar un solo código. La persona lo escribe en la pantalla de planes, en mayúsculas o minúsculas.</p><p class="err" id="prE"></p><div class="m-act"><button class="btn btn-primary" type="submit">Crear código</button></div></form>';
@@ -4103,7 +4105,7 @@ function admPromos(box){
       L.querySelectorAll('[data-pd]').forEach(function(b){ b.onclick=function(){ var id=b.dataset.pd;
         askOk('Eliminar código','Se eliminará el código '+id+'. Quienes ya lo usaron conservan su beneficio. Esta acción no se puede deshacer.','Eliminar',function(){
           FB.f.deleteDoc(FB.f.doc(FB.db,'promos',id)).then(function(){ toast('Código eliminado.'); lista(); }).catch(function(e){ toast(fbErr(e)); }); }); }; });
-    }).catch(function(e){ L.innerHTML='<p class="err">'+esc(fbErr(e))+'</p>'; });
+    }).catch(function(e){ L.innerHTML='<p class="err">'+(String(e&&e.code||'').indexOf('permission')>=0?'Los códigos aún no están activados en el servidor. Corre el comando de despliegue (functions y firestore:rules) y recarga esta página.':esc(fbErr(e)))+'</p>'; });
   }
   lista();
   box.querySelector('#prF').onsubmit=function(e){ e.preventDefault(); var er=box.querySelector('#prE'), q=function(id){ return box.querySelector('#'+id); };
@@ -4115,7 +4117,7 @@ function admPromos(box){
     else { d.pct=parseInt(q('pr-p').value,10); d.ciclos=parseInt(q('pr-n').value||'0',10); if(!(d.pct>=1&&d.pct<=99)){ er.textContent='El descuento debe estar entre 1 y 99 %.'; return; } if(!(d.ciclos>=0&&d.ciclos<=36)){ er.textContent='Los cobros con descuento deben estar entre 0 y 36.'; return; } }
     var ref=FB.f.doc(FB.db,'promos',code);
     FB.f.getDoc(ref).then(function(x){ if(x.exists()){ er.textContent='Ese código ya existe.'; return; }
-      return FB.f.setDoc(ref,d).then(function(){ er.textContent=''; q('pr-c').value=''; toast('Código '+code+' creado.'); lista(); }); }).catch(function(e2){ er.textContent=fbErr(e2); });
+      return FB.f.setDoc(ref,d).then(function(){ er.textContent=''; q('pr-c').value=''; toast('Código '+code+' creado.'); lista(); }); }).catch(function(e2){ er.textContent=String(e2&&e2.code||'').indexOf('permission')>=0?'Los códigos aún no están activados en el servidor. Corre el comando de despliegue (functions y firestore:rules) y recarga esta página.':fbErr(e2); });
   };
 }
 
