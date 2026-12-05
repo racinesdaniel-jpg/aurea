@@ -1249,6 +1249,157 @@ body{background:var(--bg)}
 .cq-done .cq-chip{background:#151C35;color:#EEF0F7;cursor:default}
 .cq-db{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 @media (prefers-reduced-motion:reduce){.cq-tok,.cq-pq,.cq-pq b{transition:none}.cqh-ax,.cqh-ar,.cqh-d,.cqh-w text{animation-duration:.01s;animation-delay:0s}}
+/* ---- Fases: bienvenida (después del registro) ---- */
+.fz{position:relative;min-height:100%;color:#E9ECF7;background:var(--ink);overflow:hidden;isolation:isolate;display:flex;flex-direction:column}
+.fz-bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.fz-bg i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5;animation:fzFloat 18s ease-in-out infinite alternate}
+.fz-bg i:nth-child(1){width:560px;height:560px;left:-160px;top:-200px;background:#4B34B8}
+.fz-bg i:nth-child(2){width:500px;height:500px;right:-160px;top:22%;background:#0C7A6B;animation-duration:22s}
+.fz-bg i:nth-child(3){width:460px;height:460px;left:28%;bottom:-260px;background:#2A2272;animation-duration:26s}
+@keyframes fzFloat{to{transform:translate(70px,50px) scale(1.12)}}
+.fz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px}
+.fz-tr{display:flex;gap:10px;align-items:center}
+.fz .toplink{color:#B7BDD6}
+.fz-main{flex:1;max-width:1080px;margin:0 auto;width:100%;box-sizing:border-box;padding-block:0 48px;display:grid;gap:26px;align-content:start}
+.fz-hero{text-align:center;display:grid;justify-items:center;gap:10px}
+.fz-sym{position:relative;width:124px;height:124px;display:grid;place-items:center;margin-bottom:4px}
+.fz-sym img{position:relative;z-index:1;animation:fzSpin 50s linear infinite;filter:drop-shadow(0 0 18px rgba(43,212,180,.35))}
+.fz-sym span{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(43,212,180,.5);animation:fzRing 3.6s ease-out infinite}
+.fz-sym span:nth-child(2){animation-delay:1.2s}.fz-sym span:nth-child(3){animation-delay:2.4s}
+@keyframes fzRing{from{transform:scale(.55);opacity:.9}to{transform:scale(1.8);opacity:0}}
+@keyframes fzSpin{to{transform:rotate(360deg)}}
+.fz-eb{margin:0;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--glow)}
+.fz-h{margin:0;font-family:var(--f-display);font-weight:300;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.08;color:#fff;max-width:22ch;min-height:1.1em}
+.fz-p{margin:0;max-width:62ch;color:rgba(233,236,247,.76);line-height:1.6}
+.fz-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;position:relative}
+.fz-steps::before{content:"";position:absolute;left:16%;right:16%;top:46px;height:2px;background:linear-gradient(90deg,var(--glow),#8E7BFF,rgba(255,255,255,.18));transform-origin:left;animation:fzLine 1.4s .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fzLine{from{transform:scaleX(0)}}
+@keyframes fzLineV{from{transform:scaleY(0)}}
+.fz-steps li{position:relative;z-index:1;animation:fzUp .7s calc(.25s + var(--k)*.22s) cubic-bezier(.2,.7,.2,1) both}
+@keyframes fzUp{from{opacity:0;transform:translateY(18px)}}
+.fz-card{position:relative;font:inherit;color:inherit;width:100%;height:100%;display:grid;justify-items:center;align-content:start;text-align:center;gap:10px;padding:20px 16px;border-radius:24px;border:1px solid rgba(255,255,255,.12);background:rgba(20,26,60,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.fz-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.3)}
+.fz-card[aria-pressed="true"]{background:rgba(40,46,90,.7);border-color:color-mix(in srgb,var(--glow) 70%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--glow) 35%,transparent),0 22px 50px -20px rgba(43,212,180,.45)}
+.fz-num{position:absolute;top:14px;left:18px;font-family:var(--f-display);font-size:1rem;color:rgba(255,255,255,.4)}
+.fz-ic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--ink-2);border:1px solid rgba(255,255,255,.18);color:#fff}
+.fz-now .fz-ic{background:linear-gradient(135deg,var(--glow),#7C5CFF);border-color:transparent;color:#0E1430;animation:fzPulse 2.4s ease-in-out infinite}
+.fz-ok .fz-ic{background:rgba(43,212,180,.18);color:var(--glow);border-color:rgba(43,212,180,.5)}
+@keyframes fzPulse{50%{box-shadow:0 0 0 6px rgba(43,212,180,.12),0 0 30px 6px rgba(43,212,180,.4)}}
+.fz-tx{display:grid;gap:2px}
+.fz-tx small{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#A9B0CC;font-weight:600}
+.fz-tx b{font-family:var(--f-display);font-weight:400;font-size:1.6rem;color:#fff;line-height:1.1}
+.fz-tx span{color:rgba(233,236,247,.72);font-size:.92rem}
+.fz-card em{font-style:normal;font-size:.74rem;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:#B7BDD6}
+.fz-now em{background:rgba(43,212,180,.16);color:var(--glow)}
+.fz-ok em{background:rgba(43,212,180,.12);color:#9FE9D8}
+.fz-det{border-radius:26px;padding:clamp(20px,3vw,32px);background:rgba(20,26,60,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:grid;gap:16px;animation:fzUp .6s .95s cubic-bezier(.2,.7,.2,1) both}
+.fz-det.in{animation:fzIn .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fzIn{from{opacity:0;transform:translateY(10px)}}
+.fz-dh h2{margin:4px 0 0;font-family:var(--f-display);font-weight:400;font-size:clamp(1.5rem,3vw,2rem);color:#fff}
+.fz-dh h2 span{color:rgba(233,236,247,.6);font-size:.66em}
+.fz-dp{margin:0;color:rgba(233,236,247,.88);line-height:1.65;max-width:75ch}
+.fz-info{display:grid;gap:12px}.fz-info>p{margin:0;color:rgba(233,236,247,.75);line-height:1.6;max-width:75ch}
+.fz-rec{border-left:3px solid var(--glow);padding:12px 16px;background:rgba(43,212,180,.09);border-radius:0 14px 14px 0}
+.fz-rec b{color:#fff}.fz-rec p{margin:4px 0 0!important;color:rgba(233,236,247,.82)!important;line-height:1.55}
+.fz-info>p.fz-time{font-size:.86rem;color:#A9B0CC}
+.fz-tabs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.fz-tabs li{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.fz-tabs svg{color:var(--glow);flex:none;margin-top:2px}.fz-tabs b{display:block;color:#fff}.fz-tabs span{font-size:.88rem;color:rgba(233,236,247,.7)}
+.fz-note{margin:0;font-size:.88rem;color:#A9B0CC}
+.fz-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.1);padding-top:16px}
+.fz-cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.fz .btn-ghost{color:#fff;border-color:rgba(255,255,255,.28)}
+.fz-pv{font:inherit;font-size:.88rem;font-weight:600;color:#B7BDD6;background:none;border:0;cursor:pointer;padding:8px 4px;min-width:110px;text-align:left}
+.fz-pv:last-child{text-align:right}.fz-pv:hover{color:#fff}
+.fz-pv:disabled{visibility:hidden}
+.fz-go{animation:fzPulse 2.4s ease-in-out infinite}
+@media (max-width:760px){
+  .fz-main{gap:20px}
+  .fz-steps{grid-template-columns:1fr;gap:10px}
+  .fz-steps::before{left:41px;right:auto;top:34px;bottom:34px;width:2px;height:auto;background:linear-gradient(180deg,var(--glow),#8E7BFF,rgba(255,255,255,.18));transform-origin:top;animation-name:fzLineV}
+  .fz-card{grid-template-columns:auto 1fr auto;justify-items:start;text-align:left;align-items:center;padding:12px 14px;gap:12px}
+  .fz-num{display:none}.fz-ic{width:46px;height:46px}
+  .fz-tx b{font-size:1.25rem}.fz-tx span{font-size:.84rem}
+  .fz-card em{font-size:.66rem;padding:3px 8px;white-space:nowrap}
+  .fz-sym{width:92px;height:92px}.fz-sym img{width:70px;height:70px}
+  .fz-nav{flex-wrap:wrap}.fz-cta{order:-1;width:100%}.fz-cta .btn{flex:1}
+  .fz-pv{min-width:0}
+  .fz .toplink{display:none}
+}
+/* Resultado del primer TEST */
+.tr-side{display:grid;gap:10px;align-content:center}
+.tr-k{border:1px solid var(--line);border-radius:16px;padding:12px 16px;background:var(--surface)}
+.tr-k span{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.tr-k b{font-family:var(--f-display);font-weight:400;font-size:1.35rem}
+.tr-rec{border-left:3px solid var(--accent);padding:10px 14px;background:var(--accent-soft);border-radius:0 14px 14px 0;text-align:left}
+.tr-rec p{margin:4px 0 0;color:var(--muted);font-size:.9rem;line-height:1.5}
+/* ---- Menú por fases ---- */
+.snav-h{margin:12px 0 2px;padding:0 14px;display:flex;align-items:center;gap:8px;font-size:.64rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7F87A8}
+.snav-h i{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:.6rem;letter-spacing:0;border:1px solid rgba(255,255,255,.25);color:#CFE9E2}
+@media (min-width:980px){.snav{gap:2px}.snav-b{padding:9px 14px}.side{gap:20px;overflow-y:auto}}
+.bnav{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bnav-b{font-size:.7rem}
+.phs-wrap{max-width:1180px;margin:0 auto;padding-top:18px;box-sizing:border-box;width:100%}
+.app-main.has-phs{padding-top:16px}
+@media (min-width:980px){.phs-wrap{padding-inline:clamp(20px,3vw,40px);padding-top:24px}}
+.phs{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);background:var(--surface);border-radius:18px;box-shadow:0 1px 2px rgba(20,26,46,.04)}
+.phs-l{display:flex;align-items:center;gap:10px}
+.phs-n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;font-family:var(--f-display);font-size:1.1rem;flex:none}
+.phs-l small{display:block;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.phs-l b{font-family:var(--f-display);font-weight:400;font-size:1.2rem;line-height:1.1}
+.phs-t{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--bg-2)}
+.phs-t button{font:inherit;font-size:.86rem;font-weight:600;display:inline-flex;gap:6px;align-items:center;justify-content:center;padding:7px 12px;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap}
+.phs-t button svg{width:16px;height:16px}
+.phs-t button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 3px rgba(20,26,46,.14)}
+.phs-t button[aria-selected="true"] svg{color:var(--accent)}
+.phs-a{margin-left:auto;display:flex;gap:6px}
+.phs-pv{font:inherit;font-size:.84rem;font-weight:600;color:var(--accent);background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.phs-pv:hover{border-color:var(--accent)}
+@media (max-width:640px){.phs{gap:10px;padding:10px}.phs-t{order:3;width:100%}.phs-t button{flex:1;white-space:normal;line-height:1.15;font-size:.8rem;padding:8px 6px;text-align:center}.phs-t button svg{display:none}.phs-pv span{display:none}.phs-pv{padding:6px 11px}}
+/* ---- Inicio: las tres fases ---- */
+@media (min-width:980px){.banner.hb{grid-template-columns:1fr minmax(0,.85fr);align-items:center}}
+.hb-next{border-radius:20px;padding:18px 20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);display:grid;gap:6px;justify-items:start;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hb-next span{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--glow);font-weight:600}
+.hb-next b{font-family:var(--f-display);font-weight:400;font-size:1.4rem;color:#fff;line-height:1.2}
+.hb-next p{margin:0 0 6px;color:rgba(255,255,255,.75);font-size:.92rem}
+.hp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hp-c{position:relative;border:1px solid var(--line);background:var(--surface);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);animation:fzUp .6s calc(var(--k)*.12s) cubic-bezier(.2,.7,.2,1) both}
+.hp-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.hp-ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--grad)}
+.hp-num{font-family:var(--f-display);font-size:2.4rem;color:color-mix(in srgb,var(--fg) 14%,transparent);line-height:1}
+.hp-c small{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.hp-c h2{margin:0;font-size:1.6rem;font-weight:400}
+.hp-tag{margin:0;font-weight:600}
+.hp-d{margin:0;color:var(--muted);font-size:.92rem;line-height:1.55}
+.hp-st{margin:0;font-size:.86rem;color:var(--muted)}.hp-st b{color:var(--fg)}
+.hp-st.due{color:var(--accent);font-weight:600}
+.hp-b{margin-top:auto;padding-top:10px;display:grid;gap:6px}
+.hp-b button{font:inherit;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 60%,var(--surface));color:var(--fg);font-weight:600;cursor:pointer;text-align:left;transition:border-color .15s,transform .15s}
+.hp-b button:hover{border-color:var(--accent);transform:translateX(2px)}
+.hp-b button svg{width:18px;height:18px;color:var(--accent);flex:none}
+.hp-b button i{margin-left:auto;font-style:normal;color:var(--muted)}
+@media (max-width:900px){.hp{grid-template-columns:1fr}}
+/* ---- Fase 1: TEST ---- */
+.tst-h{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.tst-h h2{margin:0}.tst-h p{margin:6px 0 0;color:var(--muted);font-size:.94rem;max-width:72ch;line-height:1.6}
+.tst-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tst-i{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:color-mix(in srgb,var(--bg) 60%,var(--surface));display:grid;gap:4px;align-content:start}
+.tst-i p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.5}
+.tst-ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:700;margin-bottom:4px}
+.tst-i.due{border-color:var(--accent);background:var(--accent-soft)}
+@media (max-width:760px){.tst-g{grid-template-columns:1fr}}
+.wc-pick{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.86rem;color:var(--muted)}
+.wc-pick span{margin-right:4px}
+.wc-pick button{font:inherit;font-size:.82rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--fg);cursor:pointer}
+.wc-pick button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.th h2{margin:0}.th-s{margin:0;color:var(--muted);font-size:.9rem}
+.th ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.th li{display:grid;grid-template-columns:auto 1fr auto 3.2em;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;border:1px solid var(--line)}
+.th-n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg-2);font-weight:700;font-size:.8rem}
+.th li b{display:block}.th li small{color:var(--muted);font-size:.8rem}
+.th li strong{font-family:var(--f-display);font-weight:400;font-size:1.4rem}
+.th li em{font-style:normal;font-weight:700;font-size:.85rem;text-align:right;color:var(--muted)}
+.th li em.up{color:var(--accent)}.th li em.down{color:var(--danger)}
 </style>
 
 <div id="root"></div>
@@ -1313,7 +1464,7 @@ function cleanState(s){
     registeredAt:num(r.registeredAt,0,8.64e15,0),pw:r.pw?str(r.pw,300):''};
   Object.keys(r).forEach(function(k){ if(!(k in s.reg)) s.reg[k]=typeof r[k]==='string'?str(r[k],500):(typeof r[k]==='number'?num(r[k]):(typeof r[k]==='boolean'?r[k]:null)); });
   s.dayOffset=num(s.dayOffset,-36500,36500,0); s.subscribed=s.subscribed===true; s.plan=s.plan==='mensual'?'mensual':'anual';
-  s.stage=['reg','intro','building','app'].indexOf(s.stage)>=0?s.stage:'reg';
+  s.stage=['reg','diag','fases','intro','building','app'].indexOf(s.stage)>=0?s.stage:'reg';
   var d=s.diag&&typeof s.diag==='object'?s.diag:{};
   if(d.months!=null) d.months=[3,6,12].indexOf(+d.months)>=0?+d.months:null;
   if(d.focus!=null) d.focus=['s','m','v'].indexOf(d.focus)>=0?d.focus:null;
@@ -1801,11 +1952,11 @@ function regSummary(){
   ans.querySelectorAll('.rcard').forEach(function(c){ c.onclick=function(){ var idx=REG.map(function(s){return s.key;}).indexOf(c.dataset.k); runSteps({phase:LX('Registro','Sign up'),steps:REG,store:S.reg,onDone:regSummary,start:idx,single:true}); }; });
   next.onclick=function(){
     if(cloud()){ next.disabled=true; hint.textContent=LX('Creando tu cuenta…','Creating your account…');
-      cloudRegister(function(){ S.reg.registeredAt=Date.now(); S.stage='diag'; save(); welcomeDiag(); },function(e){ next.disabled=false;
+      cloudRegister(function(){ S.reg.registeredAt=Date.now(); S.stage='fases'; save(); fasesScreen(); },function(e){ next.disabled=false;
         if(e.code==='need-pw'){ runSteps({phase:LX('Registro','Sign up'),steps:REG,store:S.reg,onDone:regSummary,start:REG.map(function(x){return x.key;}).indexOf('pw'),single:true}); return; }
         hint.textContent=fbErr(e); if(e.code==='auth/email-already-in-use'){ setTimeout(loginScreen,2200); } });
       return; }
-    S.reg.registeredAt=Date.now(); S.stage='diag'; save(); setAuth(true); welcomeDiag(); };
+    S.reg.registeredAt=Date.now(); S.stage='fases'; save(); setAuth(true); fasesScreen(); };
   typeQA(q,up(LX('Revisa tus datos, '+r.name+'.','Check your details, '+r.name+'.')),hint,LX('Si todo está bien, presiona Registrar. Toca un dato para corregirlo.','If everything looks right, press Sign up. Tap any detail to correct it.'),function(){ ans.classList.remove('wait'); });
 }
 
@@ -1872,19 +2023,40 @@ function reorderRoute(w){
   ['s','m','v'].forEach(function(p){ ord[p]=orderPillarW(p,w).filter(function(id){ return !used[id]; }); });
   for(var j=cw+1;j<S.route.length;j++){ if(!S.route[j]) continue; S.route[j]=[ord.s.shift(),ord.m.shift(),ord.v.shift()].map(function(x,k){ return x||S.route[j][k]; }); }
 }
-function wheelCard(){
-  var a=wheelStart(), b=wheelNow(), re=S.wheelHist&&S.wheelHist.length;
-  var since=Math.floor((Date.now()+S.dayOffset*86400000-b.t)/86400000), due=since>=28;
+var WH_BASE=0;
+function wheelCard(bi){
+  var T=allTests(); bi=Math.max(0,Math.min(bi||0,T.length-2)); var a=T[bi]||T[0], b=T[T.length-1], re=T.length>1;
   var rows=areasByNeed(b.w).map(function(x){ var d=b.w[x.k]-a.w[x.k]; return '<div class="wd-row '+PILLARS[x.p].cls+'"><i></i><span>'+esc(x.n)+'</span><div class="wd-bar"><em style="width:'+a.w[x.k]*10+'%"></em><b style="width:'+b.w[x.k]*10+'%"></b></div><strong>'+b.w[x.k]+'</strong><small class="'+(d>0?'up':(d<0?'down':''))+'">'+(re?(d>0?'+'+d:(d<0?d:'=')):'')+'</small></div>'; }).join('');
   var GAP=LX('Diferencia entre tu área más alta y la más baja: ','Gap between your highest and lowest area: '), PTS=LX(' puntos',' points');
-  return '<section class="pcard wheel-card"><div class="wc-h"><div><h2>'+LX('Tu rueda de la vida','Your wheel of life')+'</h2><p>'+LX('Una foto de cómo está cada área de tu vida. Mientras más redonda y amplia sea la figura, más equilibrio hay.','A snapshot of each area of your life. The rounder and wider the shape, the more balance there is.')+'</p></div><button type="button" class="btn '+(due||!re?'btn-primary':'btn-ghost')+'" id="reWheel">'+LX('Volver a evaluarme','Assess myself again')+'</button></div>'+
-    '<div class="wc-grid"><figure><figcaption><b>'+LX('Cómo empezaste','How you started')+'</b><span>'+fdateL(a.t)+'</span></figcaption>'+radarSVG([{w:a.w,cls:'rd-a'}],{label:LX('Tu rueda al empezar','Your wheel at the start')})+'<p class="wc-gap">'+GAP+'<b>'+gap(a.w)+PTS+'</b></p></figure>'+
-    '<figure><figcaption><b>'+(re?LX('Hoy','Today'):LX('Tu rueda actual','Your current wheel'))+'</b><span>'+(re?fdateL(b.t):LX('Aún sin nueva evaluación','No new assessment yet'))+'</span></figcaption>'+radarSVG(re?[{w:a.w,cls:'rd-ghost'},{w:b.w,cls:'rd-b'}]:[{w:b.w,cls:'rd-b'}],{label:LX('Tu rueda hoy','Your wheel today')})+
-      '<p class="wc-gap">'+(re?GAP+'<b>'+gap(b.w)+PTS+'</b>'+(gap(b.w)<gap(a.w)?LX(' · tu rueda está más equilibrada',' · your wheel is more balanced'):''):LX('Vuelve a evaluarte cada 4 semanas para ver cómo se equilibra.','Assess yourself again every 4 weeks to see how it balances out.'))+'</p></figure></div>'+
-    '<div class="wc-legend"><span><i class="lg-a"></i>'+LX('Al empezar','At the start')+'</span><span><i class="lg-b"></i>'+LX('Hoy','Today')+'</span></div>'+
+  var capA=bi===0?LX('Cómo empezaste','How you started'):LX('TEST anterior','Earlier TEST');
+  var pick=T.length>2?'<div class="wc-pick" role="group" aria-label="'+LX('Comparar con','Compare with')+'"><span>'+LX('Comparar tu último TEST con:','Compare your latest TEST with:')+'</span>'+T.slice(0,-1).map(function(x,k){ return '<button type="button" data-wb="'+k+'" aria-pressed="'+(k===bi)+'">'+(k===0?LX('El primero','The first one')+' · ':'')+fdateL(x.t)+'</button>'; }).join('')+'</div>':'';
+  return '<section class="pcard wheel-card" id="wcard"><div class="wc-h"><div><h2>'+LX('Compara tu progreso','Compare your progress')+'</h2><p>'+LX('Una foto de cómo está cada área de tu vida. Mientras más redonda y amplia sea la figura, más equilibrio hay.','A snapshot of each area of your life. The rounder and wider the shape, the more balance there is.')+'</p></div></div>'+pick+
+    '<div class="wc-grid"><figure><figcaption><b>'+capA+'</b><span>'+fdateL(a.t)+'</span></figcaption>'+radarSVG([{w:a.w,cls:'rd-a'}],{label:capA})+'<p class="wc-gap">'+GAP+'<b>'+gap(a.w)+PTS+'</b></p></figure>'+
+    '<figure><figcaption><b>'+(re?LX('Último TEST','Latest TEST'):LX('Tu rueda actual','Your current wheel'))+'</b><span>'+(re?fdateL(b.t):LX('Aún sin un nuevo TEST','No new TEST yet'))+'</span></figcaption>'+radarSVG(re?[{w:a.w,cls:'rd-ghost'},{w:b.w,cls:'rd-b'}]:[{w:b.w,cls:'rd-b'}],{label:LX('Tu último TEST','Your latest TEST')})+
+      '<p class="wc-gap">'+(re?GAP+'<b>'+gap(b.w)+PTS+'</b>'+(gap(b.w)<gap(a.w)?LX(' · tu rueda está más equilibrada',' · your wheel is more balanced'):''):LX('Repite el TEST en 4 semanas para ver cómo se equilibra.','Take the TEST again in 4 weeks to see how it balances out.'))+'</p></figure></div>'+
+    '<div class="wc-legend"><span><i class="lg-a"></i>'+capA+'</span><span><i class="lg-b"></i>'+LX('Último TEST','Latest TEST')+'</span></div>'+
     '<div class="wd"><p class="wd-h">'+LX('Tus áreas, de la que más atención necesita a la más fuerte','Your areas, from the one that needs most attention to the strongest')+'</p>'+rows+'</div>'+
     '<details class="wc-orig"><summary>'+LX('¿De dónde viene la Rueda de la Vida?','Where does the Wheel of Life come from?')+'</summary><p>'+LX('Es una herramienta de autoevaluación que se atribuye a Paul J. Meyer, pionero del desarrollo personal, en los años sesenta. Hoy la usan psicólogos y coaches en todo el mundo porque convierte algo difícil de ver, el equilibrio de tu vida, en una imagen clara. No mide si tu vida es buena o mala: muestra dónde poner atención primero. Volver a hacerla cada cierto tiempo permite ver los cambios que, día a día, pasan desapercibidos.','It is a self-assessment tool attributed to Paul J. Meyer, a pioneer of personal development, in the 1960s. Psychologists and coaches around the world use it today because it turns something hard to see, the balance of your life, into a clear picture. It does not measure whether your life is good or bad: it shows where to put your attention first. Doing it again from time to time lets you see the changes that, day by day, go unnoticed.')+'</p></details></section>';
 }
+function histCard(T){
+  if(T.length<2) return '';
+  var rows=T.map(function(x,k){ var av=avg(AREAS.map(function(a){ return num(x.w[a.k],0,10); })), pv=k?avg(AREAS.map(function(a){ return num(T[k-1].w[a.k],0,10); })):null, d=pv==null?null:Math.round((av-pv)*10)/10;
+    return '<li><span class="th-n">'+(k+1)+'</span><div><b>'+fdateL(x.t)+'</b><small>'+(k===0?LX('Tu punto de partida','Your starting point'):LX('Diferencia entre áreas: ','Gap between areas: ')+gap(x.w))+'</small></div><strong>'+String(Math.round(av*10)/10).replace('.',LX(',','.'))+'</strong><em class="'+(d>0?'up':(d<0?'down':''))+'">'+(d==null?'':(d>0?'+':'')+String(d).replace('.',LX(',','.')))+'</em></li>'; }).reverse().join('');
+  return '<section class="pcard th"><h2>'+LX('Tu historial de TEST','Your TEST history')+'</h2><p class="th-s">'+LX('Promedio de tus 8 áreas en cada TEST y el cambio respecto del anterior.','The average of your 8 areas in each TEST and the change from the previous one.')+'</p><ol>'+rows+'</ol></section>';
+}
+function viewWheel(main){
+  var T=allTests(), last=T[T.length-1], nx=nextTestAt(), due=testDue(), A=testAbout(), low=areasByNeed(last.w)[0], high=areasByNeed(last.w).slice(-1)[0];
+  var since=Math.max(0,Math.floor((nowMs()-last.t)/864e5)), left=Math.max(0,Math.ceil((nx-nowMs())/864e5));
+  main.innerHTML=('<section class="banner wh-banner"><div class="bn-txt"><p class="eyebrow">'+LX('Fase 1 · TEST','Phase 1 · TEST')+'</p><h1>'+LX('Tu equilibrio, en una imagen.','Your balance, in one picture.')+'</h1><p class="goal">'+LX('Ocho áreas de tu vida, del 1 al 10. Tus cápsulas se ordenan según las que más atención necesitan.','Eight areas of your life, from 1 to 10. Your capsules are ordered by the ones that need the most attention.')+'</p></div>'+
+    '<div class="kpis kpis3"><div class="kpi"><span>'+LX('Necesita atención','Needs attention')+'</span><b class="kw">'+esc(low.n)+'</b></div><div class="kpi"><span>'+LX('Tu fortaleza','Your strength')+'</span><b class="kw">'+esc(high.n)+'</b></div><div class="kpi"><span>'+LX('TEST realizados','TESTs taken')+'</span><b>'+T.length+'</b></div></div></section>'+
+    '<section class="pcard tst"><div class="tst-h"><div><h2>'+LX('Sobre el TEST','About the TEST')+'</h2><p>'+esc(A.what)+'</p></div><button type="button" class="btn '+(due?'btn-primary':'btn-ghost')+'" id="reWheel">'+LX('Hacer el TEST de nuevo','Take the TEST again')+'</button></div>'+
+      '<div class="tst-g"><div class="tst-i"><span class="tst-ic">↻</span><b>'+LX('Repítelo cuando quieras','Repeat it whenever you like')+'</b><p>'+esc(A.repeat)+'</p></div>'+
+      '<div class="tst-i"><span class="tst-ic">4</span><b>'+LX('Cada 4 semanas','Every 4 weeks')+'</b><p>'+esc(A.when)+'</p></div>'+
+      '<div class="tst-i'+(due?' due':'')+'"><span class="tst-ic">◷</span><b>'+LX('Tu próximo TEST','Your next TEST')+'</b><p>'+(due?LX('Pasaron '+since+' días desde tu último TEST. Es un buen momento para repetirlo.',since+' days have passed since your last TEST. It is a good time to take it again.'):LX('Te recomendamos hacerlo el '+fdateL(nx)+(left===1?', mañana.':', en '+left+' días.'),'We recommend taking it on '+fdateL(nx)+(left===1?', tomorrow.':', in '+left+' days.')))+'</p></div></div></section>'+
+    wheelCard(WH_BASE)+histCard(T));
+  main.querySelector('#reWheel').onclick=reWheel; viewWheelWire(main);
+}
+function viewWheelWire(main){ main.querySelectorAll('[data-wb]').forEach(function(b){ b.onclick=function(){ WH_BASE=+b.dataset.wb; main.querySelector('#wcard').outerHTML=wheelCard(WH_BASE); viewWheelWire(main); }; }); }
 
 /* ================= 2. DIAGNÓSTICO ================= */
 
@@ -1908,7 +2080,106 @@ function DIAG(){ var n=S.reg.name; return [
  {key:'avail',type:'schedule',sec:'ruta',phase:LX('Tu ruta','Your path'),q:LX('¿Qué días y cuánto tiempo puedes dedicar a tu ruta?','Which days and how much time can you give your path?'),hint:LX('Toca los días que eliges y ajusta los minutos de cada uno.','Tap the days you choose and adjust the minutes for each one.'),validate:function(v){ return (!v||!Object.keys(v).length)?LX('Elige al menos un día.','Choose at least one day.'):''; }},
  {key:'goal',type:'text',sec:'ruta',phase:LX('Tu ruta','Your path'),q:LX('¿Cuál es la meta más importante que quieres lograr con tu ruta?','What is the most important goal you want to reach with your path?'),hint:LX('Escríbela en pocas palabras, como algo que quieres alcanzar. La tendré presente durante tu ruta.','Write it in a few words, as something you want to achieve. I will keep it in mind throughout your path.'),ph:LX('Por ejemplo: vivir con calma y sin deudas','For example: to live calmly and debt-free'),max:90,validate:function(v){ return String(v).trim().length<4?LX('Escribe al menos unas palabras.','Write at least a few words.'):''; }}
 ]); }
-function welcomeDiag(){ S.stage='diag'; save(); runSteps({phase:LX('Diagnóstico','Assessment'),steps:DIAG(),store:S.diag,onDone:buildRoute}); }
+function welcomeDiag(){ fasesScreen(); }
+
+/* ================= FASES: TEST → APRENDIZAJE → HERRAMIENTAS ================= */
+/* La app se recorre en tres fases. Cada sección del menú pertenece a una fase. */
+var TEST_DAYS=28;
+var PH_TAB={rueda:1,ruta:2,progreso:2,diario:3,mentor:3,cuadrante:3};
+var PH_LAST={2:'ruta',3:'diario'};
+function PHASES(){ return [
+ {n:1,ic:'rueda',name:'TEST',sub:LX('Rueda de la vida','Wheel of life'),tag:LX('Descubre cómo estás hoy.','Discover where you are today.'),
+  desc:LX('Es el punto de partida: una mirada honesta a cómo estás hoy en cada área de tu vida, para saber por dónde empezar.','This is the starting point: an honest look at where you are today in each area of your life, so you know where to begin.'),
+  tabs:[['rueda',LX('Rueda de la vida','Wheel of life'),LX('Tu TEST, tus resultados y tu historial.','Your TEST, your results and your history.')]]},
+ {n:2,ic:'apr',name:LX('Aprendizaje','Learning'),sub:LX('Mi ruta','My path'),tag:LX('Avanza semana a semana.','Move forward week by week.'),
+  desc:LX('Con tu resultado trazo una ruta a tu medida de 3, 6 o 12 meses. Cada semana se abre una vuelta de LA espiral con tres cápsulas breves: Espíritu, Prosperidad y Vitalidad. Empiezas por las áreas que más lo necesitan.','With your result I draw a path made for you, of 3, 6 or 12 months. Each week a new turn of the spiral opens with three short capsules: Spirit, Prosperity and Vitality. You start with the areas that need it most.'),
+  tabs:[['ruta',LX('Mi ruta','My path'),LX('Tus cápsulas de cada semana.','Your capsules for each week.')],['progreso',LX('Progreso','Progress'),LX('Tu espiral, tu nivel y tus logros.','Your spiral, your level and your achievements.')]]},
+ {n:3,ic:'her',name:LX('Herramientas','Tools'),sub:LX('Diario, Mentor y Cuadrante','Journal, Mentor and Quadrant'),tag:LX('Lleva lo aprendido a tu día.','Bring what you learn into your day.'),
+  desc:LX('Tres herramientas para usar todos los días, a tu ritmo. Te ayudan a ordenar tus ideas, a encontrar respuestas y a decidir qué cuidar y qué cambiar.','Three tools to use every day, at your own pace. They help you organize your thoughts, find answers and decide what to keep and what to change.'),
+  tabs:[['diario',LX('Diario personal','Personal journal'),LX('Una página por la mañana y otra por la noche.','One page in the morning and one at night.')],['mentor',LX('Mentor','Mentor'),LX('Libros, autores e ideas, y tus preguntas a Áurea.','Books, authors and ideas, and your questions to Áurea.')],['cuadrante',LX('Cuadrante de vida plena','Full-life quadrant'),LX('Ordena lo que te hace bien y lo que quieres cambiar.','Sort out what is good for you and what you want to change.')]]}
+]; }
+function phIcon(k,s){ return '<svg width="'+(s||22)+'" height="'+(s||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NAV_IC[k]+'</svg>'; }
+function nowMs(){ return Date.now()+(S.dayOffset||0)*86400000; }
+function testDone(){ return !!(S.diag&&(S.diag.wheel||S.route)); }
+function allTests(){ return testDone()?[wheelStart()].concat(S.wheelHist||[]):[]; }
+function nextTestAt(){ var t=allTests(); return t.length?t[t.length-1].t+TEST_DAYS*864e5:null; }
+function testDue(){ var n=nextTestAt(); return n!=null&&nowMs()>=n; }
+function testAbout(){ return {
+  what:LX('El TEST es tu Rueda de la vida: 8 preguntas rápidas, del 1 al 10, sobre las áreas que sostienen tu vida: paz interior, propósito, relaciones, finanzas, trabajo, salud física, descanso y emociones. El resultado es una imagen de tu equilibrio y con él se ordena tu ruta.','The TEST is your Wheel of life: 8 quick questions, from 1 to 10, about the areas that hold up your life: inner peace, purpose, relationships, finances, work, physical health, rest and emotions. The result is a picture of your balance, and your path is ordered with it.'),
+  repeat:LX('Puedes hacer el TEST las veces que quieras. Cada resultado se guarda, así puedes comparar tu progreso.','You can take the TEST as many times as you like. Every result is saved, so you can compare your progress.'),
+  when:LX('Te recomendamos repetirlo cada 4 semanas. Es el tiempo justo para que los cambios se noten. También es útil después de un cambio importante en tu vida.','We recommend repeating it every 4 weeks. That is just the right time for changes to show. It is also useful after an important change in your life.'),
+  time:LX('Toma unos 3 minutos. No hay respuestas buenas ni malas.','It takes about 3 minutes. There are no right or wrong answers.') }; }
+
+/* Pantalla de bienvenida (después del registro): Áurea presenta las tres fases */
+function fasesScreen(sel){
+  if(S.stage!=='fases'){ S.stage='fases'; save(); }
+  document.querySelectorAll('.ov').forEach(function(o){o.remove();}); document.body.style.overflow='';
+  var done=testDone(), P=PHASES(), cur=sel||(done?2:1), n=S.reg.name||'';
+  function st(p){ if(p.n===1) return done?['ok',LX('Completada','Completed')]:['now',LX('Empieza aquí','Start here')];
+    if(p.n===2) return done?['now',LX('Siguiente paso','Next step')]:['lock',LX('Después del TEST','After the TEST')];
+    return ['lock',done?LX('Con tu ruta lista','Once your path is ready'):LX('Después del TEST','After the TEST')]; }
+  root.innerHTML='';
+  var el=document.createElement('div'); el.className='fz';
+  el.innerHTML='<div class="fz-bg" aria-hidden="true"><i></i><i></i><i></i></div>'+
+    '<header class="fz-top gutter"><div class="brand">'+wordmark(34,true)+'</div><div class="fz-tr"></div></header>'+
+    '<main class="fz-main gutter"><div class="fz-hero"><div class="fz-sym" aria-hidden="true"><span></span><span></span><span></span><img src="brand/aurea-simbolo.png" width="92" height="92" alt=""></div>'+
+      '<p class="fz-eb">'+(done?LX('Fase 1 completada','Phase 1 completed'):LX('Tu camino en Áurea','Your journey in Áurea'))+'</p><h1 class="fz-h" id="fzH"></h1><p class="fz-p">'+
+      (done?LX('Ya conoces cómo estás hoy. Ahora trazamos tu ruta de aprendizaje.','You now know where you are today. Next, we draw your learning path.'):LX('Avanza en orden: primero conoces cómo estás, luego aprendes a tu ritmo y, cada día, usas tus herramientas. Toca cada fase para conocerla.','Go in order: first you learn where you are, then you learn at your own pace and, every day, you use your tools. Tap each phase to learn about it.'))+'</p></div>'+
+      '<ol class="fz-steps" role="list">'+P.map(function(p,k){ var s=st(p); return '<li style="--k:'+k+'"><button type="button" class="fz-card fz-'+s[0]+'" data-n="'+p.n+'" aria-pressed="'+(p.n===cur)+'">'+
+        '<span class="fz-num">0'+p.n+'</span><span class="fz-ic">'+phIcon(p.ic,24)+'</span><span class="fz-tx"><small>'+LX('Fase ','Phase ')+p.n+'</small><b>'+esc(p.name)+'</b><span>'+esc(p.sub)+'</span></span><em>'+esc(s[1])+'</em></button></li>'; }).join('')+'</ol>'+
+      '<section class="fz-det" id="fzDet" aria-live="polite"></section></main>';
+  root.appendChild(el);
+  var tr=el.querySelector('.fz-tr'); tr.insertAdjacentHTML('beforeend',langPick()); wireLang(tr);
+  var ab=document.createElement('button'); ab.type='button'; ab.className='toplink'; ab.textContent=LX('Cerrar sesión','Sign out'); ab.onclick=logout; tr.appendChild(ab);
+  var det=el.querySelector('#fzDet');
+  function show(k,anim){ cur=k; var p=P[k-1], A=testAbout();
+    el.querySelectorAll('.fz-card').forEach(function(b){ b.setAttribute('aria-pressed',String(+b.dataset.n===k)); });
+    var body='<p class="fz-dp">'+esc(p.desc)+'</p>';
+    if(k===1) body+='<div class="fz-info"><p>'+esc(A.what)+'</p><div class="fz-rec"><b>'+LX('Puedes repetirlo','You can repeat it')+'</b><p>'+esc(A.repeat)+' '+esc(A.when)+'</p></div><p class="fz-time">'+esc(A.time)+'</p></div>';
+    else body+='<ul class="fz-tabs">'+p.tabs.map(function(t){ return '<li>'+phIcon(t[0],20)+'<div><b>'+esc(t[1])+'</b><span>'+esc(t[2])+'</span></div></li>'; }).join('')+'</ul>';
+    if(k===2) body+='<p class="fz-note">'+(done?LX('Antes, dos preguntas: qué días y cuánto tiempo puedes dedicarle, y qué meta quieres lograr.','First, two questions: which days and how much time you can give it, and what goal you want to reach.'):LX('Se abre cuando completas el TEST, porque tu ruta se arma con tus resultados.','It opens once you complete the TEST, because your path is built from your results.'))+'</p>';
+    if(k===3) body+='<p class="fz-note">'+LX('Se abren cuando tu ruta está lista. Después puedes usarlas cuando quieras.','They open once your path is ready. After that you can use them whenever you like.')+'</p>';
+    var cta='';
+    if(k===1) cta=done?'<button class="btn btn-ghost" type="button" data-a="res">'+LX('Ver mi resultado','See my result')+'</button><button class="btn btn-primary" type="button" data-a="go2">'+LX('Continuar a la fase 2','Continue to phase 2')+'</button>':'<button class="btn btn-primary fz-go" type="button" data-a="test">'+LX('Empezar el TEST','Start the TEST')+'</button>';
+    else if(k===2) cta=done?'<button class="btn btn-primary fz-go" type="button" data-a="ruta">'+LX('Trazar mi ruta','Draw my path')+'</button>':'<button class="btn btn-primary" type="button" data-a="go1">'+LX('Empezar por el TEST','Start with the TEST')+'</button>';
+    else cta='<button class="btn btn-primary" type="button" data-a="'+(done?'go2':'go1')+'">'+(done?LX('Ir a la fase 2','Go to phase 2'):LX('Empezar por el TEST','Start with the TEST'))+'</button>';
+    det.innerHTML='<div class="fz-dh"><p class="fz-eb">'+LX('Fase ','Phase ')+p.n+LX(' de 3',' of 3')+'</p><h2>'+esc(p.name)+' <span>· '+esc(p.tag)+'</span></h2></div>'+body+
+      '<div class="fz-nav"><button type="button" class="fz-pv" data-a="prev"'+(k===1?' disabled':'')+'>← '+(k>1?esc(P[k-2].name):'')+'</button><div class="fz-cta">'+cta+'</div><button type="button" class="fz-pv" data-a="next"'+(k===3?' disabled':'')+'>'+(k<3?esc(P[k].name):'')+' →</button></div>';
+    if(anim){ det.classList.remove('in'); void det.offsetWidth; det.classList.add('in'); }
+    det.querySelectorAll('[data-a]').forEach(function(b){ b.onclick=function(){ var a=b.dataset.a;
+      if(a==='prev') show(k-1,true); else if(a==='next') show(k+1,true); else if(a==='go1') show(1,true); else if(a==='go2') show(2,true);
+      else if(a==='test') firstTest(); else if(a==='res') testResult(); else if(a==='ruta') routeSetup(); }; });
+  }
+  el.querySelectorAll('.fz-card').forEach(function(b){ b.onclick=function(){ show(+b.dataset.n,true); }; });
+  show(cur,false);
+  typeText(el.querySelector('#fzH'),done?LX('Muy bien, '+n+'. Sigamos con la fase 2.','Well done, '+n+'. Let’s move on to phase 2.'):LX('Hola, '+n+'. Soy Áurea, tu mentor.','Hello, '+n+'. I am Áurea, your mentor.'),38);
+}
+/* Primer TEST (antes de tener ruta): queda guardado como el TEST inicial */
+function firstTest(){
+  var A=testAbout();
+  runSteps({phase:LX('Fase 1 · TEST','Phase 1 · TEST'),steps:[{key:'_t',type:'info',q:LX('Tu TEST: la Rueda de la vida.','Your TEST: the Wheel of life.'),hint:A.what+' '+A.time,cta:LX('Comenzar','Begin')}].concat(wheelSteps()),store:S.diag,
+    onBackFirst:function(){ fasesScreen(1); },
+    onDone:function(){ applyWheel(S.diag,wheelFrom(S.diag)); S.diag.wheelAt=nowMs(); S.stage='fases'; save(); testResult(); }});
+}
+function testResult(){
+  var el=botScreen({phase:LX('Fase 1 · TEST','Phase 1 · TEST')}); el.classList.add('compact');
+  var q=el.querySelector('#q'), hint=el.querySelector('#hint'), ans=el.querySelector('#answer'), next=el.querySelector('#next'), back=el.querySelector('#back'), dots=el.querySelector('#dots'), tap=el.querySelector('#tap');
+  tap.remove(); dots.innerHTML='<span>'+LX('Fase 1 de 3 completada','Phase 1 of 3 completed')+'</span>';
+  var W=S.diag.wheel||wheelFrom(S.diag), need=areasByNeed(W), nx=nextTestAt();
+  back.textContent=LX('← Ver las fases','← See the phases'); back.onclick=function(){ fasesScreen(2); };
+  next.textContent=LX('Continuar a la fase 2','Continue to phase 2'); next.onclick=function(){ fasesScreen(2); };
+  ans.innerHTML='<div class="intro-grid"><div class="intro-radar">'+radarSVG([{w:W,cls:'rd-b'}],{label:LX('Tu rueda de la vida','Your wheel of life')})+'</div><div class="tr-side">'+
+    '<div class="tr-k"><span>'+LX('Necesita atención','Needs attention')+'</span><b>'+esc(need[0].n)+'</b></div><div class="tr-k"><span>'+LX('Tu fortaleza','Your strength')+'</span><b>'+esc(need[need.length-1].n)+'</b></div>'+
+    '<div class="tr-rec"><b>'+LX('Tu próximo TEST','Your next TEST')+'</b><p>'+LX('Te recomendamos repetirlo el '+fdateL(nx)+', en 4 semanas. Así podrás comparar tu progreso.','We recommend taking it again on '+fdateL(nx)+', in 4 weeks. That way you can compare your progress.')+'</p></div></div></div>';
+  typeQA(q,up(LX('Este es tu punto de partida, '+S.reg.name+'.','This is your starting point, '+S.reg.name+'.')),hint,LX('Tu rueda muestra cómo estás hoy. Ahora pasamos a la fase 2: Aprendizaje.','Your wheel shows where you are today. Now we move on to phase 2: Learning.'),function(){ ans.classList.remove('wait'); });
+}
+/* Fase 2: las dos preguntas que definen la ruta (tiempo disponible y meta) */
+function routeSetup(){
+  var steps=DIAG().filter(function(x){ return x.sec==='ruta'; });
+  steps[0]=Object.assign({},steps[0],{q:LX('Tracemos tu ruta, '+S.reg.name+'.','Let’s draw your path, '+S.reg.name+'.'),phase:LX('Fase 2 · Aprendizaje','Phase 2 · Learning')});
+  steps=steps.map(function(x){ return Object.assign({},x,{phase:LX('Fase 2 · Aprendizaje','Phase 2 · Learning')}); });
+  runSteps({phase:LX('Fase 2 · Aprendizaje','Phase 2 · Learning'),steps:steps,store:S.diag,onBackFirst:function(){ fasesScreen(2); },onDone:buildRoute});
+}
 
 /* ================= 3. CREAR RUTA ================= */
 /* Ruta a la medida: dentro de cada pilar, las áreas con puntaje más bajo reciben más cápsulas y más temprano.
@@ -1941,7 +2212,7 @@ function orderPillar(p,ch){
 }
 function buildRoute(){
   var d=S.diag, weeks=WEEKS[d.months]||13;
-  if(d['w_'+AREAS[0].k]!=null){ applyWheel(d,wheelFrom(d)); d.wheelAt=Date.now()+S.dayOffset*86400000; }
+  if(!d.wheel && d['w_'+AREAS[0].k]!=null){ applyWheel(d,wheelFrom(d)); d.wheelAt=Date.now()+S.dayOffset*86400000; }
   var W0=d.wheel||wheelFrom(d), s=orderPillarW('s',W0), m=orderPillarW('m',W0), v=orderPillarW('v',W0);
   var route=[];
   for(var w=0;w<weeks;w++){ route.push(w<13?[s[w],m[w],v[w]]:null); }
@@ -2032,7 +2303,7 @@ function trialLeft(){ if(needCard()) return 0; var te=trialEndOf(); if(te!=null)
   var days=Math.floor((Date.now()-S.reg.registeredAt)/86400000)+S.dayOffset; return Math.max(0,cfg().trialDays-days); }
 function locked(){ return !S.subscribed && trialLeft()<=0; }
 
-var tab='ruta';
+var tab='inicio';
 var NAV_IC={
   ruta:'<path d="M12 12a1.5 1.5 0 0 1 1.5 1.5A3 3 0 0 1 10.5 16.5 4.5 4.5 0 0 1 6 12a6 6 0 0 1 6-6 7.5 7.5 0 0 1 7.5 7.5A9 9 0 0 1 10.5 21.5"/>',
   progreso:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
@@ -2040,16 +2311,53 @@ var NAV_IC={
   cuadrante:'<path d="M12 2.5v19M2.5 12h19M9.5 5 12 2.5 14.5 5M9.5 19l2.5 2.5 2.5-2.5M5 9.5 2.5 12 5 14.5M19 9.5l2.5 2.5-2.5 2.5"/><circle cx="17" cy="7" r="1.6"/>',
   mentor:'<path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15ZM5 15l.6 1.4L7 17l-1.4.6L5 19l-.6-1.4L3 17l1.4-.6L5 15Z"/>',
   diario:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4ZM5 17a3 3 0 0 1 3-3h11M9 8h6"/>',
-  perfil:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/>'};
+  perfil:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/>',
+  inicio:'<path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/>',
+  apr:'<path d="M2.5 5.5h6a3.5 3.5 0 0 1 3.5 3.5v11a3 3 0 0 0-3-3H2.5zM21.5 5.5h-6A3.5 3.5 0 0 0 12 9v11a3 3 0 0 1 3-3h6.5z"/>',
+  her:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><path d="M17 13.5v7M13.5 17h7"/>'};
 function navIcon(k){ return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NAV_IC[k]+'</svg>'; }
 function uIc(d){ return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'; }
+/* Menú por fases: Inicio, y luego las secciones agrupadas en TEST, Aprendizaje y Herramientas */
+function navHTML(cls){
+  var P=PHASES(), cur=PH_TAB[tab]||0;
+  function b(t,label,ic,on){ return '<button type="button" class="'+cls+'" data-t="'+t+'"'+(on?' aria-current="page"':'')+'>'+navIcon(ic||t)+'<span>'+esc(label)+'</span></button>'; }
+  if(cls==='bnav-b') return b('inicio',LX('Inicio','Home'),'inicio',tab==='inicio')+P.map(function(p){ return b(p.n===1?'rueda':PH_LAST[p.n],p.n===1?'TEST':p.name,p.ic,cur===p.n); }).join('');
+  return b('inicio',LX('Inicio','Home'),'inicio',tab==='inicio')+P.map(function(p){ return '<p class="snav-h"><i>'+p.n+'</i>'+esc(p.name)+'</p>'+p.tabs.map(function(t){ return b(t[0],t[1],t[0],tab===t[0]); }).join(''); }).join('');
+}
+/* Cabecera de fase: en qué fase estás, sus secciones y el paso a la fase anterior o siguiente */
+function phaseStrip(){
+  var n=PH_TAB[tab]; if(!n) return '';
+  var P=PHASES(), p=P[n-1];
+  return '<nav class="phs" aria-label="'+LX('Fase ','Phase ')+n+'"><div class="phs-l"><span class="phs-n">'+n+'</span><div><small>'+LX('Fase ','Phase ')+n+LX(' de 3',' of 3')+'</small><b>'+esc(p.name)+'</b></div></div>'+
+    (p.tabs.length>1?'<div class="phs-t" role="tablist">'+p.tabs.map(function(t){ return '<button type="button" role="tab" data-t="'+t[0]+'" aria-selected="'+(tab===t[0])+'">'+navIcon(t[0])+'<span>'+esc(t[1])+'</span></button>'; }).join('')+'</div>':'')+
+    '<div class="phs-a">'+(n>1?'<button type="button" class="phs-pv" data-t="'+(n-1===1?'rueda':PH_LAST[n-1])+'" aria-label="'+LX('Fase anterior: ','Previous phase: ')+esc(P[n-2].name)+'">←<span> '+esc(P[n-2].name)+'</span></button>':'')+
+      (n<3?'<button type="button" class="phs-pv" data-t="'+PH_LAST[n+1]+'" aria-label="'+LX('Fase siguiente: ','Next phase: ')+esc(P[n].name)+'"><span>'+esc(P[n].name)+' </span>→</button>':'')+'</div></nav>';
+}
+/* Inicio: las tres fases con su estado y el siguiente paso recomendado */
+function viewHome(main){
+  var P=PHASES(), n=S.reg.name, T=allTests(), last=T[T.length-1], nx=nextTestAt(), due=testDue();
+  var cw=currentWeek(), wk=S.route[cw]||[], pend=wk.filter(function(id){ return !S.done[id]; }).length, total=S.route.length;
+  var nextStep;
+  if(due) nextStep=['rueda',LX('Es momento de repetir tu TEST','Time to retake your TEST'),LX('Pasaron 4 semanas desde el último. Compara cómo cambió tu rueda.','4 weeks have passed since the last one. Compare how your wheel has changed.'),LX('Hacer el TEST','Take the TEST')];
+  else if(pend) nextStep=['ruta',LX('Tus cápsulas de esta semana','Your capsules this week'),LX('Te '+(pend===1?'queda 1 cápsula':'quedan '+pend+' cápsulas')+' en la vuelta '+(cw+1)+'.','You have '+pend+' capsule'+(pend===1?'':'s')+' left in turn '+(cw+1)+'.'),LX('Ir a Mi ruta','Go to My path')];
+  else nextStep=['diario',LX('Escribe en tu diario','Write in your journal'),LX('Completaste las cápsulas de esta semana. La próxima vuelta se abre el '+fmtOpen(nextOpenDate())+'.','You completed this week’s capsules. The next turn opens on '+fmtOpen(nextOpenDate())+'.'),LX('Abrir el diario','Open the journal')];
+  function status(p){
+    if(p.n===1) return '<p class="hp-st"><b>'+T.length+'</b> '+(T.length===1?LX('TEST realizado','TEST taken'):LX('TEST realizados','TESTs taken'))+' · '+LX('último: ','last: ')+fdateL(last.t)+'</p><p class="hp-st'+(due?' due':'')+'">'+(due?LX('Te recomendamos repetirlo ahora','We recommend taking it again now'):LX('Próximo recomendado: ','Next recommended: ')+fdateL(nx))+'</p>';
+    if(p.n===2) return '<p class="hp-st">'+LX('Vuelta ','Turn ')+'<b>'+(cw+1)+'</b> '+LX('de ','of ')+total+' · '+(pend?LX(pend+(pend===1?' cápsula pendiente':' cápsulas pendientes'),pend+' capsule'+(pend===1?'':'s')+' pending'):LX('semana al día','week up to date'))+'</p>';
+    return '<p class="hp-st">'+LX('Úsalas cuando quieras, todos los días.','Use them whenever you like, every day.')+'</p>';
+  }
+  main.innerHTML='<section class="banner hb"><div class="bn-txt"><p class="eyebrow">'+LX('Tu camino en Áurea','Your journey in Áurea')+'</p><h1>'+LX('Hola, ','Hello, ')+esc(n)+'.</h1><p class="goal">'+LX('Tu camino tiene tres fases. Avanza en orden y muévete entre ellas cuando quieras.','Your journey has three phases. Go in order, and move between them whenever you like.')+'</p></div>'+
+    '<div class="hb-next"><span>'+LX('Tu siguiente paso','Your next step')+'</span><b>'+esc(nextStep[1])+'</b><p>'+esc(nextStep[2])+'</p><button type="button" class="btn btn-primary" data-t="'+nextStep[0]+'">'+esc(nextStep[3])+'</button></div></section>'+
+    '<ol class="hp" role="list">'+P.map(function(p,k){ return '<li class="hp-c" style="--k:'+k+'"><div class="hp-h"><span class="hp-ic">'+phIcon(p.ic,22)+'</span><span class="hp-num">0'+p.n+'</span></div><small>'+LX('Fase ','Phase ')+p.n+'</small><h2>'+esc(p.name)+'</h2><p class="hp-tag">'+esc(p.tag)+'</p><p class="hp-d">'+esc(p.desc)+'</p>'+status(p)+
+      '<div class="hp-b">'+p.tabs.map(function(t){ return '<button type="button" data-t="'+t[0]+'">'+navIcon(t[0])+'<span>'+esc(t[1])+'</span><i aria-hidden="true">→</i></button>'; }).join('')+'</div></li>'; }).join('')+'</ol>';
+}
 function renderApp(t){
   tab=t||tab; syncDirty=false;
   root.innerHTML='';
   var L=level(), N=nextLevel(), w=weeksDone(), left=trialLeft();
   var lp=N?Math.round((w-L.w)/(N.w-L.w)*100):100;
-  var TABS=LX([['ruta','Mi ruta','Ruta'],['progreso','Progreso','Progreso'],['rueda','Rueda de la vida','Rueda'],['cuadrante','Cuadrante de vida plena','Cuadrante'],['mentor','Mentor','Mentor'],['diario','Diario personal','Diario']],[['ruta','My path','Path'],['progreso','Progress','Progress'],['rueda','Wheel of life','Wheel'],['cuadrante','Full-life quadrant','Quadrant'],['mentor','Mentor','Mentor'],['diario','Personal journal','Journal']]);
-  var nav=function(cls){ return TABS.map(function(x){ return '<button type="button" class="'+cls+'" data-t="'+x[0]+'"'+(tab===x[0]?' aria-current="page"':'')+'>'+navIcon(x[0])+'<span>'+(cls==='bnav-b'?x[2]:x[1])+'</span></button>'; }).join(''); };
+  if(PH_TAB[tab]>1) PH_LAST[PH_TAB[tab]]=tab;
+  var nav=navHTML;
   var today=new Date(Date.now()+S.dayOffset*86400000).toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'});
   var el=document.createElement('div'); el.className='app';
   el.innerHTML='<aside class="side"><div class="brand">'+wordmark(40,true)+'</div><nav class="snav" aria-label="'+LX('Secciones','Sections')+'">'+nav('snav-b')+'</nav>'+
@@ -2065,14 +2373,14 @@ function renderApp(t){
       '<button type="button" role="menuitem" data-u="pw">'+uIc('M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3')+LX('Cambiar contraseña','Change password')+'</button>'+
       '<button type="button" role="menuitem" data-u="borrar">'+uIc('M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3')+LX('Eliminar mi cuenta','Delete my account')+'</button>'+
       '<button type="button" role="menuitem" data-u="salir" class="ud-out">'+uIc('M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10')+LX('Cerrar sesión','Sign out')+'</button></div></div></div></header>'+
-    '<main class="app-main gutter" id="main"></main></div>'+
+    (PH_TAB[tab]?'<div class="phs-wrap gutter">'+phaseStrip()+'</div>':'')+'<main class="app-main gutter'+(PH_TAB[tab]?' has-phs':'')+'" id="main"></main></div>'+
     '<nav class="bnav" aria-label="'+LX('Secciones','Sections')+'">'+nav('bnav-b')+'</nav>';
   root.appendChild(el);
   el.querySelectorAll('[data-t]').forEach(function(b){ b.onclick=function(){ renderApp(b.dataset.t); window.scrollTo(0,0); }; });
   wireUserMenu(el); wireLang(el.querySelector('.tb-r'));
   var main=el.querySelector('#main');
   if(tab!=='mentor') mentorRun++;
-  if(tab==='ruta') viewRoute(main); else if(tab==='progreso') viewProgress(main); else if(tab==='rueda') viewWheel(main); else if(tab==='cuadrante') viewCuad(main); else if(tab==='mentor') viewMentor(main); else if(tab==='diario') viewDiary(main); else viewProfile(main);
+  if(tab==='inicio') viewHome(main); else if(tab==='ruta') viewRoute(main); else if(tab==='progreso') viewProgress(main); else if(tab==='rueda') viewWheel(main); else if(tab==='cuadrante') viewCuad(main); else if(tab==='mentor') viewMentor(main); else if(tab==='diario') viewDiary(main); else viewProfile(main);
   if(locked()) setTimeout(paywall,300);
 }
 function capState(id,wi){ if(S.done[id]) return 'done'; return wi<=currentWeek()?'open':'lock'; }
@@ -2579,12 +2887,6 @@ function cqFlow(catK,opt){
   }
   if(opt.redo){ var q=opt.redo.map(function(id){ var x=cqFind(id); return x?{i:x.i,c:x.c,t:x.t,n:null,b:null}:null; }).filter(Boolean); if(q.length) sortQ(q,0); else close(); }
   else choose();
-}
-function viewWheel(main){
-  setTimeout(function(){ var b=main.querySelector('#reWheel'); if(b) b.onclick=reWheel; },0);
-  var a=wheelStart(), b=wheelNow(), low=areasByNeed(b.w)[0], high=areasByNeed(b.w).slice(-1)[0];
-  main.innerHTML='<section class="banner wh-banner"><div class="bn-txt"><p class="eyebrow">'+LX('Rueda de la vida','Wheel of life')+'</p><h1>'+LX('Tu equilibrio, en una imagen.','Your balance, in one picture.')+'</h1><p class="goal">'+LX('Ocho áreas de tu vida, del 1 al 10. Tus cápsulas se ordenan según las que más atención necesitan.','Eight areas of your life, from 1 to 10. Your capsules are ordered by the ones that need the most attention.')+'</p></div>'+
-    '<div class="kpis kpis3"><div class="kpi"><span>'+LX('Necesita atención','Needs attention')+'</span><b class="kw">'+esc(low.n)+'</b></div><div class="kpi"><span>'+LX('Tu fortaleza','Your strength')+'</span><b class="kw">'+esc(high.n)+'</b></div><div class="kpi"><span>'+LX('Evaluaciones','Assessments')+'</span><b>'+(1+((S.wheelHist&&S.wheelHist.length)||0))+'</b></div></div></section>'+wheelCard();
 }
 function tc(x){ return String(x||'').toLowerCase().replace(/(^|[\s-])(\S)/g,function(m,a,b){return a+b.toUpperCase();}); }
 function viewProfile(main){
@@ -4422,9 +4724,9 @@ function boot(){
     if(!isAuth()){ loginScreen(); return; }
   }
   if(S.stage==='app' && S.route && !S.routeV2 && S.diag && S.diag.wheel){ reorderRoute(wheelNow().w); S.routeV2=1; save(); }
-  if(S.stage==='app' && S.route) renderApp('ruta');
+  if(S.stage==='app' && S.route) renderApp('inicio');
   else if((S.stage==='intro'||S.stage==='building') && S.route) routeIntro();
-  else if(S.stage==='diag') welcomeDiag();
+  else if(S.stage==='diag'||S.stage==='fases'||(S.reg&&S.reg.registeredAt&&S.stage!=='reg')) fasesScreen();
   else startReg();
 }
 cloudInit().then(function(){ if(!mailAction()) boot(); payReturn(); });
