@@ -1422,6 +1422,34 @@ body{background:var(--bg)}
 .dk-home[aria-current="page"]{background:transparent}
 .dk-home svg{transition:transform .25s}.dk-home:hover svg{transform:translateY(-2px)}
 @media (max-width:820px){.dock-band{top:calc(env(safe-area-inset-top,0px) + 58px);padding-bottom:10px}.dock{width:auto}.dk-glow{border-radius:17px}.dk-h[aria-current="true"]{background:transparent}}
+/* Espiral de fases, ancho completo y desvanecido suave */
+.dock{width:auto;margin:0;justify-content:stretch;align-items:center}
+.dk-ph,.dk-ph:nth-of-type(2),.dk-ph:nth-of-type(3),.dk-ph:nth-of-type(4){flex:1 1 auto}
+.dk-o{flex-wrap:nowrap}
+@media (max-width:1180px){.dk-o{flex-wrap:wrap}}
+.dock-band{padding-bottom:12px}
+.dock-band::after{content:"";position:absolute;left:0;right:0;top:100%;height:26px;pointer-events:none;background:linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--bg) 0%,transparent))}
+.dock{overflow:hidden}
+.dk-bgsp{position:absolute;left:-150px;top:50%;width:520px;height:520px;margin-top:-260px;z-index:0;pointer-events:none;opacity:.16}
+.dk-bgsp path{fill:none;stroke:url(#sdG);stroke-width:.8}
+.dk-bgsp .sd-rot{transition-duration:1.4s}
+.dk-dial{flex:none;width:92px;height:92px;margin:0 4px 0 6px;position:relative;z-index:1}
+.dk-dial svg{width:100%;height:100%;overflow:visible}
+.sd-ring{fill:none;stroke:rgba(255,255,255,.08);stroke-width:1}
+.sd-rot{transition:transform 1.1s cubic-bezier(.35,1.4,.45,1);transform-origin:0 0}
+.sd-s{fill:none;stroke:url(#sdG);stroke-width:2.2;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(43,212,180,.55))}
+.sd-s2{fill:none;stroke:rgba(255,255,255,.12);stroke-width:1;stroke-dasharray:2 3}
+.sd-n circle{fill:#1B2450;stroke:rgba(255,255,255,.35);stroke-width:1;transition:fill .4s,stroke .4s}
+.sd-n.on circle{fill:#2BD4B4;stroke:#fff;filter:drop-shadow(0 0 6px rgba(43,212,180,.9))}
+.sd-t{font:600 9.5px var(--f-body);fill:#fff;transition:transform 1.1s cubic-bezier(.35,1.4,.45,1);transform-box:fill-box;transform-origin:center}
+.sd-n.on .sd-t{fill:#0E1430}
+.sd-ptr{fill:var(--glow);filter:drop-shadow(0 0 4px rgba(43,212,180,.8))}
+.dk-dial::before{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,rgba(43,212,180,.22),transparent 70%);animation:dkBreath 3.2s ease-in-out infinite}
+@keyframes dkBreath{50%{transform:scale(1.15);opacity:.5}}
+.dk-fw .dk-ph.on .dk-o button{animation-name:dkInR}.dk-bw .dk-ph.on .dk-o button{animation-name:dkInL}
+@keyframes dkInR{from{opacity:0;transform:translateX(-14px) rotate(-4deg)}}
+@keyframes dkInL{from{opacity:0;transform:translateX(14px) rotate(4deg)}}
+@media (max-width:820px){.dock{grid-template-columns:64px repeat(4,minmax(0,1fr))}.dk-dial{width:58px;height:58px;margin:0;align-self:center;justify-self:center}.dk-o{grid-column:1/-1}}
 /* ---- Inicio: las tres fases ---- */
 @media (min-width:980px){.banner.hb{grid-template-columns:1fr minmax(0,.85fr);align-items:center}}
 .hb-next{border-radius:20px;padding:18px 20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);display:grid;gap:6px;justify-items:start;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -2409,10 +2437,29 @@ function navHTML(cls){
 /* Barra flotante de fases (arriba): Inicio y las tres fases, cada una con sus secciones */
 function phaseDock(){
   var P=PHASES(), cur=PH_TAB[tab]||0;
-  return '<nav class="dock'+(cur?' dk-in':'')+'" aria-label="'+LX('Fases','Phases')+'"><button type="button" class="dk-home" data-t="inicio"'+(tab==='inicio'?' aria-current="page"':'')+'>'+navIcon('inicio')+'<span>'+LX('Inicio','Home')+'</span></button>'+
+  return '<nav class="dock'+(cur?' dk-in':'')+'" aria-label="'+LX('Fases','Phases')+'">'+spiralDial(cur)+'<button type="button" class="dk-home" data-t="inicio"'+(tab==='inicio'?' aria-current="page"':'')+'>'+navIcon('inicio')+'<span>'+LX('Inicio','Home')+'</span></button>'+
     P.map(function(p){ var on=cur===p.n, first=p.n===1?'rueda':PH_LAST[p.n];
       return '<div class="dk-ph'+(on?' on':'')+'" style="--k:'+p.n+'"><button type="button" class="dk-h" data-t="'+first+'"'+(on?' aria-current="true"':'')+'><i>'+p.n+'</i><span><small>'+LX('Fase ','Phase ')+p.n+'</small><b>'+esc(p.name)+'</b></span></button>'+
         '<div class="dk-o">'+p.tabs.map(function(t){ return '<button type="button" data-t="'+t[0]+'"'+(tab===t[0]?' aria-current="page"':'')+'>'+navIcon(t[0])+'<span>'+esc(t[1])+'</span></button>'; }).join('')+'</div></div>'; }).join('')+'</nav>';
+}
+/* Espiral de fases: gira hacia adelante al avanzar de fase y hacia atrás al regresar */
+var SPIRAL_D=null;
+function spiralPath(turns,r0,r1){ var d='', N=160; for(var i=0;i<=N;i++){ var t=i/N, a=t*turns*2*Math.PI-Math.PI/2, r=r0+(r1-r0)*t; d+=(i?'L':'M')+(Math.cos(a)*r).toFixed(2)+' '+(Math.sin(a)*r).toFixed(2); } return d; }
+function dialAngle(n){ return n?(n-1)*120:-60; }
+function spiralDial(cur){
+  if(!SPIRAL_D) SPIRAL_D=[spiralPath(2.6,3,44),spiralPath(2.6,9,47)];
+  var nodes=[1,2,3].map(function(n){ var a=(-(n-1)*120-90)*Math.PI/180, r=40, x=Math.cos(a)*r, y=Math.sin(a)*r;
+    return '<g class="sd-n'+(cur===n?' on':'')+'" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')"><circle r="9.5"/><text class="sd-t" dy="3.6" text-anchor="middle">'+n+'</text></g>'; }).join('');
+  return '<svg class="dk-bgsp" viewBox="-56 -56 112 112" aria-hidden="true"><g class="sd-rot"><path d="'+spiralPath(3.4,2,54)+'"/></g></svg><div class="dk-dial" aria-hidden="true"><svg viewBox="-56 -56 112 112"><defs><linearGradient id="sdG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2BD4B4"/><stop offset="1" stop-color="#8E7BFF"/></linearGradient></defs>'+
+    '<circle class="sd-ring" r="52"/><g class="sd-rot"><path class="sd-s2" d="'+SPIRAL_D[1]+'"/><path class="sd-s" d="'+SPIRAL_D[0]+'"/>'+nodes+'</g><path class="sd-ptr" d="M0 -55 l-4 -0 l4 7 l4 -7z"/></svg></div>';
+}
+var DIAL_PREV=null;
+function dialSpin(el){
+  var G=el.querySelectorAll('.sd-rot'); if(!G.length) return; var to=dialAngle(PH_TAB[tab]||0), from=DIAL_PREV==null?to:DIAL_PREV;
+  function set(a,anim){ G.forEach(function(g){ g.style.transition=anim?'':'none'; g.style.transform='rotate('+a+'deg)'; }); el.querySelectorAll('.sd-t').forEach(function(t){ t.style.transition=anim?'':'none'; t.style.transform='rotate('+(-a)+'deg)'; }); }
+  set(from,false); void G[0].getBoundingClientRect(); if(from!==to&&!reduce) requestAnimationFrame(function(){ requestAnimationFrame(function(){ set(to,true); }); }); else set(to,false);
+  var dk=el.querySelector('.dock'); if(dk&&from!==to) dk.classList.add(to>from?'dk-fw':'dk-bw');
+  DIAL_PREV=to;
 }
 /* Luz que se desliza hasta la fase activa (recuerda dónde estaba antes) */
 var DOCK_PREV=null;
@@ -2478,7 +2525,7 @@ function renderApp(t){
     '<nav class="bnav" aria-label="'+LX('Secciones','Sections')+'">'+nav('bnav-b')+'</nav>';
   root.appendChild(el);
   el.querySelectorAll('[data-t]').forEach(function(b){ b.onclick=function(){ renderApp(b.dataset.t); window.scrollTo(0,0); }; });
-  wireUserMenu(el); wireLang(el.querySelector('.tb-r')); dockGlow(el);
+  wireUserMenu(el); wireLang(el.querySelector('.tb-r')); dockGlow(el); dialSpin(el);
   var main=el.querySelector('#main');
   if(tab!=='mentor') mentorRun++;
   if(tab==='inicio') viewHome(main); else if(tab==='ruta') viewRoute(main); else if(tab==='progreso') viewProgress(main); else if(tab==='rueda') viewWheel(main); else if(tab==='cuadrante') viewCuad(main); else if(tab==='mentor') viewMentor(main); else if(tab==='diario') viewDiary(main); else viewProfile(main);
