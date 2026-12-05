@@ -1430,9 +1430,10 @@ body{background:var(--bg)}
 .dock-band{padding-bottom:12px}
 .dock-band::after{content:"";position:absolute;left:0;right:0;top:100%;height:26px;pointer-events:none;background:linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--bg) 0%,transparent))}
 .dock{overflow:hidden}
-.dk-hx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.dk-hx{position:absolute;left:0;right:0;bottom:4px;width:100%;height:34px;z-index:0;pointer-events:none}
+.dock{padding-bottom:36px!important}
+@media (max-width:820px){.dk-hx{height:24px;bottom:2px}.dock{padding-bottom:24px!important}}
 .dock .dk-glow{z-index:1}.dock .dk-home,.dock .dk-ph{z-index:2}
-.dk-home,.dk-ph{text-shadow:0 1px 10px rgba(14,20,48,.9)}
 .dock{perspective:900px}
 .dk-fw .dk-home,.dk-fw .dk-ph{animation:dkRollF .9s calc(var(--k,0)*.07s) cubic-bezier(.25,.9,.3,1) both}
 .dk-bw .dk-home,.dk-bw .dk-ph{animation:dkRollB .9s calc((3 - var(--k,0))*.07s) cubic-bezier(.25,.9,.3,1) both}
@@ -2443,44 +2444,46 @@ function helixDock(el){
   var ctx=cv.getContext('2d'), RM=reduce, ord=tab==='inicio'?0:(PH_TAB[tab]||0);
   var W=0,H=0,DPR=1,P=180,R=30,cx=0;
   function target(){ var t=dk.querySelector('.dk-ph.on')||dk.querySelector('.dk-home[aria-current]'); if(t&&getComputedStyle(t).display==='contents') t=t.querySelector('.dk-h');
-    if(!t) return W/2; return t.offsetLeft+t.offsetWidth/2; }
-  function size(){ var r=dk.getBoundingClientRect(); DPR=Math.min(2,window.devicePixelRatio||1); W=r.width; H=r.height; cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
-    R=Math.max(18,H*.36); P=Math.max(40,R*1.25); cx=target(); }
+    if(!t) return W/2; return offX(t)+t.offsetWidth/2; }
+  function offX(e){ var x=0; while(e&&e!==dk){ x+=e.offsetLeft; e=e.offsetParent; } return x; }
+  var stops=[];
+  function size(){ var r=cv.getBoundingClientRect(); DPR=Math.min(2,window.devicePixelRatio||1); W=r.width; H=r.height; cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
+    R=Math.max(7,H*.3); P=Math.max(90,Math.min(150,W/9)); cx=target();
+    stops=[].map.call(dk.querySelectorAll('.dk-home,.dk-h'),function(b){ var x=offX(b)+b.offsetWidth/2; return {x:x,on:Math.abs(x-cx)<2}; }); }
   function want(){ return Math.PI/2-2*Math.PI*cx/P; }
   function mod(a){ var m=2*Math.PI; return ((a%m)+m)%m; }
   size();
   var to=want(), from=HX.spin==null?to:HX.spin, dir=HX.ord==null?0:ord>HX.ord?1:ord<HX.ord?-1:0;
-  if(dir>0) to=from-(2*Math.PI+mod(from-to)); else if(dir<0) to=from+2*Math.PI+mod(to-from); else to=from+(((to-from)%(2*Math.PI))+3*Math.PI)%(2*Math.PI)-Math.PI;
+  if(dir>0) to=from-(4*Math.PI+mod(from-to)); else if(dir<0) to=from+4*Math.PI+mod(to-from); else to=from+(((to-from)%(2*Math.PI))+3*Math.PI)%(2*Math.PI)-Math.PI;
   if(dir) dk.classList.add(dir>0?'dk-fw':'dk-bw');
-  HX.ord=ord; var t0=performance.now(), DUR=RM||!dir?(dir?0:500):1500, spin=from;
+  HX.ord=ord; var t0=performance.now(), DUR=RM||!dir?(dir?0:500):1800, spin=from;
   function ease(x){ return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2; }
   function draw(now){
     var k=DUR?Math.min(1,(now-t0)/DUR):1; spin=from+(to-from)*ease(k); HX.spin=spin;
     var sway=RM?0:Math.sin(now/1600)*.12, sp=spin+sway, time=now/1000;
     ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
-    var cy=H/2, step=1.6, items=[], YW=.85;
-    // espiral 3D como la de Progreso: una sola hebra cuyo radio crece de izquierda a derecha, vista un poco de lado
-    function rad(x){ return R*(.62+.38*Math.max(0,Math.min(1,x/W))); }
-    function pt(x){ var th=2*Math.PI*x/P+sp, r=rad(x), z=Math.sin(th); return [x+r*z*YW, cy-r*Math.cos(th)*.92, z]; }
-    var prev=pt(-P*.3);
-    for(var x=-P*.3+step;x<W+P*.3;x+=step){ var q=pt(x); items.push({k:0,a:prev,b:q,z:(prev[2]+q[2])/2,x:x}); prev=q; }
-    for(var xd=P/4;xd<W;xd+=P/2){ var qd=pt(xd); items.push({k:1,q:qd,z:qd[2],x:xd}); }
-    items.sort(function(m,n){ return m.z-n.z; });
+    // franja propia, debajo de los textos: espiral doble con pocas vueltas amplias y las fases como paradas
+    var cy=H/2, step=2, back=[], front=[];
+    for(var s2=0;s2<2;s2++) for(var x=0;x<W;x+=step){ var t1=2*Math.PI*x/P+sp+s2*Math.PI, t2=t1+2*Math.PI*step/P, z=Math.sin(t1+Math.PI*step/P);
+      (z<0?back:front).push({s:s2,x:x,y1:cy-R*Math.cos(t1),y2:cy-R*Math.cos(t2),z:z}); }
+    function seg(g){ var f=(g.z+1)/2, lit=g.x<=cx, edge=Math.min(1,g.x/60,(W-g.x)/60);
+      ctx.beginPath(); ctx.moveTo(g.x,g.y1); ctx.lineTo(g.x+step,g.y2);
+      var a=(g.s?.55:1)*(lit?.2+.75*f:.12+.4*f)*edge;
+      ctx.strokeStyle=lit?'rgba(120,240,214,'+a+')':'rgba(196,188,255,'+a+')'; ctx.lineWidth=(g.s?.8:1.1)+f*(g.s?1:1.8); ctx.stroke(); }
     ctx.lineCap='round';
-    items.forEach(function(it){ var f=(it.z+1)/2, lit=it.x<=cx, near=Math.max(0,1-Math.abs(it.x-cx)/(P*.8));
-      if(it.k===0){ ctx.beginPath(); ctx.moveTo(it.a[0],it.a[1]); ctx.lineTo(it.b[0],it.b[1]);
-        if(lit){ if(near>0&&f>.4){ ctx.strokeStyle='rgba(47,211,179,'+(near*.16*f)+')'; ctx.lineWidth=6+f*6; ctx.stroke(); } ctx.strokeStyle='rgba(120,240,214,'+(.16+.6*f+near*.2*f)+')'; ctx.lineWidth=1+f*2+near*f*1.2; ctx.stroke(); }
-        else { ctx.strokeStyle='rgba(205,212,240,'+(.10+.32*f)+')'; ctx.lineWidth=.8+f*1.3; ctx.stroke(); } }
-      else { var r=1.4+f*2.4; ctx.globalAlpha=.35+.65*f; ctx.beginPath(); ctx.arc(it.q[0],it.q[1],r,0,7);
-        if(lit){ ctx.fillStyle='#78F0D6'; ctx.fill(); } else { ctx.fillStyle='#1B2450'; ctx.fill(); ctx.strokeStyle='rgba(190,180,255,.7)'; ctx.lineWidth=1; ctx.stroke(); } ctx.globalAlpha=1; } });
-    // luces que viajan por la parte de la espiral ya recorrida
-    if(!RM&&cx>20){ var n=Math.max(3,Math.round(cx/150)); for(var i=0;i<n;i++){ var u=((time*.09)+i/n)%1, q4=pt(u*cx), zz=q4[2]; if(zz<-.3) continue;
-      var rr=4+zz*4, g=ctx.createRadialGradient(q4[0],q4[1],0,q4[0],q4[1],rr*2.4); g.addColorStop(0,'rgba(255,255,255,'+(.55+.4*zz)+')'); g.addColorStop(.4,'rgba(120,240,214,.45)'); g.addColorStop(1,'rgba(47,211,179,0)');
-      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(q4[0],q4[1],rr*2.4,0,7); ctx.fill(); } }
-    // la fase activa queda al frente: un nudo de luz que late
-    var q5=pt(cx), z5=q5[2], pu=RM?.5:(Math.sin(time*2.2)+1)/2, rg=18+pu*10;
-    var g5=ctx.createRadialGradient(q5[0],q5[1],0,q5[0],q5[1],rg); g5.addColorStop(0,'rgba(160,250,230,'+(.2+.4*(z5+1)/2)+')'); g5.addColorStop(1,'rgba(47,211,179,0)');
-    ctx.fillStyle=g5; ctx.beginPath(); ctx.arc(q5[0],q5[1],rg,0,7); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(0,cy); ctx.lineTo(W,cy); ctx.strokeStyle='rgba(255,255,255,.06)'; ctx.lineWidth=1; ctx.stroke();
+    back.forEach(seg);
+    // paradas: Inicio y las tres fases
+    stops.forEach(function(st,i){ var done=st.x<cx;
+      if(st.on){ var pu=RM?.5:(Math.sin(time*2.4)+1)/2, g=ctx.createRadialGradient(st.x,cy,0,st.x,cy,16+pu*6); g.addColorStop(0,'rgba(120,240,214,.55)'); g.addColorStop(1,'rgba(47,211,179,0)');
+        ctx.fillStyle=g; ctx.beginPath(); ctx.arc(st.x,cy,16+pu*6,0,7); ctx.fill();
+        ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(st.x,cy,i?6:5,0,7); ctx.fill(); ctx.strokeStyle='rgba(47,211,179,.9)'; ctx.lineWidth=2; ctx.stroke(); }
+      else { ctx.beginPath(); ctx.arc(st.x,cy,i?4:3,0,7); ctx.fillStyle=done?'#2BD4B4':'#1B2450'; ctx.fill(); ctx.strokeStyle=done?'rgba(160,250,230,.8)':'rgba(196,188,255,.6)'; ctx.lineWidth=1.2; ctx.stroke(); } });
+    front.forEach(seg);
+    // luces que viajan por el tramo ya recorrido
+    if(!RM&&cx>20){ var n=Math.max(2,Math.round(cx/220)); for(var i=0;i<n;i++){ var u=((time*.12)+i/n)%1, xx=u*cx, th4=2*Math.PI*xx/P+sp, zz=Math.sin(th4); if(zz<0) continue;
+      var yy=cy-R*Math.cos(th4), rr=3+zz*3, g2=ctx.createRadialGradient(xx,yy,0,xx,yy,rr*2.2); g2.addColorStop(0,'rgba(255,255,255,'+(.5+.4*zz)+')'); g2.addColorStop(.4,'rgba(120,240,214,.4)'); g2.addColorStop(1,'rgba(47,211,179,0)');
+      ctx.fillStyle=g2; ctx.beginPath(); ctx.arc(xx,yy,rr*2.2,0,7); ctx.fill(); } }
     if(cv.isConnected&&!RM&&!document.hidden) HX.raf=requestAnimationFrame(draw); else HX.raf=0;
   }
   cancelAnimationFrame(HX.raf); HX.raf=requestAnimationFrame(draw);
