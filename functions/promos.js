@@ -43,7 +43,7 @@ function calcularOferta(plan, s, sub, ahora) {
   let dias = 0;
   if (typeof sub.trialEnd === "number" && sub.trialEnd > ahora) dias = Math.ceil((sub.trialEnd - ahora) / DIA);
   else if (!sub.pruebaUsada && promo && promo.tipo === "prueba" && !promo.sinTarjeta) dias = Math.round(+promo.dias);
-  else if (!sub.pruebaUsada && s.trialCard && sub.trialEnd == null) dias = Math.round(+s.trialDays || 30);
+  else if (!sub.pruebaUsada && s.trialCard && sub.trialEnd == null) dias = Math.round(s.trialDays != null ? +s.trialDays : 30);
   dias = Math.max(0, Math.min(365, dias || 0));
   let desc = null, ciclos = 0;
   if (promo && promo.tipo === "descuento" && +promo.pct > 0 && +promo.pct < 100) {

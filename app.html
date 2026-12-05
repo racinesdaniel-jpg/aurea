@@ -6,6 +6,7 @@
 <script src="firebase-config.js"></script>
 <script>/* Idioma de la app: español o inglés. Se elige en la primera pantalla o en el perfil, y se recuerda. */
 (function(){var l=null,m=/[?&]lang=(es|en)(&|$)/.exec(location.search);try{if(m){l=m[1];localStorage.setItem('aurea-lang',l);localStorage.setItem('aurea-lang-at',String(Date.now()));}else l=localStorage.getItem('aurea-lang');}catch(e){if(m)l=m[1];}
+try{var th=localStorage.getItem('aurea-tema');}catch(e){} document.documentElement.setAttribute('data-theme',th==='light'?'light':'dark');
 if(l!=='es'&&l!=='en')l=/^en/i.test(navigator.language||'')?'en':'es';window.AUREA_LANG=l;document.documentElement.lang=l;if(l==='en')document.write('<script src="app-en.js"><\/script>');})();</script>
 <script>/* App de Administración para Android: se abre con ?app=admin y se instala con su propio manifiesto (abre directo en el panel). */
 window.AUREA_ADMIN_APP=/[?&]app=admin(&|$)/.test(location.search);document.write('<link rel="manifest" href="'+(window.AUREA_ADMIN_APP?'admin.webmanifest':'manifest.webmanifest')+'">');</script>
@@ -157,7 +158,7 @@ p{margin:0}
 .dots span{color:var(--muted);font-size:.82rem}
 .dots .bar{flex-wrap:nowrap}
 @media (max-width:520px){.dots i{width:10px}.dots i.on{width:18px}.dots i.done{width:10px}.bot-foot{gap:8px}.bot-foot .btn{padding:.75em 1.05em;font-size:.92rem;white-space:nowrap}}
-@media (max-width:420px){.dots .bar{display:none}}
+@media (max-width:420px){.dots .bar{display:none}.compact .dots span{display:none}}
 .summary{width:100%;max-width:520px;margin-inline:auto;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:6px 20px}
 .summary div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
 .summary div:last-child{border-bottom:0}
@@ -1452,6 +1453,53 @@ body{background:var(--bg)}
 .wf-dots .ok{color:#E6E9F5;border-color:rgba(47,211,179,.4)}.wf-dots .ok i{background:var(--accent);color:#06221D}
 .wf-dots .cur{color:#fff;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.06)}
 @media (max-width:560px){.wf-scale{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.wf-n{font-size:1.15rem}}
+.th-pick{display:inline-grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 60%,transparent);color:inherit;cursor:pointer;padding:0;transition:transform .2s}
+.th-pick:hover{transform:rotate(18deg)}
+.fz .th-pick{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#E9ECF7}
+.bt-r{display:flex;align-items:center;gap:8px;order:9}
+/* Fase completada: lo que se acaba de habilitar */
+.fz-unl{display:flex;gap:16px;align-items:flex-start;padding:18px 22px;border-radius:22px;background:linear-gradient(135deg,rgba(43,212,180,.16),rgba(124,92,255,.14));border:1px solid rgba(43,212,180,.45);box-shadow:0 18px 40px -22px rgba(43,212,180,.6);animation:fzUp .7s .2s cubic-bezier(.2,.7,.2,1) both}
+.fz-ul-i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:1.2rem;background:linear-gradient(135deg,var(--glow),#7C5CFF);color:#0E1430;animation:fzPulse 2.4s ease-in-out infinite}
+.fz-unl h2{margin:2px 0 4px;font-family:var(--f-display);font-weight:400;font-size:clamp(1.3rem,2.6vw,1.7rem);color:#fff}
+.fz-unl p:not(.fz-eb){margin:0;color:rgba(233,236,247,.82);line-height:1.55}
+.fz-ul-m{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fz-ul-m button{display:inline-flex;align-items:center;gap:8px;font:600 .86rem var(--f-body);padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;transition:background .2s,transform .2s}
+.fz-ul-m button:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}.fz-ul-m svg{color:var(--glow)}
+.fz-tabs.open li{padding:0;border:0;background:none}
+.fz-tabs.open button{all:unset;box-sizing:border-box;width:100%;height:100%;cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);transition:background .2s,border-color .2s,transform .2s}
+.fz-tabs.open button:hover{background:rgba(255,255,255,.1);border-color:color-mix(in srgb,var(--glow) 60%,transparent);transform:translateY(-2px)}
+.fz-tabs.open button>div{flex:1}.fz-go-i{font-style:normal;color:var(--glow);font-weight:700;align-self:center}
+@media (max-width:820px){.fz .toplink{display:inline-block;font-size:.78rem;padding:4px 2px}.fz-tr{gap:6px}.fz-top .brand img{width:88px;height:auto}}
+/* Modo claro de la pantalla de fases (colores claros de Áurea) */
+:root[data-theme="light"] .fz{background:var(--bg);color:var(--fg)}
+:root[data-theme="light"] .fz-bg i{opacity:.22}
+:root[data-theme="light"] .fz-bg i:nth-child(1){background:#B9A9FF}:root[data-theme="light"] .fz-bg i:nth-child(2){background:#8FE3CF}:root[data-theme="light"] .fz-bg i:nth-child(3){background:#F3DDB0}
+:root[data-theme="light"] .fz .toplink{color:var(--muted)}
+:root[data-theme="light"] .fz .th-pick{border-color:var(--line);background:var(--surface);color:var(--fg)}
+:root[data-theme="light"] .fz-eb{color:var(--accent)}
+:root[data-theme="light"] .fz-h,:root[data-theme="light"] .fz-tx b,:root[data-theme="light"] .fz-dh h2,:root[data-theme="light"] .fz-tabs b,:root[data-theme="light"] .fz-rec b,:root[data-theme="light"] .fz-unl h2{color:var(--fg)}
+:root[data-theme="light"] .fz-p,:root[data-theme="light"] .fz-dp,:root[data-theme="light"] .fz-info>p,:root[data-theme="light"] .fz-tx span,:root[data-theme="light"] .fz-tabs span,:root[data-theme="light"] .fz-rec p,:root[data-theme="light"] .fz-unl p:not(.fz-eb){color:var(--muted)!important}
+:root[data-theme="light"] .fz-card,:root[data-theme="light"] .fz-det{background:var(--surface);border-color:var(--line);box-shadow:var(--shadow)}
+:root[data-theme="light"] .fz-card[aria-pressed="true"]{background:var(--surface);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 22px 50px -24px rgba(14,140,120,.45)}
+:root[data-theme="light"] .fz-num{color:var(--muted)}
+:root[data-theme="light"] .fz-ic{background:var(--bg-2);border-color:var(--line);color:var(--fg)}
+:root[data-theme="light"] .fz-ok .fz-ic{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+:root[data-theme="light"] .fz-tx small,:root[data-theme="light"] .fz-note,:root[data-theme="light"] .fz-info>p.fz-time{color:var(--muted)}
+:root[data-theme="light"] .fz-card em{background:var(--bg-2);color:var(--muted)}
+:root[data-theme="light"] .fz-now em,:root[data-theme="light"] .fz-ok em{background:var(--accent-soft);color:var(--accent)}
+:root[data-theme="light"] .fz-rec{background:var(--accent-soft)}
+:root[data-theme="light"] .fz-tabs li,:root[data-theme="light"] .fz-tabs.open button{background:var(--bg);border-color:var(--line)}
+:root[data-theme="light"] .fz-tabs svg,:root[data-theme="light"] .fz-go-i,:root[data-theme="light"] .fz-ul-m svg{color:var(--accent)}
+:root[data-theme="light"] .fz-nav{border-top-color:var(--line)}
+:root[data-theme="light"] .fz .btn-ghost{color:var(--fg);border-color:var(--line)}
+:root[data-theme="light"] .fz-pv{color:var(--muted)}:root[data-theme="light"] .fz-pv:hover{color:var(--fg)}
+:root[data-theme="light"] .fz-unl{background:linear-gradient(135deg,rgba(14,140,120,.10),rgba(110,79,232,.08));border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+:root[data-theme="light"] .fz-ul-m button{background:var(--surface);border-color:var(--line);color:var(--fg)}
+:root[data-theme="light"] .fz-sym img{filter:none}
+:root[data-theme="light"] .fz-now .fz-ic{background:linear-gradient(135deg,var(--accent),#6E4FE8);color:#fff;border-color:transparent}
+:root[data-theme="light"] .fz-dh h2 span{color:var(--muted)}
+:root[data-theme="dark"] .bot{background:var(--ink)}
+:root[data-theme="dark"] .bot-bg{background:radial-gradient(620px 520px at 0% 0%,rgba(75,52,184,.55),transparent 70%),radial-gradient(560px 520px at 100% 40%,rgba(12,122,107,.45),transparent 70%),radial-gradient(520px 420px at 40% 110%,rgba(42,34,114,.6),transparent 70%)}
 /* ---- Inicio: las tres fases ---- */
 @media (min-width:980px){.banner.hb{grid-template-columns:1fr minmax(0,.85fr);align-items:center}}
 .hb-next{border-radius:20px;padding:18px 20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);display:grid;gap:6px;justify-items:start;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -1527,7 +1575,13 @@ function langSync(){ if(!S||!S.reg||!S.reg.registeredAt) return false;
   if(S.lang!==LANG && !(window.AUREA_LANG==='en'&&LANG==='es')){ S.lang=LANG; S.langAt=la||Date.now(); save(); }
   return false; }
 function langPick(){ var o=LANG==='en'?'es':'en'; return '<button type="button" class="lang-pick" data-lg="'+o+'" title="'+(o==='en'?'Cambiar a English':'Switch to Español')+'" aria-label="'+(o==='en'?'Idioma: Español. Cambiar a English':'Language: English. Switch to Español')+'"><span'+(LANG==='es'?' class="on"':'')+' lang="es">ES</span><span'+(LANG==='en'?' class="on"':'')+' lang="en">EN</span></button>'; }
-function wireLang(el){ el.querySelectorAll('[data-lg]').forEach(function(b){ b.onclick=function(){ setLang(b.dataset.lg); }; }); }
+function wireLang(el){ el.querySelectorAll('[data-lg]').forEach(function(b){ b.onclick=function(){ setLang(b.dataset.lg); }; }); el.querySelectorAll('[data-th]').forEach(function(b){ b.onclick=toggleTheme; }); }
+/* Modo oscuro por defecto, con un botón para pasar a claro (se recuerda en este dispositivo) */
+function isDark(){ return document.documentElement.getAttribute('data-theme')!=='light'; }
+function themePick(){ var d=isDark(); return '<button type="button" class="th-pick" data-th="1" title="'+(d?LX('Cambiar a modo claro','Switch to light mode'):LX('Cambiar a modo oscuro','Switch to dark mode'))+'" aria-label="'+(d?LX('Cambiar a modo claro','Switch to light mode'):LX('Cambiar a modo oscuro','Switch to dark mode'))+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(d?'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>':'<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/>')+'</svg></button>'; }
+function toggleTheme(){ var t=isDark()?'light':'dark'; document.documentElement.setAttribute('data-theme',t); try{ localStorage.setItem('aurea-tema',t); }catch(e){}
+  document.querySelectorAll('.th-pick').forEach(function(b){ var w=document.createElement('div'); w.innerHTML=themePick(); var nb=w.firstChild; nb.onclick=toggleTheme; b.replaceWith(nb); });
+  try{ if(typeof drawOrbs==='function') drawOrbs(); }catch(e){} }
 var KEY='aurea-demo-v1';
 var S = load() || fresh();
 function fresh(){ return {stage:'reg', reg:{}, diag:{}, route:null, done:{}, practice:{}, dayOffset:0, subscribed:false, plan:'anual', lang:LANG}; }
@@ -1546,7 +1600,7 @@ var ANIM_DEF={typeSpeed:100,qhPause:0.35,paraPause:1.2,spinSpeed:100};
 var ANIM_KEYS=['typeSpeed','qhPause','paraPause','spinSpeed'];
 function anim(){ var c=jget(CKEY,{}), r={}; ANIM_KEYS.forEach(function(k){ var v=+c[k]; r[k]=(c[k]!=null && v>=0 && isFinite(v))?v:ANIM_DEF[k]; }); if(!(r.typeSpeed>0)) r.typeSpeed=100; return r; }
 var AN=null; function animNow(){ return AN||(AN=anim()); }
-function cfg(){ var c=jget(CKEY,{}); return {trialDays:c.trialDays>0?c.trialDays:15, priceM:c.priceM>0?c.priceM:9.99, priceA:c.priceA>0?c.priceA:79, payIva:c.payIva!=null?+c.payIva:15, payPayphone:!!c.payPayphone, payPayphoneRec:!!c.payPayphoneRec, payPaypal:!!c.payPaypal, trialCard:!!c.trialCard, admin:c.admin||null}; }
+function cfg(){ var c=jget(CKEY,{}); return {trialDays:c.trialDays!=null&&+c.trialDays>=0?+c.trialDays:15, priceM:c.priceM>0?c.priceM:9.99, priceA:c.priceA>0?c.priceA:79, payIva:c.payIva!=null?+c.payIva:15, payPayphone:!!c.payPayphone, payPayphoneRec:!!c.payPayphoneRec, payPaypal:!!c.payPaypal, trialCard:!!c.trialCard, admin:c.admin||null}; }
 function fmtP(n){ n=+n; return (Math.round(n*100)%100?n.toFixed(2):String(Math.round(n))).replace('.',','); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
 /* Número seguro: los datos de otros usuarios (Administración) pueden traer cualquier cosa en lugar de un número */
@@ -1834,7 +1888,7 @@ function botScreen(opts){
    '<div class="bot-main gutter"><div class="orb-slot"></div><h1 class="q" id="q" aria-live="polite"></h1><p class="hint" id="hint"></p><div class="answer wait" id="answer"></div><p class="tap" id="tap">'+LX('Toca el texto para mostrarlo completo','Tap the text to show it all')+'</p></div>'+
    '<div class="bot-foot gutter"><button class="btn btn-ghost" id="back" type="button">'+LX('← Anterior','← Back')+'</button><div class="dots" id="dots"></div><button class="btn btn-primary" id="next" type="button">'+LX('Siguiente','Next')+'</button></div>';
   root.appendChild(el);
-  if(!opts.noLang){ var tp=el.querySelector('.bot-top'); tp.insertAdjacentHTML('beforeend',langPick()); wireLang(tp); }
+  if(!opts.noLang){ var tp=el.querySelector('.bot-top'); tp.insertAdjacentHTML('beforeend','<div class="bt-r">'+themePick()+langPick()+'</div>'); wireLang(tp); }
   el.querySelector('.orb-slot').appendChild(makeOrb());
   return el;
 }
@@ -2217,12 +2271,17 @@ function testAbout(){ return {
   time:LX('Toma unos 3 minutos. No hay respuestas buenas ni malas.','It takes about 3 minutes. There are no right or wrong answers.') }; }
 
 /* Pantalla de bienvenida (después del registro): Áurea presenta las tres fases */
-function fasesScreen(sel){
+/* Mensaje al completar una fase: qué se acaba de habilitar */
+function unlockCard(k){ var P=PHASES();
+  function mods(list){ return '<div class="fz-ul-m">'+list.map(function(t){ return '<button type="button" data-t="'+t[0]+'">'+phIcon(t[0],18)+'<span>'+esc(t[1])+'</span></button>'; }).join('')+'</div>'; }
+  if(k===2) return '<section class="fz-unl" role="status"><span class="fz-ul-i" aria-hidden="true">✓</span><div><p class="fz-eb">'+LX('Fase 1 completada','Phase 1 completed')+'</p><h2>'+LX('Se habilitó la fase 2: Aprendizaje','Phase 2 is now enabled: Learning')+'</h2><p>'+LX('Responde dos preguntas para trazar tu ruta y se abrirán Mi ruta y Progreso.','Answer two questions to draw your path and My path and Progress will open.')+'</p></div></section>';
+  return '<section class="fz-unl" role="status"><span class="fz-ul-i" aria-hidden="true">✓</span><div><p class="fz-eb">'+LX('Fase 2 completada','Phase 2 completed')+'</p><h2>'+LX('Se habilitaron tus módulos','Your modules are now enabled')+'</h2><p>'+LX('Ya puedes usar todo lo de la fase 2 y las herramientas de la fase 3. Toca uno para abrirlo.','You can now use everything in phase 2 and the tools in phase 3. Tap one to open it.')+'</p>'+mods(P[1].tabs.concat(P[2].tabs))+'</div></section>'; }
+function fasesScreen(sel,unl){
   /* Con la ruta lista, esta pantalla presenta la fase 3 y desde ahí se entra a la app */
-  var ruta=!!(S.route&&S.route.length), stg=ruta?'fase3':'fases';
+  var ruta=!!(S.route&&S.route.length), stg=ruta?(S.stage==='app'?'app':'fase3'):'fases';
   if(S.stage!==stg){ S.stage=stg; save(); }
   document.querySelectorAll('.ov').forEach(function(o){o.remove();}); document.body.style.overflow='';
-  var done=testDone(), P=PHASES(), cur=sel||(ruta?3:(done?2:1)), n=S.reg.name||'';
+  var done=testDone(), P=PHASES(), cur=sel||(ruta?3:(done?2:1)), n=S.reg.name||'', home=ruta&&unl!==3;
   function st(p){ if(p.n===1) return done?['ok',LX('Completada','Completed')]:['now',LX('Empieza aquí','Start here')];
     if(p.n===2) return ruta?['ok',LX('Ruta lista','Path ready')]:(done?['now',LX('Siguiente paso','Next step')]:['lock',LX('Después del TEST','After the TEST')]);
     return ruta?['now',LX('Siguiente paso','Next step')]:['lock',done?LX('Con tu ruta lista','Once your path is ready'):LX('Después del TEST','After the TEST')]; }
@@ -2230,40 +2289,44 @@ function fasesScreen(sel){
   root.innerHTML='';
   var el=document.createElement('div'); el.className='fz';
   el.innerHTML='<div class="fz-bg" aria-hidden="true"><i></i><i></i><i></i></div>'+
-    '<header class="fz-top gutter"><div class="brand">'+wordmark(34,true)+'</div><div class="fz-tr"></div></header>'+
-    '<main class="fz-main gutter"><div class="fz-hero"><div class="fz-sym" aria-hidden="true"><span></span><span></span><span></span><img src="brand/aurea-simbolo.png" width="92" height="92" alt=""></div>'+
-      '<p class="fz-eb">'+(ruta?LX('Fase 2 completada','Phase 2 completed'):done?LX('Fase 1 completada','Phase 1 completed'):LX('Tu camino en Áurea','Your journey in Áurea'))+'</p><h1 class="fz-h" id="fzH"></h1><p class="fz-p">'+
-      (ruta?LX('Tu ruta de aprendizaje ya está trazada. Te presento la última fase: las herramientas que te acompañarán cada día.','Your learning path is ready. Here is the last phase: the tools that will be with you every day.'):done?LX('Ya sabes cuáles áreas de tu vida están fuertes y cuáles necesitan atención. Ahora trazamos tu ruta de aprendizaje.','You now know which areas of your life are strong and which need attention. Next, we draw your learning path.'):LX('Avanza en orden: primero evalúas las 8 áreas de tu vida con un TEST, luego aprendes a tu ritmo y, cada día, usas tus herramientas. Toca cada fase para conocerla.','Go in order: first you assess the 8 areas of your life with a TEST, then you learn at your own pace and, every day, you use your tools. Tap each phase to learn about it.'))+'</p></div>'+
-      '<ol class="fz-steps" role="list">'+P.map(function(p,k){ var s=st(p); return '<li style="--k:'+k+'"><button type="button" class="fz-card fz-'+s[0]+'" data-n="'+p.n+'" aria-pressed="'+(p.n===cur)+'">'+
+    '<header class="fz-top gutter"><div class="brand">'+wordmark(34)+'</div><div class="fz-tr"></div></header>'+
+    '<main class="fz-main gutter"><div class="fz-hero"><div class="fz-sym" aria-hidden="true"><span></span><span></span><span></span>'+logo(92)+'</div>'+
+      '<p class="fz-eb">'+(home?LX('Tu camino en Áurea','Your journey in Áurea'):ruta?LX('Fase 2 completada','Phase 2 completed'):done?LX('Fase 1 completada','Phase 1 completed'):LX('Tu camino en Áurea','Your journey in Áurea'))+'</p><h1 class="fz-h" id="fzH"></h1><p class="fz-p">'+
+      (home?LX('Estas son tus tres fases. Toca una para ver sus módulos y entrar directo al que quieras.','These are your three phases. Tap one to see its modules and go straight to the one you want.'):ruta?LX('Tu ruta de aprendizaje ya está trazada. Te presento la última fase: las herramientas que te acompañarán cada día.','Your learning path is ready. Here is the last phase: the tools that will be with you every day.'):done?LX('Ya sabes cuáles áreas de tu vida están fuertes y cuáles necesitan atención. Ahora trazamos tu ruta de aprendizaje.','You now know which areas of your life are strong and which need attention. Next, we draw your learning path.'):LX('Avanza en orden: primero evalúas las 8 áreas de tu vida con un TEST, luego aprendes a tu ritmo y, cada día, usas tus herramientas. Toca cada fase para conocerla.','Go in order: first you assess the 8 areas of your life with a TEST, then you learn at your own pace and, every day, you use your tools. Tap each phase to learn about it.'))+'</p></div>'+
+      (unl?unlockCard(unl):'')+'<ol class="fz-steps" role="list">'+P.map(function(p,k){ var s=st(p); return '<li style="--k:'+k+'"><button type="button" class="fz-card fz-'+s[0]+'" data-n="'+p.n+'" aria-pressed="'+(p.n===cur)+'">'+
         '<span class="fz-num">0'+p.n+'</span><span class="fz-ic">'+phIcon(p.ic,24)+'</span><span class="fz-tx"><small>'+LX('Fase ','Phase ')+p.n+'</small><b>'+esc(p.name)+'</b><span>'+esc(p.sub)+'</span></span><em>'+esc(s[1])+'</em></button></li>'; }).join('')+'</ol>'+
       '<section class="fz-det" id="fzDet" aria-live="polite"></section></main>';
   root.appendChild(el);
-  var tr=el.querySelector('.fz-tr'); tr.insertAdjacentHTML('beforeend',langPick()); wireLang(tr);
+  var tr=el.querySelector('.fz-tr'); tr.insertAdjacentHTML('beforeend',themePick()+langPick()); wireLang(tr);
+  if(ruta){ var mc=document.createElement('button'); mc.type='button'; mc.className='toplink'; mc.textContent=LX('Mi perfil','My profile'); mc.onclick=function(){ enter('perfil'); }; tr.appendChild(mc); }
   var ab=document.createElement('button'); ab.type='button'; ab.className='toplink'; ab.textContent=LX('Cerrar sesión','Sign out'); ab.onclick=logout; tr.appendChild(ab);
+  var uc=el.querySelector('.fz-unl'); if(uc) uc.querySelectorAll('[data-t]').forEach(function(b){ b.onclick=function(){ enter(b.dataset.t); }; });
   var det=el.querySelector('#fzDet');
   function show(k,anim){ cur=k; var p=P[k-1], A=testAbout();
     el.querySelectorAll('.fz-card').forEach(function(b){ b.setAttribute('aria-pressed',String(+b.dataset.n===k)); });
     var body='<p class="fz-dp">'+esc(p.desc)+'</p>';
     if(k===1) body+='<div class="fz-info"><div class="fz-rec"><b>'+LX('Puedes repetirlo','You can repeat it')+'</b><p>'+esc(A.repeat)+' '+esc(A.when)+'</p></div><p class="fz-time">'+esc(A.time)+'</p></div>';
-    else body+='<ul class="fz-tabs">'+p.tabs.map(function(t){ return '<li>'+phIcon(t[0],20)+'<div><b>'+esc(t[1])+'</b><span>'+esc(t[2])+'</span></div></li>'; }).join('')+'</ul>';
+    else body+='<ul class="fz-tabs'+(ruta?' open':'')+'">'+p.tabs.map(function(t){ var inner=phIcon(t[0],20)+'<div><b>'+esc(t[1])+'</b><span>'+esc(t[2])+'</span></div>'; return '<li>'+(ruta?'<button type="button" data-a="t:'+t[0]+'">'+inner+'<i class="fz-go-i" aria-hidden="true">→</i></button>':inner)+'</li>'; }).join('')+'</ul>';
     if(k===2) body+='<p class="fz-note">'+(done?LX('Antes, dos preguntas: qué días y cuánto tiempo puedes dedicarle, y qué meta quieres lograr.','First, two questions: which days and how much time you can give it, and what goal you want to reach.'):LX('Se abre cuando completas el TEST, porque tu ruta se arma con tus resultados.','It opens once you complete the TEST, because your path is built from your results.'))+'</p>';
-    if(k===3) body+='<p class="fz-note">'+(ruta?LX('Ya están abiertas. Encuéntralas en el menú, dentro de la fase 3, y úsalas cuando quieras.','They are now open. You will find them in the menu, under phase 3, to use whenever you like.'):LX('Se abren cuando tu ruta está lista. Después puedes usarlas cuando quieras.','They open once your path is ready. After that you can use them whenever you like.'))+'</p>';
+    if(k===3) body+='<p class="fz-note">'+(ruta?LX('Están habilitadas. Toca una para abrirla.','They are enabled. Tap one to open it.'):LX('Se abren cuando tu ruta está lista. Después puedes usarlas cuando quieras.','They open once your path is ready. After that you can use them whenever you like.'))+'</p>';
     var cta='';
-    if(k===1) cta=done?'<button class="btn btn-ghost" type="button" data-a="res">'+LX('Ver mi resultado','See my result')+'</button><button class="btn btn-primary" type="button" data-a="go2">'+LX('Continuar a la fase 2','Continue to phase 2')+'</button>':'<button class="btn btn-primary fz-go" type="button" data-a="test">'+LX('Empezar el TEST','Start the TEST')+'</button>';
-    else if(k===2&&ruta) cta='<button class="btn btn-ghost" type="button" data-a="miruta">'+LX('Ver mi ruta','See my path')+'</button><button class="btn btn-primary" type="button" data-a="go3">'+LX('Continuar a la fase 3','Continue to phase 3')+'</button>';
-    else if(k===3&&ruta) cta='<button class="btn btn-primary fz-go" type="button" data-a="app">'+LX('Entrar a Áurea','Enter Áurea')+'</button>';
+    if(k===1&&ruta) cta='<button class="btn btn-primary" type="button" data-a="t:rueda">'+LX('Ver mi TEST y mi historial','See my TEST and history')+'</button>';
+    else if(k===1) cta=done?'<button class="btn btn-ghost" type="button" data-a="res">'+LX('Ver mi resultado','See my result')+'</button><button class="btn btn-primary" type="button" data-a="go2">'+LX('Continuar a la fase 2','Continue to phase 2')+'</button>':'<button class="btn btn-primary fz-go" type="button" data-a="test">'+LX('Empezar el TEST','Start the TEST')+'</button>';
+    else if(k===2&&ruta) cta='<button class="btn btn-primary" type="button" data-a="miruta">'+LX('Ir a mis cápsulas de la semana','Go to this week’s capsules')+'</button>';
+    else if(k===3&&ruta) cta='<button class="btn btn-primary" type="button" data-a="t:diario">'+LX('Escribir en mi diario','Write in my journal')+'</button>';
     else if(k===2) cta=done?'<button class="btn btn-primary fz-go" type="button" data-a="ruta">'+LX('Trazar mi ruta','Draw my path')+'</button>':'<button class="btn btn-primary" type="button" data-a="go1">'+LX('Empezar por el TEST','Start with the TEST')+'</button>';
     else cta='<button class="btn btn-primary" type="button" data-a="'+(done?'go2':'go1')+'">'+(done?LX('Ir a la fase 2','Go to phase 2'):LX('Empezar por el TEST','Start with the TEST'))+'</button>';
     det.innerHTML='<div class="fz-dh"><p class="fz-eb">'+LX('Fase ','Phase ')+p.n+LX(' de 3',' of 3')+'</p><h2>'+esc(p.name)+' <span>· '+esc(p.tag)+'</span></h2></div>'+body+
       '<div class="fz-nav"><button type="button" class="fz-pv" data-a="prev"'+(k===1?' disabled':'')+'>← '+(k>1?esc(P[k-2].name):'')+'</button><div class="fz-cta">'+cta+'</div><button type="button" class="fz-pv" data-a="next"'+(k===3?' disabled':'')+'>'+(k<3?esc(P[k].name):'')+' →</button></div>';
     if(anim){ det.classList.remove('in'); void det.offsetWidth; det.classList.add('in'); }
     det.querySelectorAll('[data-a]').forEach(function(b){ b.onclick=function(){ var a=b.dataset.a;
+      if(a.indexOf('t:')===0){ enter(a.slice(2)); return; }
       if(a==='prev') show(k-1,true); else if(a==='next') show(k+1,true); else if(a==='go1') show(1,true); else if(a==='go2') show(2,true); else if(a==='go3') show(3,true); else if(a==='app') enter('inicio'); else if(a==='miruta') enter('ruta');
       else if(a==='test') firstTest(); else if(a==='res') testResult(); else if(a==='ruta') routeSetup(); }; });
   }
   el.querySelectorAll('.fz-card').forEach(function(b){ b.onclick=function(){ show(+b.dataset.n,true); }; });
   show(cur,false);
-  typeText(el.querySelector('#fzH'),ruta?LX('Tu ruta está lista, '+n+'.','Your path is ready, '+n+'.'):done?LX('Muy bien, '+n+'. Sigamos con la fase 2.','Well done, '+n+'. Let’s move on to phase 2.'):LX('Hola, '+n+'. Soy Áurea, tu mentor.','Hello, '+n+'. I am Áurea, your mentor.'),38);
+  typeText(el.querySelector('#fzH'),home?LX('Hola, '+n+'. Sigamos tu camino.','Hello, '+n+'. Let’s continue your journey.'):ruta?LX('Tu ruta está lista, '+n+'.','Your path is ready, '+n+'.'):done?LX('Muy bien, '+n+'. Sigamos con la fase 2.','Well done, '+n+'. Let’s move on to phase 2.'):LX('Hola, '+n+'. Soy Áurea, tu mentor.','Hello, '+n+'. I am Áurea, your mentor.'),38);
 }
 /* Primer TEST (antes de tener ruta): queda guardado como el TEST inicial */
 /* Preguntas de la Rueda de la vida con el mismo diseño que el Cuadrante: pantalla completa oscura, paso a paso */
@@ -2313,7 +2376,7 @@ function testResult(){
   tap.remove(); dots.innerHTML='<span>'+LX('Fase 1 de 3 completada','Phase 1 of 3 completed')+'</span>';
   var W=S.diag.wheel||wheelFrom(S.diag), LH=lowHigh(W), nx=nextTestAt();
   back.textContent=LX('← Ver las fases','← See the phases'); back.onclick=function(){ fasesScreen(2); };
-  next.textContent=LX('Continuar a la fase 2','Continue to phase 2'); next.onclick=function(){ fasesScreen(2); };
+  next.textContent=LX('Continuar a la fase 2','Continue to phase 2'); next.onclick=function(){ fasesScreen(2,2); };
   ans.innerHTML='<div class="intro-grid"><div class="intro-radar">'+radarSVG([{w:W,cls:'rd-b'}],{label:LX('Tu rueda de la vida','Your wheel of life')})+'</div><div class="tr-side">'+
     '<div class="tr-k"><span>'+LH.loL+'</span><b>'+esc(LH.lo)+'</b></div><div class="tr-k"><span>'+LH.hiL+'</span><b>'+esc(LH.hi)+'</b></div>'+
     '<div class="tr-rec"><b>'+LX('Tu próximo TEST','Your next TEST')+'</b><p>'+LX('Te recomendamos repetirlo el '+fdateL(nx)+', en 4 semanas. Así podrás comparar tu progreso.','We recommend taking it again on '+fdateL(nx)+', in 4 weeks. That way you can compare your progress.')+'</p></div></div></div>';
@@ -2414,7 +2477,7 @@ function routeIntro(){
   q.classList.add('plain');
   var hmax=0; msgs.forEach(function(m){ q.textContent=m; hmax=Math.max(hmax,q.offsetHeight); }); q.textContent=''; q.style.minHeight=hmax+'px';
   nextMsg();
-  next.onclick=function(){ S.stage='fase3'; save(); fasesScreen(3); };
+  next.onclick=function(){ S.stage='app'; save(); fasesScreen(3,3); };
 }
 
 /* ================= 4. APP ================= */
@@ -2440,7 +2503,7 @@ function diasTxt(d){ return d%30===0&&d<=360?(d===30?LX('un mes','one month'):(L
 function ofertaLocal(plan){ var c=cfg(), sub=SUB||{}, pr=sub.promo||null, now=Date.now(), precio=plan==='anual'?+c.priceA:+c.priceM, dias=0, desc=null, ciclos=0;
   if(typeof sub.trialEnd==='number'&&sub.trialEnd>now) dias=Math.ceil((sub.trialEnd-now)/864e5);
   else if(!sub.pruebaUsada&&pr&&pr.tipo==='prueba'&&!pr.sinTarjeta) dias=Math.round(+pr.dias);
-  else if(!sub.pruebaUsada&&c.trialCard&&sub.trialEnd==null) dias=Math.round(+c.trialDays||30);
+  else if(!sub.pruebaUsada&&c.trialCard&&sub.trialEnd==null) dias=Math.round(c.trialDays!=null?+c.trialDays:30);
   if(pr&&pr.tipo==='descuento'){ var h=+sub.promoCobros||0; ciclos=Math.round(+pr.ciclos||0); if(!ciclos||h<ciclos){ desc=Math.round(precio*(100-pr.pct))/100; if(ciclos) ciclos-=h; } else ciclos=0; }
   return {precio:precio,dias:Math.max(0,Math.min(365,dias)),desc:desc,ciclos:ciclos}; }
 function cap1(t){ t=String(t); return t.charAt(0).toUpperCase()+t.slice(1); }
@@ -2524,6 +2587,8 @@ function viewHome(main){
       '<div class="hp-b">'+p.tabs.map(function(t){ return '<button type="button" data-t="'+t[0]+'">'+navIcon(t[0])+'<span>'+esc(t[1])+'</span><i aria-hidden="true">→</i></button>'; }).join('')+'</div></li>'; }).join('')+'</ol>';
 }
 function renderApp(t){
+  /* La pantalla de fases es la página principal */
+  if((t||tab)==='inicio'&&S.route&&S.route.length){ tab='inicio'; fasesScreen(); return; }
   tab=t||tab; syncDirty=false;
   root.innerHTML='';
   var L=level(), N=nextLevel(), w=weeksDone(), left=trialLeft();
@@ -2537,7 +2602,7 @@ function renderApp(t){
       '<button type="button" class="side-trial" id="sideSub">'+(S.subscribed?LX('Suscripción activa<small>Ver mi plan</small>','Active subscription<small>See my plan</small>'):(needCard()?LX('Activa tu prueba','Start your trial'):left>0?LX('Periodo de prueba · ','Trial · ')+left+' '+(left===1?LX('día','day'):LX('días','days')):LX('Periodo de prueba terminado','Trial ended'))+'<small>'+LX('Ver planes','See plans')+'</small>')+'</button></aside>'+
     '<div class="shell"><header class="topbar gutter"><div class="brand tb-brand">'+wordmark(32)+'</div><span class="tb-date">'+esc(today.charAt(0).toUpperCase()+today.slice(1))+'</span>'+
       '<div class="chips"><span class="chip lvl">'+LX('Nivel ','Level ')+L.n+' · <b>'+esc(L.name)+'</b></span><span class="chip pts"><i></i>'+points()+' pts</span><button type="button" class="chip tb-trial" id="chipSub">'+(S.subscribed?LX('Activa','Active'):(needCard()?LX('Activar prueba','Start trial'):left>0?left+LX(left===1?' día de prueba':' días de prueba',left===1?' trial day':' trial days'):LX('Prueba terminada','Trial ended')))+'</button></div>'+
-      '<div class="tb-r">'+langPick()+'<div class="umenu"><button type="button" class="ubtn" id="ubtn" aria-haspopup="menu" aria-expanded="false"><span class="avatar" aria-hidden="true">'+esc((S.reg.name||'?').charAt(0).toUpperCase())+'</span><span class="uname">'+esc(tc(S.reg.name))+'</span><svg class="uchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>'+
+      '<div class="tb-r">'+themePick()+langPick()+'<div class="umenu"><button type="button" class="ubtn" id="ubtn" aria-haspopup="menu" aria-expanded="false"><span class="avatar" aria-hidden="true">'+esc((S.reg.name||'?').charAt(0).toUpperCase())+'</span><span class="uname">'+esc(tc(S.reg.name))+'</span><svg class="uchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>'+
       '<div class="udrop" id="udrop" role="menu" hidden><div class="ud-h"><span class="avatar" aria-hidden="true">'+esc((S.reg.name||'?').charAt(0).toUpperCase())+'</span><div><b>'+esc(tc(S.reg.name))+'</b><small>'+esc(S.reg.email)+'</small></div></div>'+
       '<button type="button" role="menuitem" data-u="perfil">'+uIc('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0')+LX('Mi perfil','My profile')+'</button>'+
       '<button type="button" role="menuitem" data-u="editar">'+uIc('M4 20h4L19 9l-4-4L4 16v4Z')+LX('Editar perfil','Edit profile')+'</button>'+
@@ -3078,7 +3143,7 @@ function viewProfile(main){
         '<div class="prow"><span>'+LX('Idioma','Language')+'</span><b class="plang">'+langPick()+'</b></div></section>'+
     '</div>'+
     '<section class="pcard psub"><div><h2>'+LX('Suscripción','Subscription')+'</h2>'+
-      (S.subscribed?'<p><span class="pstat ok">'+LX('Activa','Active')+'</span> '+(S.plan==='anual'?LX('Plan anual · $'+fmtP(cfg().priceA)+' USD al año','Annual plan · $'+fmtP(cfg().priceA)+' USD a year'):LX('Plan mensual · $'+fmtP(cfg().priceM)+' USD al mes','Monthly plan · $'+fmtP(cfg().priceM)+' USD a month'))+'</p>'+(subEnd()?'<p class="note">'+(SUB&&SUB.autoRenew?LX('Se renueva sola el '+subEnd()+'.','Renews automatically on '+subEnd()+'.')+' <button type="button" class="pd-ed" id="subCancel">'+LX('Cancelar renovación','Cancel renewal')+'</button>':(SUB&&SUB.provider==='payphone'?LX('Pagado con Payphone. Vigente hasta el '+subEnd()+'. Este pago no se renueva solo: cuando se acerque la fecha, renuévalo aquí mismo.','Paid with Payphone. Valid until '+subEnd()+'. This payment does not renew on its own: when the date gets close, renew it right here.')+' <button type="button" class="pd-ed" id="subRenew">'+LX('Renovar ahora','Renew now')+'</button>':LX('Vigente hasta el '+subEnd()+'. La renovación automática está cancelada.','Valid until '+subEnd()+'. Automatic renewal is cancelled.')+' <button type="button" class="pd-ed" id="subRenew">'+LX('Volver a suscribirme','Subscribe again')+'</button>'))+'</p>':'')
+      (S.subscribed&&SUB&&SUB.cortesia?'<p><span class="pstat ok">'+LX('Activa','Active')+'</span> '+LX('Acceso de cortesía otorgado por Áurea.','Courtesy access granted by Áurea.')+'</p>':S.subscribed?'<p><span class="pstat ok">'+LX('Activa','Active')+'</span> '+(S.plan==='anual'?LX('Plan anual · $'+fmtP(cfg().priceA)+' USD al año','Annual plan · $'+fmtP(cfg().priceA)+' USD a year'):LX('Plan mensual · $'+fmtP(cfg().priceM)+' USD al mes','Monthly plan · $'+fmtP(cfg().priceM)+' USD a month'))+'</p>'+(subEnd()?'<p class="note">'+(SUB&&SUB.autoRenew?LX('Se renueva sola el '+subEnd()+'.','Renews automatically on '+subEnd()+'.')+' <button type="button" class="pd-ed" id="subCancel">'+LX('Cancelar renovación','Cancel renewal')+'</button>':(SUB&&SUB.provider==='payphone'?LX('Pagado con Payphone. Vigente hasta el '+subEnd()+'. Este pago no se renueva solo: cuando se acerque la fecha, renuévalo aquí mismo.','Paid with Payphone. Valid until '+subEnd()+'. This payment does not renew on its own: when the date gets close, renew it right here.')+' <button type="button" class="pd-ed" id="subRenew">'+LX('Renovar ahora','Renew now')+'</button>':LX('Vigente hasta el '+subEnd()+'. La renovación automática está cancelada.','Valid until '+subEnd()+'. Automatic renewal is cancelled.')+' <button type="button" class="pd-ed" id="subRenew">'+LX('Volver a suscribirme','Subscribe again')+'</button>'))+'</p>':'')
         :(needCard()?'<p><span class="pstat">'+LX('Prueba sin activar','Trial not started')+'</span> '+LX('Registra tu tarjeta para activar tu periodo de prueba. Hoy no se cobra nada.','Add your card to start your trial. Nothing is charged today.')+'</p>':'<p><span class="pstat">'+LX('Periodo de prueba','Trial period')+'</span> '+LX('Te '+(left===1?'queda 1 día':'quedan '+left+' días')+' de prueba.',(left===1?'1 day':left+' days')+' of trial left.')+'</p><div class="ptrial"><i style="width:'+Math.max(0,Math.min(100,Math.round((cfg().trialDays-left)/cfg().trialDays*100)))+'%"></i></div>'+
         (enPruebaTarjeta()&&SUB.trialEnd?'<p class="note">'+(SUB.autoRenew?LX('Tu tarjeta está registrada con PayPal ('+(S.plan==='anual'?'plan anual':'plan mensual')+'). El primer cobro será el '+fmtFecha(SUB.trialEnd)+'.','Your card is registered with PayPal ('+(S.plan==='anual'?'annual plan':'monthly plan')+'). The first charge will be on '+fmtFecha(SUB.trialEnd)+'.')+' <button type="button" class="pd-ed" id="subCancel">'+LX('Cancelar antes del cobro','Cancel before the charge')+'</button>':LX('Cancelaste tu suscripción: no se hará ningún cobro. Tu prueba sigue hasta el '+fmtFecha(SUB.trialEnd)+'.','You cancelled your subscription: no charge will be made. Your trial continues until '+fmtFecha(SUB.trialEnd)+'.'))+'</p>':'')))+
       '</div>'+(S.subscribed||(enPruebaTarjeta()&&SUB.autoRenew)?'':'<button class="btn btn-primary" id="seePlans" type="button">'+(needCard()?LX('Activar mi prueba','Start my trial'):LX('Ver planes','See plans'))+'</button>')+'</section>'+
@@ -3538,11 +3603,12 @@ function pwPromoHtml(){ var pr=SUB&&SUB.promo; if(!cloud()) return '';
 function paywall(){
   if(document.querySelector('.ov.pay')) return;
   var n=S.reg.name, act=needCard(), ended=!act&&trialLeft()<=0, c=cfg();
+  var cero=(act&&ofertaLocal(S.plan==='mensual'?'mensual':'anual').dias<=0)||(ended&&c.trialDays<=0&&!(SUB&&SUB.enPrueba)); if(cero) act=false; /* 0 días de prueba: solo se pide suscribirse */
   function pr(plan){ var o=ofertaLocal(plan); return o.desc!=null?'<small class="pw-dsc">'+LX('Con tu código: $'+fmtP(o.desc)+(o.ciclos?(o.ciclos===1?' el primer cobro':' los primeros '+o.ciclos+' cobros'):''),'With your code: $'+fmtP(o.desc)+(o.ciclos?(o.ciclos===1?' the first charge':' the first '+o.ciclos+' charges'):''))+'</small>':''; }
   var of0=ofertaLocal(S.plan==='mensual'?'mensual':'anual');
   var ov=document.createElement('div'); ov.className='ov pay gutter';
-  ov.innerHTML='<article class="sheet" role="dialog" aria-modal="true" aria-label="'+LX('Suscripción','Subscription')+'">'+(ended||act?'':'<button class="close" type="button" aria-label="'+LX('Cerrar','Close')+'">✕</button>')+
-    '<header class="pw-h"><div class="pw-orb">'+logo(26)+'</div><div><p class="eyebrow">'+(act?LX('Tu periodo de prueba','Your trial'):LX('Tu suscripción','Your subscription'))+'</p><h2 class="pw-t">'+(act?LX('Activa tu prueba','Start your trial'):(ended?LX('Continúa tu ruta','Continue your path'):LX('Elige tu plan','Choose your plan')))+'</h2></div></header><p class="paytext pw-msg" id="pt"></p>'+
+  ov.innerHTML='<article class="sheet" role="dialog" aria-modal="true" aria-label="'+LX('Suscripción','Subscription')+'">'+(ended||act||cero?'':'<button class="close" type="button" aria-label="'+LX('Cerrar','Close')+'">✕</button>')+
+    '<header class="pw-h"><div class="pw-orb">'+logo(26)+'</div><div><p class="eyebrow">'+(act?LX('Tu periodo de prueba','Your trial'):LX('Tu suscripción','Your subscription'))+'</p><h2 class="pw-t">'+(act?LX('Activa tu prueba','Start your trial'):cero?LX('Suscríbete','Subscribe'):(ended?LX('Continúa tu ruta','Continue your path'):LX('Elige tu plan','Choose your plan')))+'</h2></div></header><p class="paytext pw-msg" id="pt"></p>'+
     '<div class="plans pw-plans" role="radiogroup" aria-label="Plan">'+
       '<button type="button" class="plan" role="radio" data-p="mensual" aria-pressed="'+(S.plan==='mensual')+'"><span class="pw-dot" aria-hidden="true"></span><span class="mono">'+LX('Mensual','Monthly')+'</span><b>$'+fmtP(c.priceM)+'</b><small>'+LX('USD al mes','USD a month')+'</small>'+pr('mensual')+'</button>'+
       '<button type="button" class="plan" role="radio" data-p="anual" aria-pressed="'+(S.plan!=='mensual')+'"><span class="pw-dot" aria-hidden="true"></span><span class="mono">'+LX('Anual','Annual')+(pwSave()>0?' <em class="pw-save">'+LX('Ahorras ','Save ')+pwSave()+'%</em>':'')+'</span><b>$'+fmtP(c.priceA)+'</b><small>'+LX('USD al año · $','USD a year · $')+fmtP(Math.round(c.priceA/12*100)/100)+LX(' al mes',' a month')+'</small>'+pr('anual')+'</button></div>'+
@@ -3554,7 +3620,7 @@ function paywall(){
       (c.payPayphone?(c.payPaypal&&of0.dias>0&&!c.payPayphoneRec?'<p class="pw-or">'+LX('O paga hoy tu primer periodo con tarjeta (sin periodo de prueba):','Or pay your first period today by card (no trial):')+'</p>':'')+'<button class="pw-card" id="sub" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg><span>'+LX('Tarjeta de crédito o débito','Credit or debit card')+'</span><i class="pw-pph">payphone</i></button>':'')+
       (c.payPayphone||c.payPaypal?'</div>'+(pwRecTxt()?'<p class="pw-rec" id="pwRec" role="note">'+pwRecTxt()+'</p>':'')+'<p class="pw-fine"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>'+LX('Pago seguro. Áurea no ve ni guarda los datos de tu tarjeta.','Secure payment. Áurea never sees or stores your card details.')+(c.payPaypal&&of0.dias>0?LX(' Con PayPal puedes usar tu tarjeta de crédito o débito, aunque no tengas cuenta de PayPal.',' With PayPal you can use your credit or debit card, even without a PayPal account.'):'')+(c.payPayphone&&!c.payPayphoneRec?LX(' Con Payphone pagas solo el periodo elegido, sin renovación automática.',' With Payphone you pay only for the chosen period, with no automatic renewal.'):'')+' <a href="terminos.html#'+LX('cobros-recurrentes','recurring-charges')+'" target="_blank" rel="noopener">'+LX('Términos y cobros recurrentes','Terms and recurring charges')+'</a></span></p>':'<p class="note">'+LX('Muy pronto podrás suscribirte aquí con tarjeta o PayPal.','Very soon you will be able to subscribe here with a card or PayPal.')+'</p>')+
       '<p class="note err" id="payErr" hidden></p>')+
-    (act?'<p class="pw-fine" style="justify-content:center"><button type="button" class="pw-promo-link" id="pwOut">'+LX('Cerrar sesión','Sign out')+'</button></p>':'')+'</article>';
+    (act||cero?'<p class="pw-fine" style="justify-content:center"><button type="button" class="pw-promo-link" id="pwOut">'+LX('Cerrar sesión','Sign out')+'</button></p>':'')+'</article>';
   document.body.appendChild(ov); document.body.style.overflow='hidden';
   function cerrar(){ ov.remove(); document.body.style.overflow=''; }
   var cl=ov.querySelector('.close'); if(cl) cl.onclick=cerrar;
@@ -3581,7 +3647,7 @@ function paywall(){
       .catch(function(e){ b.disabled=false; b.innerHTML=b._h; er.textContent=LANG==='en'?'I could not open the payment. Please try again.':((e&&e.message)||'No pude abrir el pago. Intenta de nuevo.'); er.hidden=false; });
   };
   
-  var msg= act ? LX(n+', tu ruta está lista. Elige tu plan y registra tu tarjeta para activar '+diasTxt(of0.dias)+' de prueba. Hoy no se cobra nada y puedes cancelar antes de que termine.',n+', your path is ready. Choose your plan and add your card to start your trial of '+diasTxt(of0.dias)+'. Nothing is charged today and you can cancel before it ends.')
+  var msg= cero ? LX(n+', tu ruta está lista. Elige tu plan y suscríbete para empezar. Puedes cancelar cuando quieras.',n+', your path is ready. Choose your plan and subscribe to begin. You can cancel anytime.') : act ? LX(n+', tu ruta está lista. Elige tu plan y registra tu tarjeta para activar '+diasTxt(of0.dias)+' de prueba. Hoy no se cobra nada y puedes cancelar antes de que termine.',n+', your path is ready. Choose your plan and add your card to start your trial of '+diasTxt(of0.dias)+'. Nothing is charged today and you can cancel before it ends.')
     : ended ? LX(n+', tu periodo de prueba ha terminado. Completaste '+doneCount()+' cápsulas y llegaste al nivel '+level().name+'. Para continuar tu ruta, elige tu plan.',n+', your trial has ended. You completed '+doneCount()+' capsules and reached the '+level().name+' level. To continue your path, choose your plan.') : LX(n+', estos son los planes para continuar tu ruta cuando termine tu periodo de prueba.',n+', these are the plans to continue your path when your trial ends.');
   typeText(ov.querySelector('#pt'), up(msg), 22);
 }
@@ -3743,7 +3809,7 @@ function admAppSheet(){
   });
 }
 function withUser(u,fn){ var old=S; S=u; try{ return fn(); } finally{ S=old; } }
-function uStatus(u){ return withUser(u,function(){ if(S.subscribed) return ['sub','Suscrito']; if(S._sinTarjeta) return ['end','Sin tarjeta']; if(!S.reg.registeredAt) return ['', 'Sin terminar']; return trialLeft()>0?['trial','Prueba · '+trialLeft()+' d']:['end','Prueba terminada']; }); }
+function uStatus(u){ return withUser(u,function(){ if(S._cort) return ['sub','Cortesía']; if(S.subscribed) return ['sub','Suscrito']; if(S._sinTarjeta) return ['end','Sin tarjeta']; if(!S.reg.registeredAt) return ['', 'Sin terminar']; return trialLeft()>0?['trial','Prueba · '+trialLeft()+' d']:['end','Prueba terminada']; }); }
 function uList(){ var u=users(); return Object.keys(u).map(function(k){return u[k];}).filter(function(x){ return x&&x.reg; }).sort(function(a,b){ return (b.reg.registeredAt||0)-(a.reg.registeredAt||0); }); }
 function fdate(t){ return t?new Date(t).toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'}):'—'; }
 var capsSync=false;
@@ -3821,10 +3887,14 @@ function userDetail(key){
     '<section><h3>Ruta y avance</h3>'+(info?row('Ruta',u.diag.months+' meses · '+info.tot+' semanas')+row('Pilar prioritario',PILLARS[u.diag.focus]?PILLARS[u.diag.focus].name:'—')+row('Semana actual',info.wk+' de '+info.tot)+row('Nivel',info.lv)+row('Cápsulas completadas',info.caps)+row('Prácticas hechas',info.pr)+row('Puntos',info.pts):'<p class="muted">Aún no termina el diagnóstico.</p>')+
       row('Suscripción',u.subscribed?'Activa · plan '+u.plan:'No')+'</section></div>'+
     (u.diag&&u.diag.months?'<h3 class="ad-h3">Rueda de la vida</h3><div class="ad-radar">'+withUser(u,function(){ var h=S.wheelHist&&S.wheelHist.length; return radarSVG(h?[{w:wheelStart().w,cls:'rd-ghost'},{w:wheelNow().w,cls:'rd-b'}]:[{w:wheelNow().w,cls:'rd-b'}],{label:'Rueda de la vida'})+(h?'<p class="wc-gap">Línea punteada: al empezar. Color: última evaluación ('+fdateL(wheelNow().t)+').</p>':''); })+'</div>':'')+'<h3 class="ad-h3">Respuestas del diagnóstico</h3><div class="aqas">'+diagAnswers(u)+'</div>'+
-    '<div class="m-act ad-act"><button type="button" class="btn btn-ghost ad-del" id="adDel">Eliminar usuario</button><button type="button" class="btn btn-ghost" id="adExt">Extender prueba 7 días</button></div>',
+    '<div class="m-act ad-act"><button type="button" class="btn btn-ghost ad-del" id="adDel">Eliminar usuario</button><button type="button" class="btn btn-ghost" id="adExt">Extender prueba 7 días</button>'+(cloud()&&(u._cort||!u.subscribed)?'<button type="button" class="btn btn-ghost" id="adCort">'+(u._cort?'Quitar acceso de cortesía':'Dar acceso de cortesía')+'</button>':'')+'</div>'+(cloud()?'<p class="muted" style="font-size:.82rem;margin-top:.6em">Acceso de cortesía: la persona usa toda la app sin suscribirse ni registrar tarjeta (por ejemplo, cuentas de prueba o invitados). Se puede quitar cuando quieras.</p>':''),
   function(ov,close){
     ov.querySelector('.sheet').classList.add('wide');
     if(cloud()){
+      var ac=ov.querySelector('#adCort'); if(ac) ac.onclick=function(){ var dar=!u._cort, now=Date.now();
+        askOk(dar?'Dar acceso de cortesía':'Quitar acceso de cortesía',dar?tc(r.name)+' podrá usar toda la app sin suscribirse ni registrar tarjeta.':tc(r.name)+' volverá a necesitar una suscripción para usar la app.',dar?'Dar acceso':'Quitar acceso',function(){
+          FB.f.setDoc(FB.f.doc(FB.db,'subs',u._id),dar?{cortesia:true,active:true,enPrueba:false,currentPeriodEnd:4102444800000,updatedAt:now}:{cortesia:false,active:false,currentPeriodEnd:now,updatedAt:now},{merge:true})
+          .then(function(){ close(); adminPanel('usuarios'); toast(dar?'Acceso de cortesía activado.':'Acceso de cortesía retirado.'); }).catch(function(e){ toast(fbErr(e)); }); }); };
       /* Se parte del documento original (no de la copia normalizada que muestra el panel) para no alterar otros datos de la persona */
       ov.querySelector('#adExt').onclick=function(){ var id=u._id;
         fnCall('adminCuentas',{accion:'extender',uid:id,dias:7}).then(function(){ close(); adminPanel('usuarios'); toast('Se agregaron 7 días de prueba.'); }).catch(function(e0){ var c0=String(e0&&e0.code||'');
@@ -4522,7 +4592,7 @@ function admConfig(m){
   var c=cfg();
   m.innerHTML='<div class="adm-h"><div><p class="eyebrow">Panel de administración</p><h1>Configuración</h1></div></div>'+
     '<div class="agrid ag2"><section class="pcard"><h2>Periodo de prueba y planes</h2><form class="login mform" id="cf1" novalidate>'+
-      fld('cf-days','Días de prueba',c.trialDays,'number','min="1" max="365" inputmode="numeric"')+
+      fld('cf-days','Días de prueba (0 = sin prueba: se pide suscribirse de inmediato)',c.trialDays,'number','min="0" max="365" inputmode="numeric"')+
       '<div class="m2">'+fld('cf-pm','Plan mensual (USD)',fmtP(c.priceM),'text','inputmode="decimal"')+fld('cf-pa','Plan anual (USD)',fmtP(c.priceA),'text','inputmode="decimal"')+'</div>'+fld('cf-iva','IVA incluido en el precio (%)',c.payIva!=null?c.payIva:15,'number','min="0" max="30" inputmode="numeric"')+
       '<div class="ia-sw"><input type="checkbox" id="cf-pph"'+(c.payPayphone?' checked':'')+'><label for="cf-pph">Pago con tarjeta por Payphone (Ecuador)</label></div>'+
       '<div class="ia-sw"><input type="checkbox" id="cf-pphr"'+(c.payPayphoneRec?' checked':'')+'><label for="cf-pphr">Payphone con cobro recurrente (actívalo solo cuando Payphone apruebe Suscripciones)</label></div>'+
@@ -4535,7 +4605,7 @@ function admConfig(m){
   function num(v){ return parseFloat(String(v).replace(/\s/g,'').replace(',','.')); }
   m.querySelector('#cf1').onsubmit=function(e){ e.preventDefault(); var er=m.querySelector('#cf1e');
     var d=parseInt(m.querySelector('#cf-days').value,10), pm=num(m.querySelector('#cf-pm').value), pa=num(m.querySelector('#cf-pa').value);
-    if(!(d>=1&&d<=365)){ er.textContent='Los días de prueba deben estar entre 1 y 365.'; return; }
+    if(!(d>=0&&d<=365)){ er.textContent='Los días de prueba deben estar entre 0 y 365.'; return; }
     if(!(pm>0)||!(pa>0)){ er.textContent='Escribe precios válidos, por ejemplo 9,99.'; return; }
     var iva=parseInt(m.querySelector('#cf-iva').value,10); if(!(iva>=0&&iva<=30)){ er.textContent='El IVA debe estar entre 0 y 30.'; return; }
     pm=Math.round(pm*100)/100; pa=Math.round(pa*100)/100;
@@ -4754,7 +4824,7 @@ function payReturn(){
 }
 function loadSettings(){
   return FB.f.getDoc(FB.f.doc(FB.db,'settings','app')).then(function(d){ if(!d.exists()) return; var v=d.data(), cc=jget(CKEY,{});
-    ['trialDays','priceM','priceA'].forEach(function(k){ if(+v[k]>0) cc[k]=+v[k]; }); if(v.payIva!=null) cc.payIva=+v.payIva; cc.payPayphone=!!v.payPayphone; cc.payPayphoneRec=!!v.payPayphoneRec; cc.payPaypal=!!v.payPaypal; cc.trialCard=!!v.trialCard; ANIM_KEYS.forEach(function(k){ if(v[k]!=null && +v[k]>=0) cc[k]=+v[k]; }); AI_KEYS.forEach(function(k){ if(v[k]!=null) cc[k]=v[k]; }); jset(CKEY,cc); AN=null; }).catch(function(){});
+    ['priceM','priceA'].forEach(function(k){ if(+v[k]>0) cc[k]=+v[k]; }); if(v.trialDays!=null&&+v.trialDays>=0) cc.trialDays=+v.trialDays; if(v.payIva!=null) cc.payIva=+v.payIva; cc.payPayphone=!!v.payPayphone; cc.payPayphoneRec=!!v.payPayphoneRec; cc.payPaypal=!!v.payPaypal; cc.trialCard=!!v.trialCard; ANIM_KEYS.forEach(function(k){ if(v[k]!=null && +v[k]>=0) cc[k]=+v[k]; }); AI_KEYS.forEach(function(k){ if(v[k]!=null) cc[k]=v[k]; }); jset(CKEY,cc); AN=null; }).catch(function(){});
 }
 function cloudInit(){
   if(!FBC) return Promise.resolve();
@@ -4836,7 +4906,7 @@ function cloudLoadAll(){
   return FB.f.getDocs(FB.f.collection(FB.db,'subs')).then(function(q){ q.forEach(function(d){ SUBS[d.id]=d.data()||{}; }); }).catch(function(){})
   .then(function(){ return FB.f.getDocs(FB.f.collection(FB.db,'users')); }).then(function(snap){ var all={};
     snap.forEach(function(d){ var s=cleanState(unpack(d)), em=String((d.data()||{}).email||''); if(s&&s.reg&&(em||s.reg.email)){ s._id=d.id; if(em) s.reg.email=em;
-      var sb=SUBS[d.id]||{}; s.subscribed=sb.active===true&&!(sb.enPrueba&&sb.trialEnd>Date.now())&&!(sb.currentPeriodEnd&&sb.currentPeriodEnd<Date.now()); if(s.subscribed&&sb.plan) s.plan=sb.plan; if(typeof sb.trialEnd==='number') s._te=sb.trialEnd; else if(cfg().trialCard&&!s.subscribed) s._sinTarjeta=true; if(sb.promo) s._promo=sb.promo.codigo;
+      var sb=SUBS[d.id]||{}; s.subscribed=sb.active===true&&!(sb.enPrueba&&sb.trialEnd>Date.now())&&!(sb.currentPeriodEnd&&sb.currentPeriodEnd<Date.now()); if(s.subscribed&&sb.plan) s.plan=sb.plan; if(typeof sb.trialEnd==='number') s._te=sb.trialEnd; else if(cfg().trialCard&&!s.subscribed) s._sinTarjeta=true; if(sb.promo) s._promo=sb.promo.codigo; if(sb.cortesia===true) s._cort=true;
       all[mailKey(s.reg.email)]=s; } }); admCache=all; });
 }
 function cloudAdminOk(){ return cloud() && fbUser && isAdmEmail(fbUser.email) && fbUser.emailVerified; }

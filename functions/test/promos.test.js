@@ -47,3 +47,9 @@ test("Oferta: descuento en los primeros cobros o en todos", () => {
   assert.strictEqual(t.desc, 77.59);
   assert.strictEqual(t.ciclos, 0);
 });
+
+test("Oferta: con 0 días de prueba en Configuración no hay prueba (se cobra desde el inicio)", () => {
+  const o = calcularOferta("mensual", Object.assign({}, S, { trialDays: 0 }), {}, AHORA);
+  assert.strictEqual(o.dias, 0);
+  assert.strictEqual(calcularOferta("mensual", Object.assign({}, S, { trialDays: undefined }), {}, AHORA).dias, 30);
+});
