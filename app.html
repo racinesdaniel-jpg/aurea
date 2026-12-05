@@ -2136,7 +2136,7 @@ function fasesScreen(sel){
   function show(k,anim){ cur=k; var p=P[k-1], A=testAbout();
     el.querySelectorAll('.fz-card').forEach(function(b){ b.setAttribute('aria-pressed',String(+b.dataset.n===k)); });
     var body='<p class="fz-dp">'+esc(p.desc)+'</p>';
-    if(k===1) body+='<div class="fz-info"><p>'+esc(A.what)+'</p><div class="fz-rec"><b>'+LX('Puedes repetirlo','You can repeat it')+'</b><p>'+esc(A.repeat)+' '+esc(A.when)+'</p></div><p class="fz-time">'+esc(A.time)+'</p></div>';
+    if(k===1) body+='<div class="fz-info"><div class="fz-rec"><b>'+LX('Puedes repetirlo','You can repeat it')+'</b><p>'+esc(A.repeat)+' '+esc(A.when)+'</p></div><p class="fz-time">'+esc(A.time)+'</p></div>';
     else body+='<ul class="fz-tabs">'+p.tabs.map(function(t){ return '<li>'+phIcon(t[0],20)+'<div><b>'+esc(t[1])+'</b><span>'+esc(t[2])+'</span></div></li>'; }).join('')+'</ul>';
     if(k===2) body+='<p class="fz-note">'+(done?LX('Antes, dos preguntas: qué días y cuánto tiempo puedes dedicarle, y qué meta quieres lograr.','First, two questions: which days and how much time you can give it, and what goal you want to reach.'):LX('Se abre cuando completas el TEST, porque tu ruta se arma con tus resultados.','It opens once you complete the TEST, because your path is built from your results.'))+'</p>';
     if(k===3) body+='<p class="fz-note">'+LX('Se abren cuando tu ruta está lista. Después puedes usarlas cuando quieras.','They open once your path is ready. After that you can use them whenever you like.')+'</p>';
