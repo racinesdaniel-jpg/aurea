@@ -30,7 +30,10 @@ test("Oferta: cuenta nueva con tarjeta obligatoria recibe los días de prueba de
 test("Oferta: el código Almeida&Consultores da 60 días antes del primer cobro, una sola vez", () => {
   const sub = { promo: { codigo: "ALMEIDA&CONSULTORES", tipo: "prueba", dias: 60 } };
   assert.strictEqual(calcularOferta("anual", S, sub, AHORA).dias, 60);
-  assert.strictEqual(calcularOferta("anual", S, { ...sub, pruebaUsada: true }, AHORA).dias, 0);
+  assert.strictEqual(calcularOferta("anual", S, { ...sub, pruebaUsada: true, promoPruebaUsada: true }, AHORA).dias, 0);
+  // Ya usada con PayPal antes de existir promoPruebaUsada
+  const viejo = { promo: { ...sub.promo, at: AHORA - 90 * DIA }, pruebaUsada: true, paypalSub: "I-1", trialEnd: AHORA - 20 * DIA };
+  assert.strictEqual(calcularOferta("anual", S, viejo, AHORA).dias, 0);
 });
 
 test("Oferta: con una prueba vigente, el primer cobro espera a que termine", () => {
@@ -46,4 +49,16 @@ test("Oferta: descuento en los primeros cobros o en todos", () => {
   const t = calcularOferta("anual", S, { promo: { tipo: "descuento", pct: 20, ciclos: 0 }, promoCobros: 9 }, AHORA);
   assert.strictEqual(t.desc, 77.59);
   assert.strictEqual(t.ciclos, 0);
+});
+
+test("Oferta: con 0 días de prueba en Configuración no hay prueba (se cobra desde el inicio)", () => {
+  const o = calcularOferta("mensual", Object.assign({}, S, { trialDays: 0 }), {}, AHORA);
+  assert.strictEqual(o.dias, 0);
+  assert.strictEqual(calcularOferta("mensual", Object.assign({}, S, { trialDays: undefined }), {}, AHORA).dias, 30);
+});
+
+test("Oferta: un código de prueba vale aunque Configuración tenga 0 días o la cuenta ya haya pagado o probado antes", () => {
+  const promo = { codigo: "AUREAMENTOR-DICIEMBRE2025", tipo: "prueba", dias: 30, at: AHORA - DIA };
+  assert.strictEqual(calcularOferta("mensual", { ...S, trialDays: 0 }, { promo }, AHORA).dias, 30);
+  assert.strictEqual(calcularOferta("mensual", { ...S, trialDays: 0 }, { promo, pruebaUsada: true, trialEnd: AHORA - 5 * DIA }, AHORA).dias, 30);
 });

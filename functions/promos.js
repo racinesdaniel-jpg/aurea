@@ -35,15 +35,17 @@ const conDescuento = (precio, pct) => Math.round(precio * (100 - pct)) / 100;
    precio = precio normal del plan; desc = precio con descuento (o null); ciclos = cobros con descuento (0 = todos).
    Reglas de la prueba:
    - Si ya tiene una prueba vigente (de antes o de un código sin tarjeta), el primer cobro espera a que termine.
-   - Si no, un código de prueba da sus días (una sola vez por cuenta).
+   - Si no, un código de prueba da sus días (una sola vez por cuenta: promoPruebaUsada), aunque la cuenta ya haya tenido otra prueba.
    - Si no, con «pedir tarjeta» activo, la cuenta que nunca tuvo prueba recibe los días de prueba de Configuración. */
 function calcularOferta(plan, s, sub, ahora) {
   const precio = plan === "anual" ? +s.priceA : +s.priceM;
   const promo = sub.promo || null;
   let dias = 0;
+  // Prueba de código ya usada (o usada con PayPal antes de existir promoPruebaUsada)
+  const promoUsada = !!sub.promoPruebaUsada || !!(promo && sub.pruebaUsada && sub.paypalSub && typeof sub.trialEnd === "number" && sub.trialEnd > (+promo.at || 0));
   if (typeof sub.trialEnd === "number" && sub.trialEnd > ahora) dias = Math.ceil((sub.trialEnd - ahora) / DIA);
-  else if (!sub.pruebaUsada && promo && promo.tipo === "prueba" && !promo.sinTarjeta) dias = Math.round(+promo.dias);
-  else if (!sub.pruebaUsada && s.trialCard && sub.trialEnd == null) dias = Math.round(+s.trialDays || 30);
+  else if (!promoUsada && promo && promo.tipo === "prueba" && !promo.sinTarjeta) dias = Math.round(+promo.dias);
+  else if (!sub.pruebaUsada && s.trialCard && sub.trialEnd == null) dias = Math.round(s.trialDays != null ? +s.trialDays : 30);
   dias = Math.max(0, Math.min(365, dias || 0));
   let desc = null, ciclos = 0;
   if (promo && promo.tipo === "descuento" && +promo.pct > 0 && +promo.pct < 100) {
@@ -75,7 +77,8 @@ exports.canjearCodigo = onCall({ region: "us-central1", maxInstances: 5, timeout
     const e = estadoCodigo(p, ahora);
     if (e) throw new HttpsError("failed-precondition", ({ vencido: T("Este código ya venció.", "This code has expired."), agotado: T("Este código ya no tiene cupos.", "This code has no uses left.") })[e] || T("Ese código no existe.", "That code does not exist."));
     const activa = sub.active === true && !sub.enPrueba && !(sub.currentPeriodEnd && sub.currentPeriodEnd < ahora);
-    if (p.tipo === "prueba" && (activa || sub.enPrueba || sub.pruebaUsada)) throw new HttpsError("failed-precondition", T("Este código es para cuentas que aún no empiezan su suscripción.", "This code is for accounts that have not started their subscription yet."));
+    // Un código de prueba sirve a cualquier cuenta sin suscripción pagada activa (aunque ya haya tenido una prueba o la prueba de Configuración sea de 0 días).
+    if (p.tipo === "prueba" && activa) throw new HttpsError("failed-precondition", T("Este código es para cuentas que aún no empiezan su suscripción.", "This code is for accounts that have not started their subscription yet."));
     const promo = { codigo, tipo: p.tipo, at: ahora };
     if (p.tipo === "prueba") { promo.dias = Math.round(+p.dias); promo.sinTarjeta = !!p.sinTarjeta || !cfg.trialCard; }
     else { promo.pct = +p.pct; promo.ciclos = Math.max(0, Math.round(+p.ciclos || 0)); }
