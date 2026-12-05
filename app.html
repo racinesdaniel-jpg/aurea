@@ -2502,7 +2502,7 @@ function diasTxt(d){ return d%30===0&&d<=360?(d===30?LX('un mes','one month'):(L
 /* Lo que verá la persona antes de pagar (el servidor calcula la oferta definitiva con las mismas reglas) */
 function ofertaLocal(plan){ var c=cfg(), sub=SUB||{}, pr=sub.promo||null, now=Date.now(), precio=plan==='anual'?+c.priceA:+c.priceM, dias=0, desc=null, ciclos=0;
   if(typeof sub.trialEnd==='number'&&sub.trialEnd>now) dias=Math.ceil((sub.trialEnd-now)/864e5);
-  else if(!sub.pruebaUsada&&pr&&pr.tipo==='prueba'&&!pr.sinTarjeta) dias=Math.round(+pr.dias);
+  else if(!(sub.promoPruebaUsada||(pr&&sub.pruebaUsada&&sub.paypalSub&&typeof sub.trialEnd==='number'&&sub.trialEnd>(+pr.at||0)))&&pr&&pr.tipo==='prueba'&&!pr.sinTarjeta) dias=Math.round(+pr.dias);
   else if(!sub.pruebaUsada&&c.trialCard&&sub.trialEnd==null) dias=Math.round(c.trialDays!=null?+c.trialDays:30);
   if(pr&&pr.tipo==='descuento'){ var h=+sub.promoCobros||0; ciclos=Math.round(+pr.ciclos||0); if(!ciclos||h<ciclos){ desc=Math.round(precio*(100-pr.pct))/100; if(ciclos) ciclos-=h; } else ciclos=0; }
   return {precio:precio,dias:Math.max(0,Math.min(365,dias)),desc:desc,ciclos:ciclos}; }
@@ -3603,7 +3603,9 @@ function pwPromoHtml(){ var pr=SUB&&SUB.promo; if(!cloud()) return '';
 function paywall(){
   if(document.querySelector('.ov.pay')) return;
   var n=S.reg.name, act=needCard(), ended=!act&&trialLeft()<=0, c=cfg();
-  var cero=(act&&ofertaLocal(S.plan==='mensual'?'mensual':'anual').dias<=0)||(ended&&c.trialDays<=0&&!(SUB&&SUB.enPrueba)); if(cero) act=false; /* 0 días de prueba: solo se pide suscribirse */
+  var dOf=ofertaLocal(S.plan==='mensual'?'mensual':'anual').dias;
+  if(!act&&cloud()&&!S.subscribed&&dOf>0&&SUB&&SUB.promo&&SUB.promo.tipo==='prueba'&&!SUB.promo.sinTarjeta&&!(typeof SUB.trialEnd==='number'&&SUB.trialEnd>Date.now())){ act=true; ended=false; } /* código de prueba con tarjeta: se registra la tarjeta y empieza la prueba */
+  var cero=(act&&dOf<=0)||(ended&&dOf<=0&&c.trialDays<=0&&!(SUB&&SUB.enPrueba)); if(cero) act=false; /* 0 días de prueba: solo se pide suscribirse */
   function pr(plan){ var o=ofertaLocal(plan); return o.desc!=null?'<small class="pw-dsc">'+LX('Con tu código: $'+fmtP(o.desc)+(o.ciclos?(o.ciclos===1?' el primer cobro':' los primeros '+o.ciclos+' cobros'):''),'With your code: $'+fmtP(o.desc)+(o.ciclos?(o.ciclos===1?' the first charge':' the first '+o.ciclos+' charges'):''))+'</small>':''; }
   var of0=ofertaLocal(S.plan==='mensual'?'mensual':'anual');
   var ov=document.createElement('div'); ov.className='ov pay gutter';

@@ -290,6 +290,8 @@ async function ppSync(subId, uidEsperado) {
   const d = { provider: "paypal", paypalSub: subId, paypalStatus: s.status, plan: k.plan,
     active: activa || fin > Date.now(), currentPeriodEnd: fin, autoRenew: activa, enPrueba, updatedAt: Date.now() };
   if (k.dias > 0 || k.descCents != null) d.pruebaUsada = true;
+  // La prueba de un código promocional se usa una sola vez
+  if (k.dias > 0 && cur.promo && cur.promo.tipo === "prueba" && !cur.promo.sinTarjeta) d.promoPruebaUsada = true;
   if (k.descCents != null && cur.paypalSub !== subId) d.promoCobros = Math.max(+cur.promoCobros || 0, k.ciclos);
   // Durante la prueba, su fin es el día del primer cobro (lo usan las reglas de las cápsulas y el Mentor)
   if (enPrueba) d.trialEnd = next || (cur.paypalSub === subId && cur.trialEnd) || fin;
