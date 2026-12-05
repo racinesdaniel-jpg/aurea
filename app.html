@@ -1441,6 +1441,17 @@ body{background:var(--bg)}
 .dk-h small{font-size:.66rem}
 .dk-h b{font-size:1.5rem}
 @media (max-width:820px){.dk-h i{width:30px;height:30px;font-size:1rem}.dk-h b{font-size:.78rem}}
+.wf-scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin-top:4px}
+.wf-n{aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);color:#E6E9F5;font:600 1.05rem var(--f-body);cursor:pointer;transition:background .2s,border-color .2s,transform .15s,box-shadow .2s;animation:cqPop .4s calc(var(--k)*.03s) backwards}
+.wf-n:hover{border-color:rgba(255,255,255,.5);transform:translateY(-2px)}
+.wf-n[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#06221D;box-shadow:0 0 22px rgba(47,211,179,.45);transform:scale(1.08)}
+.wf-leg{display:flex;justify-content:space-between;gap:12px;font-size:.82rem;color:var(--muted)}
+.wf-dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.wf-dots span{display:inline-flex;align-items:center;gap:6px;padding:.35em .8em .35em .4em;border-radius:999px;border:1px solid rgba(255,255,255,.1);font-size:.76rem;color:var(--muted);transition:border-color .3s,color .3s,background .3s}
+.wf-dots i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-weight:700;background:rgba(255,255,255,.06);color:#fff}
+.wf-dots .ok{color:#E6E9F5;border-color:rgba(47,211,179,.4)}.wf-dots .ok i{background:var(--accent);color:#06221D}
+.wf-dots .cur{color:#fff;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.06)}
+@media (max-width:560px){.wf-scale{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.wf-n{font-size:1.15rem}}
 /* ---- Inicio: las tres fases ---- */
 @media (min-width:980px){.banner.hb{grid-template-columns:1fr minmax(0,.85fr);align-items:center}}
 .hb-next{border-radius:20px;padding:18px 20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);display:grid;gap:6px;justify-items:start;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -2103,7 +2114,8 @@ function fdateL(t){ return t?new Date(t).toLocaleDateString(LOC,{day:'numeric',m
 /* Volver a evaluar la rueda: se guarda en el historial y la ruta pendiente se reordena */
 function reWheel(){
   var tmp={};
-  runSteps({phase:LX('Tu rueda de la vida','Your wheel of life'),steps:[{key:'_i',type:'info',q:LX('Veamos cómo está hoy tu rueda, '+S.reg.name+'.','Let’s see how your wheel looks today, '+S.reg.name+'.'),hint:LX('Son las mismas 8 preguntas del inicio. Responde según cómo te sientes ahora, con lo primero que te venga a la mente.','They are the same 8 questions from the start. Answer according to how you feel now, with the first thing that comes to mind.'),cta:LX('Comenzar','Begin')}].concat(wheelSteps()),store:tmp,onBackFirst:function(){ renderApp('rueda'); },
+  wheelFlow({title:LX('Rueda de la vida','Wheel of life'),eyebrow:LX('TEST · Rueda de la vida','TEST · Wheel of life'),ask:LX('Veamos cómo está hoy tu rueda, '+S.reg.name+'.','Let’s see how your wheel looks today, '+S.reg.name+'.'),hint:LX('Son las mismas 8 preguntas del inicio. Responde según cómo te sientes ahora, con lo primero que te venga a la mente.','They are the same 8 questions from the start. Answer according to how you feel now, with the first thing that comes to mind.'),store:tmp,
+    onClose:function(){ renderApp('rueda'); window.scrollTo(0,0); },
     onDone:function(){
       var w=wheelFrom(tmp); S.wheelHist=(S.wheelHist||[]).concat([{t:Date.now()+S.dayOffset*86400000,w:w}]);
       reorderRoute(w); save(); renderApp('rueda'); window.scrollTo(0,0);
@@ -2254,10 +2266,45 @@ function fasesScreen(sel){
   typeText(el.querySelector('#fzH'),ruta?LX('Tu ruta está lista, '+n+'.','Your path is ready, '+n+'.'):done?LX('Muy bien, '+n+'. Sigamos con la fase 2.','Well done, '+n+'. Let’s move on to phase 2.'):LX('Hola, '+n+'. Soy Áurea, tu mentor.','Hello, '+n+'. I am Áurea, your mentor.'),38);
 }
 /* Primer TEST (antes de tener ruta): queda guardado como el TEST inicial */
+/* Preguntas de la Rueda de la vida con el mismo diseño que el Cuadrante: pantalla completa oscura, paso a paso */
+function wheelFlow(o){
+  var store=o.store, N=AREAS.length, i=-1;
+  var ov=document.createElement('div'); ov.className='ov cq-ov wf-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label',o.title);
+  ov.innerHTML='<div class="cq-glow" aria-hidden="true"></div><div class="cq-top-b"><span class="cq-tc">'+navIcon('rueda')+esc(o.title)+'</span><div class="cq-prog"><i></i></div><button type="button" class="cq-x" aria-label="'+LX('Cerrar','Close')+'">✕</button></div><div class="cq-stage"></div>';
+  document.body.appendChild(ov); document.body.style.overflow='hidden';
+  var stage=ov.querySelector('.cq-stage'), prog=ov.querySelector('.cq-prog i');
+  function off(){ document.removeEventListener('keydown',key); ov.remove(); document.body.style.overflow=''; }
+  function close(){ off(); o.onClose(); }
+  function key(e){ if(e.key==='Escape'){ close(); return; } if(i<0||e.target.tagName==='INPUT') return; var n=e.key==='0'?10:+e.key; if(n>=1&&n<=10) pick(n); }
+  document.addEventListener('keydown',key);
+  ov.querySelector('.cq-x').onclick=close;
+  function dots(){ return '<div class="wf-dots">'+AREAS.map(function(a,k){ var v=store['w_'+a.k]; return '<span class="'+(k===i?'cur':v!=null?'ok':'')+'"><i>'+(v!=null?v:'')+'</i>'+esc(a.n)+'</span>'; }).join('')+'</div>'; }
+  function intro(){ i=-1; prog.style.width='3%';
+    stage.innerHTML='<div class="cq-pane"><p class="cq-eb">'+esc(o.eyebrow)+'</p><h2 class="cq-qt" id="wfQ"></h2><p class="cq-hint">'+esc(o.hint)+'</p>'+dots()+'<button type="button" class="btn cq-next" id="wfGo">'+LX('Comenzar','Begin')+' <span aria-hidden="true">→</span></button></div>';
+    typeText(stage.querySelector('#wfQ'),o.ask,30); stage.querySelector('#wfGo').onclick=function(){ show(0); }; }
+  function show(k){ i=k; var a=AREAS[k], v=store['w_'+a.k]; prog.style.width=Math.round(8+86*k/N)+'%';
+    var q=a.q;
+    stage.innerHTML='<div class="cq-pane wf-pane"><p class="cq-eb">'+LX('Pregunta ','Question ')+(k+1)+LX(' de ',' of ')+N+' · '+esc(a.n)+'</p><h2 class="cq-qt" id="wfQ"></h2><p class="cq-hint">'+esc(a.h)+'</p>'+
+      '<div class="wf-scale" role="group" aria-label="'+LX('Del 1 al 10','From 1 to 10')+'">'+[1,2,3,4,5,6,7,8,9,10].map(function(n){ return '<button type="button" class="wf-n" style="--k:'+n+'" data-v="'+n+'" aria-pressed="'+(v===n)+'">'+n+'</button>'; }).join('')+'</div>'+
+      '<div class="wf-leg"><span>1 · '+esc(a.lo)+'</span><span>'+esc(a.hi)+' · 10</span></div>'+dots()+
+      '<div class="cq-rb"><button type="button" class="cq-undo" id="wfBack">← '+(k?LX('Pregunta anterior','Previous question'):LX('Volver','Back'))+'</button>'+(v!=null?'<button type="button" class="btn cq-next" id="wfNx">'+(k+1<N?LX('Siguiente','Next'):LX('Ver mi rueda','See my wheel'))+' <span aria-hidden="true">→</span></button>':'')+'</div></div>';
+    typeText(stage.querySelector('#wfQ'),LX('Del 1 al 10: ','From 1 to 10: ')+q.charAt(0).toLowerCase()+q.slice(1),30);
+    stage.querySelectorAll('.wf-n').forEach(function(b){ b.onclick=function(){ pick(+b.dataset.v); }; });
+    stage.querySelector('#wfBack').onclick=function(){ if(k) show(k-1); else intro(); };
+    var nx=stage.querySelector('#wfNx'); if(nx) nx.onclick=function(){ adv(); };
+  }
+  var busy=false;
+  function pick(n){ if(busy||i<0) return; var a=AREAS[i]; store['w_'+a.k]=n; save();
+    stage.querySelectorAll('.wf-n').forEach(function(b){ b.setAttribute('aria-pressed',String(+b.dataset.v===n)); });
+    var sp=stage.querySelectorAll('.wf-dots span')[i]; if(sp){ sp.classList.add('ok'); sp.querySelector('i').textContent=n; }
+    busy=true; setTimeout(function(){ busy=false; adv(); },reduce?0:380); }
+  function adv(){ if(i+1<N) show(i+1); else { prog.style.width='100%'; off(); o.onDone(); } }
+  if(o.skipIntro) show(0); else intro();
+}
 function firstTest(){
   var A=testAbout();
-  runSteps({phase:LX('Fase 1 · TEST','Phase 1 · TEST'),steps:[{key:'_t',type:'info',q:LX('Tu TEST: la Rueda de la vida.','Your TEST: the Wheel of life.'),hint:A.what+' '+A.time,cta:LX('Comenzar','Begin')}].concat(wheelSteps()),store:S.diag,
-    onBackFirst:function(){ fasesScreen(1); },
+  wheelFlow({title:LX('Fase 1 · TEST','Phase 1 · TEST'),eyebrow:LX('Tu TEST · Rueda de la vida','Your TEST · Wheel of life'),ask:LX('Evalúa las 8 áreas de tu vida.','Assess the 8 areas of your life.'),hint:A.what+' '+A.time,store:S.diag,
+    onClose:function(){ fasesScreen(1); },
     onDone:function(){ applyWheel(S.diag,wheelFrom(S.diag)); S.diag.wheelAt=nowMs(); S.stage='fases'; save(); testResult(); }});
 }
 function testResult(){
