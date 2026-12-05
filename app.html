@@ -1330,13 +1330,14 @@ body{background:var(--bg)}
 .tr-side{display:grid;gap:10px;align-content:center}
 .tr-k{border:1px solid var(--line);border-radius:16px;padding:12px 16px;background:var(--surface)}
 .tr-k span{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.tr-k b{font-family:var(--f-display);font-weight:400;font-size:1.35rem}
+.tr-k b{font-family:var(--f-display);font-weight:400;font-size:1.2rem;line-height:1.3;display:block;margin-top:2px}
 .tr-rec{border-left:3px solid var(--accent);padding:10px 14px;background:var(--accent-soft);border-radius:0 14px 14px 0;text-align:left}
 .tr-rec p{margin:4px 0 0;color:var(--muted);font-size:.9rem;line-height:1.5}
 /* ---- Menú por fases ---- */
-.snav-h{margin:12px 0 2px;padding:0 14px;display:flex;align-items:center;gap:8px;font-size:.64rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7F87A8}
-.snav-h i{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:.6rem;letter-spacing:0;border:1px solid rgba(255,255,255,.25);color:#CFE9E2}
-@media (min-width:980px){.snav{gap:2px}.snav-b{padding:9px 14px}.side{gap:20px;overflow-y:auto}}
+.snav-g{display:grid;gap:1px;padding-top:10px;margin-top:8px;border-top:1px solid rgba(255,255,255,.07)}
+.snav-h{margin:0 0 4px;padding:0 12px;font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#7078A0}
+@media (min-width:980px){.snav{gap:1px}.snav-b{padding:8px 12px;gap:11px;font-size:.92rem;font-weight:500;border-radius:12px}.snav-b svg{width:18px;height:18px;opacity:.85}.snav-b[aria-current="page"]{font-weight:600}
+  .side{gap:22px;overflow-y:auto;padding:24px 16px}.side-lv{padding:12px 14px;gap:8px;border-radius:14px}.slv-top b{font-size:1.2rem}.side-lv small{font-size:.74rem}.side-trial{padding:8px 12px}}
 .bnav{grid-template-columns:repeat(4,minmax(0,1fr))}
 .bnav-b{font-size:.7rem}
 .phs-wrap{max-width:1180px;margin:0 auto;padding-top:18px;box-sizing:border-box;width:100%}
@@ -1464,7 +1465,7 @@ function cleanState(s){
     registeredAt:num(r.registeredAt,0,8.64e15,0),pw:r.pw?str(r.pw,300):''};
   Object.keys(r).forEach(function(k){ if(!(k in s.reg)) s.reg[k]=typeof r[k]==='string'?str(r[k],500):(typeof r[k]==='number'?num(r[k]):(typeof r[k]==='boolean'?r[k]:null)); });
   s.dayOffset=num(s.dayOffset,-36500,36500,0); s.subscribed=s.subscribed===true; s.plan=s.plan==='mensual'?'mensual':'anual';
-  s.stage=['reg','diag','fases','intro','building','app'].indexOf(s.stage)>=0?s.stage:'reg';
+  s.stage=['reg','diag','fases','fase3','intro','building','app'].indexOf(s.stage)>=0?s.stage:'reg';
   var d=s.diag&&typeof s.diag==='object'?s.diag:{};
   if(d.months!=null) d.months=[3,6,12].indexOf(+d.months)>=0?+d.months:null;
   if(d.focus!=null) d.focus=['s','m','v'].indexOf(d.focus)>=0?d.focus:null;
@@ -1984,6 +1985,14 @@ function avg(a){ return a.reduce(function(x,y){return x+y;},0)/a.length; }
 function pillarScores(w){ var r={}; ['s','m','v'].forEach(function(p){ r[p]=Math.round(avg(AREAS.filter(function(a){return a.p===p;}).map(function(a){return w[a.k];}))); }); return r; }
 function areasByNeed(w){ return AREAS.slice().sort(function(a,b){ return w[a.k]-w[b.k] || AREAS.indexOf(a)-AREAS.indexOf(b); }); }
 function tagsByNeed(w){ var t=[]; areasByNeed(w).forEach(function(a){ a.tags.forEach(function(x){ if(t.indexOf(x)<0) t.push(x); }); }); return t; }
+/* Áreas empatadas en el puntaje más bajo o más alto: se muestran todas */
+function lowAreas(w){ var m=Math.min.apply(null,AREAS.map(function(a){return num(w[a.k],0,10);})); return AREAS.filter(function(a){ return num(w[a.k],0,10)===m; }); }
+function highAreas(w){ var m=Math.max.apply(null,AREAS.map(function(a){return num(w[a.k],0,10);})); return AREAS.filter(function(a){ return num(w[a.k],0,10)===m; }); }
+function joinN(l){ var n=l.map(function(a){return a.n;}); return n.length<2?(n[0]||''):n.slice(0,-1).join(', ')+LX(' y ',' and ')+n[n.length-1]; }
+function lowHigh(w){ var lo=lowAreas(w), hi=highAreas(w), even=lo.length===AREAS.length;
+  var vl=num(w[lo[0].k],0,10), vh=num(w[hi[0].k],0,10);
+  return {even:even, loL:even?LX('Tus áreas','Your areas'):(lo.length>1?LX('Necesitan atención · ','Need attention · '):LX('Necesita atención · ','Needs attention · '))+vl, lo:even?LX('Todas en '+vl,'All at '+vl):joinN(lo),
+    hiL:even?LX('Equilibrio','Balance'):(hi.length>1?LX('Tus fortalezas · ','Your strengths · '):LX('Tu fortaleza · ','Your strength · '))+vh, hi:even?LX('Rueda pareja','Even wheel'):joinN(hi)}; }
 function gap(w){ var v=AREAS.map(function(a){return w[a.k];}); return Math.max.apply(null,v)-Math.min.apply(null,v); }
 /* Aplica el resultado de la rueda al diagnóstico: puntajes por pilar, retos y pilar prioritario */
 function applyWheel(d,w){
@@ -2046,10 +2055,10 @@ function histCard(T){
   return '<section class="pcard th"><h2>'+LX('Tu historial de TEST','Your TEST history')+'</h2><p class="th-s">'+LX('Promedio de tus 8 áreas en cada TEST y el cambio respecto del anterior.','The average of your 8 areas in each TEST and the change from the previous one.')+'</p><ol>'+rows+'</ol></section>';
 }
 function viewWheel(main){
-  var T=allTests(), last=T[T.length-1], nx=nextTestAt(), due=testDue(), A=testAbout(), low=areasByNeed(last.w)[0], high=areasByNeed(last.w).slice(-1)[0];
+  var T=allTests(), last=T[T.length-1], nx=nextTestAt(), due=testDue(), A=testAbout(), LH=lowHigh(last.w);
   var since=Math.max(0,Math.floor((nowMs()-last.t)/864e5)), left=Math.max(0,Math.ceil((nx-nowMs())/864e5));
   main.innerHTML=('<section class="banner wh-banner"><div class="bn-txt"><p class="eyebrow">'+LX('Fase 1 · TEST','Phase 1 · TEST')+'</p><h1>'+LX('Tu equilibrio, en una imagen.','Your balance, in one picture.')+'</h1><p class="goal">'+LX('Ocho áreas de tu vida, del 1 al 10. Tus cápsulas se ordenan según las que más atención necesitan.','Eight areas of your life, from 1 to 10. Your capsules are ordered by the ones that need the most attention.')+'</p></div>'+
-    '<div class="kpis kpis3"><div class="kpi"><span>'+LX('Necesita atención','Needs attention')+'</span><b class="kw">'+esc(low.n)+'</b></div><div class="kpi"><span>'+LX('Tu fortaleza','Your strength')+'</span><b class="kw">'+esc(high.n)+'</b></div><div class="kpi"><span>'+LX('TEST realizados','TESTs taken')+'</span><b>'+T.length+'</b></div></div></section>'+
+    '<div class="kpis kpis3"><div class="kpi"><span>'+LH.loL+'</span><b class="kw">'+esc(LH.lo)+'</b></div><div class="kpi"><span>'+LH.hiL+'</span><b class="kw">'+esc(LH.hi)+'</b></div><div class="kpi"><span>'+LX('TEST realizados','TESTs taken')+'</span><b>'+T.length+'</b></div></div></section>'+
     '<section class="pcard tst"><div class="tst-h"><div><h2>'+LX('Sobre el TEST','About the TEST')+'</h2><p>'+esc(A.what)+'</p></div><button type="button" class="btn '+(due?'btn-primary':'btn-ghost')+'" id="reWheel">'+LX('Hacer el TEST de nuevo','Take the TEST again')+'</button></div>'+
       '<div class="tst-g"><div class="tst-i"><span class="tst-ic">↻</span><b>'+LX('Repítelo cuando quieras','Repeat it whenever you like')+'</b><p>'+esc(A.repeat)+'</p></div>'+
       '<div class="tst-i"><span class="tst-ic">4</span><b>'+LX('Cada 4 semanas','Every 4 weeks')+'</b><p>'+esc(A.when)+'</p></div>'+
@@ -2093,7 +2102,7 @@ function PHASES(){ return [
   desc:LX('Es el punto de partida. Calificas del 1 al 10 ocho áreas de tu vida: paz interior, propósito, relaciones, finanzas, trabajo, salud física, descanso y emociones. Así ves cuáles están fuertes y cuáles necesitan más atención.','This is the starting point. You rate eight areas of your life from 1 to 10: inner peace, purpose, relationships, finances, work, physical health, rest and emotions. That way you see which ones are strong and which need more attention.'),
   tabs:[['rueda',LX('Rueda de la vida','Wheel of life'),LX('Tu TEST, tus resultados y tu historial.','Your TEST, your results and your history.')]]},
  {n:2,ic:'apr',name:LX('Aprendizaje','Learning'),sub:LX('Mi ruta','My path'),tag:LX('Avanza semana a semana.','Move forward week by week.'),
-  desc:LX('Con tu resultado trazo una ruta a tu medida de 3, 6 o 12 meses. Cada semana se abre una vuelta de LA espiral con tres cápsulas breves: Espíritu, Prosperidad y Vitalidad. Empiezas por las áreas que más lo necesitan.','With your result I draw a path made for you, of 3, 6 or 12 months. Each week a new turn of the spiral opens with three short capsules: Spirit, Prosperity and Vitality. You start with the areas that need it most.'),
+  desc:LX('Con tu resultado trazo una ruta a tu medida de 3, 6 o 12 meses. Cada semana se abre una vuelta de la espiral con tres cápsulas breves: Espíritu, Prosperidad y Vitalidad. Empiezas por las áreas que más lo necesitan.','With your result I draw a path made for you, of 3, 6 or 12 months. Each week a new turn of the spiral opens with three short capsules: Spirit, Prosperity and Vitality. You start with the areas that need it most.'),
   tabs:[['ruta',LX('Mi ruta','My path'),LX('Tus cápsulas de cada semana.','Your capsules for each week.')],['progreso',LX('Progreso','Progress'),LX('Tu espiral, tu nivel y tus logros.','Your spiral, your level and your achievements.')]]},
  {n:3,ic:'her',name:LX('Herramientas','Tools'),sub:LX('Diario, Mentor y Cuadrante','Journal, Mentor and Quadrant'),tag:LX('Lleva lo aprendido a tu día.','Bring what you learn into your day.'),
   desc:LX('Tres herramientas para usar todos los días, a tu ritmo. Te ayudan a ordenar tus ideas, a encontrar respuestas y a decidir qué cuidar y qué cambiar.','Three tools to use every day, at your own pace. They help you organize your thoughts, find answers and decide what to keep and what to change.'),
@@ -2113,19 +2122,22 @@ function testAbout(){ return {
 
 /* Pantalla de bienvenida (después del registro): Áurea presenta las tres fases */
 function fasesScreen(sel){
-  if(S.stage!=='fases'){ S.stage='fases'; save(); }
+  /* Con la ruta lista, esta pantalla presenta la fase 3 y desde ahí se entra a la app */
+  var ruta=!!(S.route&&S.route.length), stg=ruta?'fase3':'fases';
+  if(S.stage!==stg){ S.stage=stg; save(); }
   document.querySelectorAll('.ov').forEach(function(o){o.remove();}); document.body.style.overflow='';
-  var done=testDone(), P=PHASES(), cur=sel||(done?2:1), n=S.reg.name||'';
+  var done=testDone(), P=PHASES(), cur=sel||(ruta?3:(done?2:1)), n=S.reg.name||'';
   function st(p){ if(p.n===1) return done?['ok',LX('Completada','Completed')]:['now',LX('Empieza aquí','Start here')];
-    if(p.n===2) return done?['now',LX('Siguiente paso','Next step')]:['lock',LX('Después del TEST','After the TEST')];
-    return ['lock',done?LX('Con tu ruta lista','Once your path is ready'):LX('Después del TEST','After the TEST')]; }
+    if(p.n===2) return ruta?['ok',LX('Ruta lista','Path ready')]:(done?['now',LX('Siguiente paso','Next step')]:['lock',LX('Después del TEST','After the TEST')]);
+    return ruta?['now',LX('Siguiente paso','Next step')]:['lock',done?LX('Con tu ruta lista','Once your path is ready'):LX('Después del TEST','After the TEST')]; }
+  function enter(t){ S.stage='app'; save(); renderApp(t||'inicio'); window.scrollTo(0,0); }
   root.innerHTML='';
   var el=document.createElement('div'); el.className='fz';
   el.innerHTML='<div class="fz-bg" aria-hidden="true"><i></i><i></i><i></i></div>'+
     '<header class="fz-top gutter"><div class="brand">'+wordmark(34,true)+'</div><div class="fz-tr"></div></header>'+
     '<main class="fz-main gutter"><div class="fz-hero"><div class="fz-sym" aria-hidden="true"><span></span><span></span><span></span><img src="brand/aurea-simbolo.png" width="92" height="92" alt=""></div>'+
-      '<p class="fz-eb">'+(done?LX('Fase 1 completada','Phase 1 completed'):LX('Tu camino en Áurea','Your journey in Áurea'))+'</p><h1 class="fz-h" id="fzH"></h1><p class="fz-p">'+
-      (done?LX('Ya sabes cuáles áreas de tu vida están fuertes y cuáles necesitan atención. Ahora trazamos tu ruta de aprendizaje.','You now know which areas of your life are strong and which need attention. Next, we draw your learning path.'):LX('Avanza en orden: primero evalúas las 8 áreas de tu vida con un TEST, luego aprendes a tu ritmo y, cada día, usas tus herramientas. Toca cada fase para conocerla.','Go in order: first you assess the 8 areas of your life with a TEST, then you learn at your own pace and, every day, you use your tools. Tap each phase to learn about it.'))+'</p></div>'+
+      '<p class="fz-eb">'+(ruta?LX('Fase 2 completada','Phase 2 completed'):done?LX('Fase 1 completada','Phase 1 completed'):LX('Tu camino en Áurea','Your journey in Áurea'))+'</p><h1 class="fz-h" id="fzH"></h1><p class="fz-p">'+
+      (ruta?LX('Tu ruta de aprendizaje ya está trazada. Te presento la última fase: las herramientas que te acompañarán cada día.','Your learning path is ready. Here is the last phase: the tools that will be with you every day.'):done?LX('Ya sabes cuáles áreas de tu vida están fuertes y cuáles necesitan atención. Ahora trazamos tu ruta de aprendizaje.','You now know which areas of your life are strong and which need attention. Next, we draw your learning path.'):LX('Avanza en orden: primero evalúas las 8 áreas de tu vida con un TEST, luego aprendes a tu ritmo y, cada día, usas tus herramientas. Toca cada fase para conocerla.','Go in order: first you assess the 8 areas of your life with a TEST, then you learn at your own pace and, every day, you use your tools. Tap each phase to learn about it.'))+'</p></div>'+
       '<ol class="fz-steps" role="list">'+P.map(function(p,k){ var s=st(p); return '<li style="--k:'+k+'"><button type="button" class="fz-card fz-'+s[0]+'" data-n="'+p.n+'" aria-pressed="'+(p.n===cur)+'">'+
         '<span class="fz-num">0'+p.n+'</span><span class="fz-ic">'+phIcon(p.ic,24)+'</span><span class="fz-tx"><small>'+LX('Fase ','Phase ')+p.n+'</small><b>'+esc(p.name)+'</b><span>'+esc(p.sub)+'</span></span><em>'+esc(s[1])+'</em></button></li>'; }).join('')+'</ol>'+
       '<section class="fz-det" id="fzDet" aria-live="polite"></section></main>';
@@ -2139,21 +2151,23 @@ function fasesScreen(sel){
     if(k===1) body+='<div class="fz-info"><div class="fz-rec"><b>'+LX('Puedes repetirlo','You can repeat it')+'</b><p>'+esc(A.repeat)+' '+esc(A.when)+'</p></div><p class="fz-time">'+esc(A.time)+'</p></div>';
     else body+='<ul class="fz-tabs">'+p.tabs.map(function(t){ return '<li>'+phIcon(t[0],20)+'<div><b>'+esc(t[1])+'</b><span>'+esc(t[2])+'</span></div></li>'; }).join('')+'</ul>';
     if(k===2) body+='<p class="fz-note">'+(done?LX('Antes, dos preguntas: qué días y cuánto tiempo puedes dedicarle, y qué meta quieres lograr.','First, two questions: which days and how much time you can give it, and what goal you want to reach.'):LX('Se abre cuando completas el TEST, porque tu ruta se arma con tus resultados.','It opens once you complete the TEST, because your path is built from your results.'))+'</p>';
-    if(k===3) body+='<p class="fz-note">'+LX('Se abren cuando tu ruta está lista. Después puedes usarlas cuando quieras.','They open once your path is ready. After that you can use them whenever you like.')+'</p>';
+    if(k===3) body+='<p class="fz-note">'+(ruta?LX('Ya están abiertas. Encuéntralas en el menú, dentro de la fase 3, y úsalas cuando quieras.','They are now open. You will find them in the menu, under phase 3, to use whenever you like.'):LX('Se abren cuando tu ruta está lista. Después puedes usarlas cuando quieras.','They open once your path is ready. After that you can use them whenever you like.'))+'</p>';
     var cta='';
     if(k===1) cta=done?'<button class="btn btn-ghost" type="button" data-a="res">'+LX('Ver mi resultado','See my result')+'</button><button class="btn btn-primary" type="button" data-a="go2">'+LX('Continuar a la fase 2','Continue to phase 2')+'</button>':'<button class="btn btn-primary fz-go" type="button" data-a="test">'+LX('Empezar el TEST','Start the TEST')+'</button>';
+    else if(k===2&&ruta) cta='<button class="btn btn-ghost" type="button" data-a="miruta">'+LX('Ver mi ruta','See my path')+'</button><button class="btn btn-primary" type="button" data-a="go3">'+LX('Continuar a la fase 3','Continue to phase 3')+'</button>';
+    else if(k===3&&ruta) cta='<button class="btn btn-primary fz-go" type="button" data-a="app">'+LX('Entrar a Áurea','Enter Áurea')+'</button>';
     else if(k===2) cta=done?'<button class="btn btn-primary fz-go" type="button" data-a="ruta">'+LX('Trazar mi ruta','Draw my path')+'</button>':'<button class="btn btn-primary" type="button" data-a="go1">'+LX('Empezar por el TEST','Start with the TEST')+'</button>';
     else cta='<button class="btn btn-primary" type="button" data-a="'+(done?'go2':'go1')+'">'+(done?LX('Ir a la fase 2','Go to phase 2'):LX('Empezar por el TEST','Start with the TEST'))+'</button>';
     det.innerHTML='<div class="fz-dh"><p class="fz-eb">'+LX('Fase ','Phase ')+p.n+LX(' de 3',' of 3')+'</p><h2>'+esc(p.name)+' <span>· '+esc(p.tag)+'</span></h2></div>'+body+
       '<div class="fz-nav"><button type="button" class="fz-pv" data-a="prev"'+(k===1?' disabled':'')+'>← '+(k>1?esc(P[k-2].name):'')+'</button><div class="fz-cta">'+cta+'</div><button type="button" class="fz-pv" data-a="next"'+(k===3?' disabled':'')+'>'+(k<3?esc(P[k].name):'')+' →</button></div>';
     if(anim){ det.classList.remove('in'); void det.offsetWidth; det.classList.add('in'); }
     det.querySelectorAll('[data-a]').forEach(function(b){ b.onclick=function(){ var a=b.dataset.a;
-      if(a==='prev') show(k-1,true); else if(a==='next') show(k+1,true); else if(a==='go1') show(1,true); else if(a==='go2') show(2,true);
+      if(a==='prev') show(k-1,true); else if(a==='next') show(k+1,true); else if(a==='go1') show(1,true); else if(a==='go2') show(2,true); else if(a==='go3') show(3,true); else if(a==='app') enter('inicio'); else if(a==='miruta') enter('ruta');
       else if(a==='test') firstTest(); else if(a==='res') testResult(); else if(a==='ruta') routeSetup(); }; });
   }
   el.querySelectorAll('.fz-card').forEach(function(b){ b.onclick=function(){ show(+b.dataset.n,true); }; });
   show(cur,false);
-  typeText(el.querySelector('#fzH'),done?LX('Muy bien, '+n+'. Sigamos con la fase 2.','Well done, '+n+'. Let’s move on to phase 2.'):LX('Hola, '+n+'. Soy Áurea, tu mentor.','Hello, '+n+'. I am Áurea, your mentor.'),38);
+  typeText(el.querySelector('#fzH'),ruta?LX('Tu ruta está lista, '+n+'.','Your path is ready, '+n+'.'):done?LX('Muy bien, '+n+'. Sigamos con la fase 2.','Well done, '+n+'. Let’s move on to phase 2.'):LX('Hola, '+n+'. Soy Áurea, tu mentor.','Hello, '+n+'. I am Áurea, your mentor.'),38);
 }
 /* Primer TEST (antes de tener ruta): queda guardado como el TEST inicial */
 function firstTest(){
@@ -2166,11 +2180,11 @@ function testResult(){
   var el=botScreen({phase:LX('Fase 1 · TEST','Phase 1 · TEST')}); el.classList.add('compact');
   var q=el.querySelector('#q'), hint=el.querySelector('#hint'), ans=el.querySelector('#answer'), next=el.querySelector('#next'), back=el.querySelector('#back'), dots=el.querySelector('#dots'), tap=el.querySelector('#tap');
   tap.remove(); dots.innerHTML='<span>'+LX('Fase 1 de 3 completada','Phase 1 of 3 completed')+'</span>';
-  var W=S.diag.wheel||wheelFrom(S.diag), need=areasByNeed(W), nx=nextTestAt();
+  var W=S.diag.wheel||wheelFrom(S.diag), LH=lowHigh(W), nx=nextTestAt();
   back.textContent=LX('← Ver las fases','← See the phases'); back.onclick=function(){ fasesScreen(2); };
   next.textContent=LX('Continuar a la fase 2','Continue to phase 2'); next.onclick=function(){ fasesScreen(2); };
   ans.innerHTML='<div class="intro-grid"><div class="intro-radar">'+radarSVG([{w:W,cls:'rd-b'}],{label:LX('Tu rueda de la vida','Your wheel of life')})+'</div><div class="tr-side">'+
-    '<div class="tr-k"><span>'+LX('Necesita atención','Needs attention')+'</span><b>'+esc(need[0].n)+'</b></div><div class="tr-k"><span>'+LX('Tu fortaleza','Your strength')+'</span><b>'+esc(need[need.length-1].n)+'</b></div>'+
+    '<div class="tr-k"><span>'+LH.loL+'</span><b>'+esc(LH.lo)+'</b></div><div class="tr-k"><span>'+LH.hiL+'</span><b>'+esc(LH.hi)+'</b></div>'+
     '<div class="tr-rec"><b>'+LX('Tu próximo TEST','Your next TEST')+'</b><p>'+LX('Te recomendamos repetirlo el '+fdateL(nx)+', en 4 semanas. Así podrás comparar tu progreso.','We recommend taking it again on '+fdateL(nx)+', in 4 weeks. That way you can compare your progress.')+'</p></div></div></div>';
   typeQA(q,up(LX('Este es tu punto de partida, '+S.reg.name+'.','This is your starting point, '+S.reg.name+'.')),hint,LX('Tu rueda muestra cuáles áreas de tu vida están fuertes y cuáles necesitan atención. Ahora pasamos a la fase 2: Aprendizaje.','Your wheel shows which areas of your life are strong and which need attention. Now we move on to phase 2: Learning.'),function(){ ans.classList.remove('wait'); });
 }
@@ -2236,19 +2250,19 @@ function routeIntro(){
   var d=S.diag, n=S.reg.name, weeks=WEEKS[d.months]||13, low=lowest();
   var el=botScreen({phase:LX('Tu ruta','Your path')}); el.classList.add('compact');
   var q=el.querySelector('#q'), hint=el.querySelector('#hint'), ans=el.querySelector('#answer'), next=el.querySelector('#next'), back=el.querySelector('#back'), dots=el.querySelector('#dots'), tap=el.querySelector('#tap');
-  back.hidden=true; next.textContent=LX('Ver mi ruta','See my path'); next.style.visibility='hidden'; dots.innerHTML='';
+  back.hidden=true; next.textContent=LX('Continuar a la fase 3','Continue to phase 3'); next.style.visibility='hidden'; dots.innerHTML='';
   var W=wheelOf(d), need=areasByNeed(W), strong=W[need[0].k]>=8;
   var msgs=LANG==='en'?[
     n+', your path is ready.',
     'It will be '+d.months+' months in a spiral: '+weeks+' weeks, three capsules a week.',
     'Spirit will arrive on '+dayFor('s')+', Prosperity on '+dayFor('m')+' and Vitality on '+dayFor('v')+'.',
-    strong ? 'Your wheel is strong and balanced. We will go deeper into each area.' : 'The areas that need most attention are '+need[0].n+' and '+need[1].n+'. Your first capsules start there.',
+    strong ? 'Your wheel is strong and balanced. We will go deeper into each area.' : (lowAreas(W).length>1?'The areas that need most attention are ':'The area that needs most attention is ')+joinN(lowAreas(W))+'. Your first capsules start there.',
     'Your goal: “'+d.goal+'”. I will keep it in mind on every turn.'
   ]:[
     n+', tu ruta está lista.',
     'Serán '+d.months+' meses en espiral: '+weeks+' semanas, tres cápsulas por semana.',
     'Espíritu llegará el '+dayFor('s').toLowerCase()+', Prosperidad el '+dayFor('m').toLowerCase()+' y Vitalidad el '+dayFor('v').toLowerCase()+'.',
-    strong ? 'Tu rueda está fuerte y equilibrada. Iremos a profundizar en cada área.' : 'Las áreas que más atención necesitan son '+need[0].n+' y '+need[1].n+'. Tus primeras cápsulas empiezan por ahí.',
+    strong ? 'Tu rueda está fuerte y equilibrada. Iremos a profundizar en cada área.' : (lowAreas(W).length>1?'Las áreas que más atención necesitan son ':'El área que más atención necesita es ')+joinN(lowAreas(W))+'. Tus primeras cápsulas empiezan por ahí.',
     'Tu meta: «'+d.goal+'». La tendré presente en cada vuelta.'
   ];
   var r0=S.route[0];
@@ -2269,7 +2283,7 @@ function routeIntro(){
   q.classList.add('plain');
   var hmax=0; msgs.forEach(function(m){ q.textContent=m; hmax=Math.max(hmax,q.offsetHeight); }); q.textContent=''; q.style.minHeight=hmax+'px';
   nextMsg();
-  next.onclick=function(){ S.stage='app'; save(); renderApp('ruta'); };
+  next.onclick=function(){ S.stage='fase3'; save(); fasesScreen(3); };
 }
 
 /* ================= 4. APP ================= */
@@ -2319,18 +2333,19 @@ var NAV_IC={
 function navIcon(k){ return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NAV_IC[k]+'</svg>'; }
 function uIc(d){ return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'; }
 /* Menú por fases: Inicio, y luego las secciones agrupadas en TEST, Aprendizaje y Herramientas */
+function navShort(t){ return t[0]==='cuadrante'?LX('Cuadrante','Quadrant'):t[1]; }
 function navHTML(cls){
   var P=PHASES(), cur=PH_TAB[tab]||0;
   function b(t,label,ic,on){ return '<button type="button" class="'+cls+'" data-t="'+t+'"'+(on?' aria-current="page"':'')+'>'+navIcon(ic||t)+'<span>'+esc(label)+'</span></button>'; }
   if(cls==='bnav-b') return b('inicio',LX('Inicio','Home'),'inicio',tab==='inicio')+P.map(function(p){ return b(p.n===1?'rueda':PH_LAST[p.n],p.n===1?'TEST':p.name,p.ic,cur===p.n); }).join('');
-  return b('inicio',LX('Inicio','Home'),'inicio',tab==='inicio')+P.map(function(p){ return '<p class="snav-h"><i>'+p.n+'</i>'+esc(p.name)+'</p>'+p.tabs.map(function(t){ return b(t[0],t[1],t[0],tab===t[0]); }).join(''); }).join('');
+  return b('inicio',LX('Inicio','Home'),'inicio',tab==='inicio')+P.map(function(p){ return '<div class="snav-g"><p class="snav-h">'+LX('Fase ','Phase ')+p.n+' · '+esc(p.name)+'</p>'+p.tabs.map(function(t){ return b(t[0],navShort(t),t[0],tab===t[0]); }).join('')+'</div>'; }).join('');
 }
 /* Cabecera de fase: en qué fase estás, sus secciones y el paso a la fase anterior o siguiente */
 function phaseStrip(){
   var n=PH_TAB[tab]; if(!n) return '';
   var P=PHASES(), p=P[n-1];
   return '<nav class="phs" aria-label="'+LX('Fase ','Phase ')+n+'"><div class="phs-l"><span class="phs-n">'+n+'</span><div><small>'+LX('Fase ','Phase ')+n+LX(' de 3',' of 3')+'</small><b>'+esc(p.name)+'</b></div></div>'+
-    (p.tabs.length>1?'<div class="phs-t" role="tablist">'+p.tabs.map(function(t){ return '<button type="button" role="tab" data-t="'+t[0]+'" aria-selected="'+(tab===t[0])+'">'+navIcon(t[0])+'<span>'+esc(t[1])+'</span></button>'; }).join('')+'</div>':'')+
+    (p.tabs.length>1?'<div class="phs-t" role="tablist">'+p.tabs.map(function(t){ return '<button type="button" role="tab" data-t="'+t[0]+'" aria-selected="'+(tab===t[0])+'">'+navIcon(t[0])+'<span>'+esc(navShort(t))+'</span></button>'; }).join('')+'</div>':'')+
     '<div class="phs-a">'+(n>1?'<button type="button" class="phs-pv" data-t="'+(n-1===1?'rueda':PH_LAST[n-1])+'" aria-label="'+LX('Fase anterior: ','Previous phase: ')+esc(P[n-2].name)+'">←<span> '+esc(P[n-2].name)+'</span></button>':'')+
       (n<3?'<button type="button" class="phs-pv" data-t="'+PH_LAST[n+1]+'" aria-label="'+LX('Fase siguiente: ','Next phase: ')+esc(P[n].name)+'"><span>'+esc(P[n].name)+' </span>→</button>':'')+'</div></nav>';
 }
@@ -2901,7 +2916,7 @@ function viewProfile(main){
       '<div class="pbadges"><div><span>'+LX('Nivel','Level')+'</span><b>'+esc(L.name)+'</b></div><div><span>'+LX('Puntos','Points')+'</span><b>'+points()+'</b></div><div><span>'+LX('Cápsulas','Capsules')+'</span><b>'+doneCount()+'</b></div></div></section>'+
     '<div class="pgrid">'+
       '<section class="pcard"><h2>'+LX('Tu ruta','Your path')+'</h2><div class="proute"><b>'+d.months+LX(' meses',' months')+'</b><span>'+LX('Ruta '+esc(ROUTE_NAME[d.months]||'')+' · '+(WEEKS[d.months]||13)+' semanas',esc(tc(ROUTE_NAME[d.months]||''))+' path · '+(WEEKS[d.months]||13)+' weeks')+'</span></div>'+
-        '<div class="pfocus '+PILLARS[areasByNeed(wheelNow().w)[0].p].cls+'"><i></i><span>'+LX('Área que más atención necesita','Area that needs most attention')+'</span><b>'+esc(areasByNeed(wheelNow().w)[0].n)+'</b></div>'+
+        '<div class="pfocus '+PILLARS[areasByNeed(wheelNow().w)[0].p].cls+'"><i></i><span>'+(lowAreas(wheelNow().w).length>1?LX('Áreas que más atención necesitan','Areas that need most attention'):LX('Área que más atención necesita','Area that needs most attention'))+'</span><b>'+esc(joinN(lowAreas(wheelNow().w)))+'</b></div>'+
         '<div class="pavail"><div class="pavail-h"><span>'+LX('Disponibilidad','Availability')+'</span><b>'+fmtMin(tot)+LX(' por semana',' per week')+'</b></div><div class="pdays">'+days+'</div></div></section>'+
       '<section class="pcard pdata"><div class="pd-h"><h2>'+LX('Datos personales','Personal details')+'</h2><button type="button" class="pd-ed" id="pdEdit">'+LX('Editar','Edit')+'</button></div>'+row(LX('Nombre','Name'),tc(r.name))+row(LX('Correo','Email'),r.email)+row(LX('Edad','Age'),r.age+LX(' años',' years'))+row(LX('Sexo','Sex'),sexLabel(r.sex))+row(LX('País','Country'),tc(r.country))+row(LX('Ciudad','City'),tc(r.city))+
         '<div class="prow"><span>'+LX('Idioma','Language')+'</span><b class="plang">'+langPick()+'</b></div></section>'+
@@ -3106,7 +3121,7 @@ function viewMentor(main){
   function wheel(){
     var hi=need[need.length-1];
     var WT=LX('Mentor · Rueda de la Vida','Mentor · Wheel of Life'), AGAIN=LX('Volver a evaluarme','Assess myself again');
-    say(WT,LX(['Tu rueda es una foto de cómo te sientes hoy en cada área de tu vida.','Tu punto más fuerte es '+hi.n+'. Las áreas que más atención piden son '+need[0].n+' y '+need[1].n+'.'],['Your wheel is a snapshot of how you feel today in each area of your life.','Your strongest point is '+hi.n+'. The areas asking for most attention are '+need[0].n+' and '+need[1].n+'.']),
+    say(WT,LX(['Tu rueda es una foto de cómo te sientes hoy en cada área de tu vida.',(highAreas(W).length>1?'Tus puntos más fuertes son '+joinN(highAreas(W)):'Tu punto más fuerte es '+joinN(highAreas(W)))+'. '+(lowAreas(W).length>1?'Las áreas que más atención piden son '+joinN(lowAreas(W)):'El área que más atención pide es '+joinN(lowAreas(W)))+'.'],['Your wheel is a snapshot of how you feel today in each area of your life.',(highAreas(W).length>1?'Your strongest points are ':'Your strongest point is ')+joinN(highAreas(W))+'. '+(lowAreas(W).length>1?'The areas asking for most attention are ':'The area asking for most attention is ')+joinN(lowAreas(W))+'.']),
       '<div class="mt-info mt-wheel">'+radarSVG([{w:W,cls:'rd-b'}],{label:LX('Tu rueda de la vida','Your wheel of life')})+'</div>',
       [{l:LX('¿Cómo la uso?','How do I use it?'),main:true,go:function(){ say(WT,LX('Úsala como una brújula, no como una nota.','Use it as a compass, not as a grade.'),LX('<div class="mt-info"><p>Fue creada en los años sesenta por Paul J. Meyer, pionero del desarrollo personal. La idea es sencilla: una vida equilibrada se parece a una rueda redonda, y si un área queda muy baja, la rueda no gira bien.</p><p>Tus cápsulas empiezan por las áreas más bajas. Cada cuatro semanas vuelve a evaluarte y compara: lo importante no es llegar a 10, sino que la rueda sea más pareja.</p></div>','<div class="mt-info"><p>It was created in the 1960s by Paul J. Meyer, a pioneer of personal development. The idea is simple: a balanced life looks like a round wheel, and if one area is very low, the wheel does not turn well.</p><p>Your capsules start with your lowest areas. Every four weeks, assess yourself again and compare: what matters is not reaching 10, but making the wheel more even.</p></div>'),[{l:AGAIN,main:true,go:reWheel},BACK]); }},
        {l:AGAIN,go:reWheel},BACK]);
@@ -4726,6 +4741,7 @@ function boot(){
   }
   if(S.stage==='app' && S.route && !S.routeV2 && S.diag && S.diag.wheel){ reorderRoute(wheelNow().w); S.routeV2=1; save(); }
   if(S.stage==='app' && S.route) renderApp('inicio');
+  else if(S.stage==='fase3' && S.route) fasesScreen(3);
   else if((S.stage==='intro'||S.stage==='building') && S.route) routeIntro();
   else if(S.stage==='diag'||S.stage==='fases'||(S.reg&&S.reg.registeredAt&&S.stage!=='reg')) fasesScreen();
   else startReg();
