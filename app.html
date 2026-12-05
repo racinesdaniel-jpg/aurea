@@ -1924,7 +1924,8 @@ function createPwScreen(){
   runSteps({phase:LX('Seguridad','Security'),steps:[{key:'pw',type:'password',q:LX('Protege tu cuenta, '+S.reg.name+'. Crea una contraseña.','Protect your account, '+S.reg.name+'. Create a password.'),hint:LX('La usarás junto con tu correo para iniciar sesión.','You will use it with your email to sign in.'),validate:REG.filter(function(x){return x.key==='pw';})[0].validate}],store:S.reg,single:true,onDone:function(){ setAuth(true); boot(); }});
 }
 function startReg(){ S.stage='reg'; save(); runSteps({phase:LX('Registro','Sign up'),steps:REG,store:S.reg,onDone:regSummary,onBackFirst:function(){ loginScreen(); },firstBackLabel:LX('Ya tengo cuenta','I have an account')});
-  var top=root.querySelector('.bot-top'); if(top){ var b=document.createElement('button'); b.type='button'; b.className='toplink'; b.textContent=LX('Iniciar sesión','Sign in'); b.onclick=function(){ loginScreen(); }; top.appendChild(b); } }
+  /* En la bienvenida bastan «Ya tengo cuenta» y «Comenzar»: sin enlaces arriba */
+  var ph=root.querySelector('.bot-top .phase'); if(ph) ph.remove(); }
 function admLink(el){ var top=el.querySelector('.bot-top'); var b=document.createElement('button'); b.type='button'; b.className='toplink'; b.textContent=LX('Administración','Admin'); b.onclick=adminEntry; top.appendChild(b); }
 var ICONS={
   name:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/>',
