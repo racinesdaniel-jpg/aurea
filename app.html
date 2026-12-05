@@ -2089,8 +2089,8 @@ var TEST_DAYS=28;
 var PH_TAB={rueda:1,ruta:2,progreso:2,diario:3,mentor:3,cuadrante:3};
 var PH_LAST={2:'ruta',3:'diario'};
 function PHASES(){ return [
- {n:1,ic:'rueda',name:'TEST',sub:LX('Rueda de la vida','Wheel of life'),tag:LX('Descubre cómo estás hoy.','Discover where you are today.'),
-  desc:LX('Es el punto de partida: una mirada honesta a cómo estás hoy en cada área de tu vida, para saber por dónde empezar.','This is the starting point: an honest look at where you are today in each area of your life, so you know where to begin.'),
+ {n:1,ic:'rueda',name:'TEST',sub:LX('Rueda de la vida','Wheel of life'),tag:LX('Evalúa las 8 áreas de tu vida.','Assess the 8 areas of your life.'),
+  desc:LX('Es el punto de partida. Calificas del 1 al 10 ocho áreas de tu vida: paz interior, propósito, relaciones, finanzas, trabajo, salud física, descanso y emociones. Así ves cuáles están fuertes y cuáles necesitan más atención.','This is the starting point. You rate eight areas of your life from 1 to 10: inner peace, purpose, relationships, finances, work, physical health, rest and emotions. That way you see which ones are strong and which need more attention.'),
   tabs:[['rueda',LX('Rueda de la vida','Wheel of life'),LX('Tu TEST, tus resultados y tu historial.','Your TEST, your results and your history.')]]},
  {n:2,ic:'apr',name:LX('Aprendizaje','Learning'),sub:LX('Mi ruta','My path'),tag:LX('Avanza semana a semana.','Move forward week by week.'),
   desc:LX('Con tu resultado trazo una ruta a tu medida de 3, 6 o 12 meses. Cada semana se abre una vuelta de LA espiral con tres cápsulas breves: Espíritu, Prosperidad y Vitalidad. Empiezas por las áreas que más lo necesitan.','With your result I draw a path made for you, of 3, 6 or 12 months. Each week a new turn of the spiral opens with three short capsules: Spirit, Prosperity and Vitality. You start with the areas that need it most.'),
@@ -2125,7 +2125,7 @@ function fasesScreen(sel){
     '<header class="fz-top gutter"><div class="brand">'+wordmark(34,true)+'</div><div class="fz-tr"></div></header>'+
     '<main class="fz-main gutter"><div class="fz-hero"><div class="fz-sym" aria-hidden="true"><span></span><span></span><span></span><img src="brand/aurea-simbolo.png" width="92" height="92" alt=""></div>'+
       '<p class="fz-eb">'+(done?LX('Fase 1 completada','Phase 1 completed'):LX('Tu camino en Áurea','Your journey in Áurea'))+'</p><h1 class="fz-h" id="fzH"></h1><p class="fz-p">'+
-      (done?LX('Ya conoces cómo estás hoy. Ahora trazamos tu ruta de aprendizaje.','You now know where you are today. Next, we draw your learning path.'):LX('Avanza en orden: primero conoces cómo estás, luego aprendes a tu ritmo y, cada día, usas tus herramientas. Toca cada fase para conocerla.','Go in order: first you learn where you are, then you learn at your own pace and, every day, you use your tools. Tap each phase to learn about it.'))+'</p></div>'+
+      (done?LX('Ya sabes cuáles áreas de tu vida están fuertes y cuáles necesitan atención. Ahora trazamos tu ruta de aprendizaje.','You now know which areas of your life are strong and which need attention. Next, we draw your learning path.'):LX('Avanza en orden: primero evalúas las 8 áreas de tu vida con un TEST, luego aprendes a tu ritmo y, cada día, usas tus herramientas. Toca cada fase para conocerla.','Go in order: first you assess the 8 areas of your life with a TEST, then you learn at your own pace and, every day, you use your tools. Tap each phase to learn about it.'))+'</p></div>'+
       '<ol class="fz-steps" role="list">'+P.map(function(p,k){ var s=st(p); return '<li style="--k:'+k+'"><button type="button" class="fz-card fz-'+s[0]+'" data-n="'+p.n+'" aria-pressed="'+(p.n===cur)+'">'+
         '<span class="fz-num">0'+p.n+'</span><span class="fz-ic">'+phIcon(p.ic,24)+'</span><span class="fz-tx"><small>'+LX('Fase ','Phase ')+p.n+'</small><b>'+esc(p.name)+'</b><span>'+esc(p.sub)+'</span></span><em>'+esc(s[1])+'</em></button></li>'; }).join('')+'</ol>'+
       '<section class="fz-det" id="fzDet" aria-live="polite"></section></main>';
@@ -2172,7 +2172,7 @@ function testResult(){
   ans.innerHTML='<div class="intro-grid"><div class="intro-radar">'+radarSVG([{w:W,cls:'rd-b'}],{label:LX('Tu rueda de la vida','Your wheel of life')})+'</div><div class="tr-side">'+
     '<div class="tr-k"><span>'+LX('Necesita atención','Needs attention')+'</span><b>'+esc(need[0].n)+'</b></div><div class="tr-k"><span>'+LX('Tu fortaleza','Your strength')+'</span><b>'+esc(need[need.length-1].n)+'</b></div>'+
     '<div class="tr-rec"><b>'+LX('Tu próximo TEST','Your next TEST')+'</b><p>'+LX('Te recomendamos repetirlo el '+fdateL(nx)+', en 4 semanas. Así podrás comparar tu progreso.','We recommend taking it again on '+fdateL(nx)+', in 4 weeks. That way you can compare your progress.')+'</p></div></div></div>';
-  typeQA(q,up(LX('Este es tu punto de partida, '+S.reg.name+'.','This is your starting point, '+S.reg.name+'.')),hint,LX('Tu rueda muestra cómo estás hoy. Ahora pasamos a la fase 2: Aprendizaje.','Your wheel shows where you are today. Now we move on to phase 2: Learning.'),function(){ ans.classList.remove('wait'); });
+  typeQA(q,up(LX('Este es tu punto de partida, '+S.reg.name+'.','This is your starting point, '+S.reg.name+'.')),hint,LX('Tu rueda muestra cuáles áreas de tu vida están fuertes y cuáles necesitan atención. Ahora pasamos a la fase 2: Aprendizaje.','Your wheel shows which areas of your life are strong and which need attention. Now we move on to phase 2: Learning.'),function(){ ans.classList.remove('wait'); });
 }
 /* Fase 2: las dos preguntas que definen la ruta (tiempo disponible y meta) */
 function routeSetup(){
