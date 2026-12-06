@@ -2850,7 +2850,7 @@ var CQ={
   '11':{k:'cuida',n:LX('Cuídalo','Care for it'),ax:LX('Lo necesito y me hace bien','I need it and it is good for me'),
     d:LX('Es lo que sostiene tu vida. Protégelo, agradécelo y dale tiempo.','It is what holds your life together. Protect it, be grateful for it and give it time.')},
   '01':{k:'disfruta',n:LX('Disfrútalo','Enjoy it'),ax:LX('No lo necesito, pero me hace bien','I do not need it, but it is good for me'),
-    d:LX('Es un regalo. Vívelo sin culpa y con medida, sin que ocupe el lugar de lo esencial.','It is a gift. Live it without guilt and in moderation, without letting it take the place of what is essential.')},
+    d:LX('No es esencial. Disfrútalo con medida y ponle un límite, para que no le quite tiempo ni energía a lo importante.','It is not essential. Enjoy it in moderation and set a limit, so it does not take time or energy away from what matters.')},
   '10':{k:'acepta',n:LX('Acéptalo','Accept it'),ax:LX('Lo necesito, aunque no me hace bien','I need it, even though it is not good for me'),
     d:LX('Hoy no puedes soltarlo. Cambia la forma en que lo vives y ponle límites.','You cannot let go of it today. Change the way you live it and set limits.')},
   '00':{k:'cambia',n:LX('Cámbialo','Change it'),ax:LX('No lo necesito y no me hace bien','I do not need it and it is not good for me'),
@@ -2912,25 +2912,25 @@ var CQC=[
   q1:LX('¿Es una obligación que de verdad te corresponde?','Is it an obligation that is truly yours?'),h1:LX('Algo que asumiste y que hoy no puedes dejar de lado.','Something you took on and cannot set aside today.'),
   q2:LX('¿Cumplirlo te da satisfacción?','Does fulfilling it give you satisfaction?'),h2:LX('Aunque cueste, ¿te deja en paz contigo?','Even if it is hard, does it leave you at peace with yourself?'),
   sug:LX(['Una deuda','Un favor que no quiero hacer','Pagar las cuentas','Cuidar a un familiar','Un grupo de chat','Una membresía que no uso','Mis estudios','Un voluntariado'],['A debt','A favor I don’t want to do','Paying the bills','Caring for a relative','A group chat','A membership I don’t use','My studies','Volunteering']),
-  a:LX({cuida:'Cúmplelo con orgullo: habla de quién eres.',disfruta:'Hazlo mientras te sume, sin culpa si algún día lo dejas.',acepta:'Organízalo para que pese menos: un plan, una fecha, pide ayuda.',cambia:'Aprende a decir que no. Cancélalo o delégalo.'},
-       {cuida:'Fulfill it with pride: it speaks of who you are.',disfruta:'Do it while it adds to your life, with no guilt if you drop it someday.',acepta:'Organize it so it weighs less: a plan, a date, ask for help.',cambia:'Learn to say no. Cancel it or delegate it.'})},
+  a:LX({cuida:'Cúmplelo con orgullo: habla de quién eres.',disfruta:'Hazlo mientras te sume, sin que te quite tiempo de lo esencial.',acepta:'Organízalo para que pese menos: un plan, una fecha, pide ayuda.',cambia:'Aprende a decir que no. Cancélalo o delégalo.'},
+       {cuida:'Fulfill it with pride: it speaks of who you are.',disfruta:'Do it while it adds to your life, without taking time from what is essential.',acepta:'Organize it so it weighs less: a plan, a date, ask for help.',cambia:'Learn to say no. Cancel it or delegate it.'})},
  {k:'digital',ic:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM11 18h2',
   n:LX('Vida digital','Digital life'),ask:LX('¿Qué ocupa tu pantalla cada día?','What fills your screen every day?'),
   tip:LX('Apps, redes, cuentas que sigues, notificaciones.','Apps, social media, accounts you follow, notifications.'),
   q1:LX('¿Lo necesitas para tu trabajo o tu vida diaria?','Do you need it for your work or daily life?'),h1:LX('Si mañana desapareciera, ¿te haría falta de verdad?','If it disappeared tomorrow, would you truly miss it?'),
-  q2:LX('¿Después de usarlo te sientes mejor?','Do you feel better after using it?'),h2:LX('No pienses en el rato que pasas, sino en cómo quedas.','Don’t think about the time you spend, but about how you end up.'),
+  q2:LX('¿Después de usarlo te sientes mejor?','Do you feel better after using it?'),h2:LX('Fíjate en cómo te sientes al terminar de usarlo, no mientras lo usas.','Notice how you feel when you finish using it, not while you are using it.'),
   sug:LX(['Instagram','WhatsApp','TikTok','Mi correo','Noticias en el celular','Videojuegos','YouTube','Las notificaciones'],['Instagram','WhatsApp','TikTok','My email','News on my phone','Video games','YouTube','Notifications']),
-  a:LX({cuida:'Úsalo con intención y mantenlo en orden.',disfruta:'Ponle un horario y disfrútalo sin culpa.',acepta:'Apaga las notificaciones y define horas para revisarlo.',cambia:'Elimínalo o déjalo de seguir 7 días y observa cómo te sientes.'},
-       {cuida:'Use it with intention and keep it tidy.',disfruta:'Give it a time slot and enjoy it guilt-free.',acepta:'Turn off notifications and set times to check it.',cambia:'Delete it or unfollow for 7 days and notice how you feel.'})}];
+  a:LX({cuida:'Úsalo con intención y mantenlo en orden.',disfruta:'Ponle un límite de tiempo al día. Si empieza a quitarte tiempo de lo importante, pásalo a Cámbialo.',acepta:'Apaga las notificaciones y define horas para revisarlo.',cambia:'Elimínalo o déjalo de seguir 7 días y observa cómo te sientes.'},
+       {cuida:'Use it with intention and keep it tidy.',disfruta:'Give it a daily time limit. If it starts taking time from what matters, move it to Change it.',acepta:'Turn off notifications and set times to check it.',cambia:'Delete it or unfollow for 7 days and notice how you feel.'})}];
 function cqCat(k){ for(var i=0;i<CQC.length;i++) if(CQC[i].k===k) return CQC[i]; return CQC[0]; }
 function cq(){ var c=S.cuad; if(!c||typeof c!=='object') c=S.cuad={items:[],hist:[],focus:null}; if(!Array.isArray(c.items)) c.items=[]; if(!Array.isArray(c.hist)) c.hist=[]; return c; }
 function cqKey(it){ return (it.n?'1':'0')+(it.b?'1':'0'); }
 function cqIc(d,s){ return '<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'; }
-function cqStats(items){ var c={'11':0,'01':0,'10':0,'00':0}; items.forEach(function(it){ c[cqKey(it)]++; }); var t=items.length; return {c:c,t:t,good:t?Math.round((c['11']+c['01'])/t*100):0}; }
+function cqStats(items){ var c={'11':0,'01':0,'10':0,'00':0}; items.forEach(function(it){ c[cqKey(it)]++; }); var t=items.length; return {c:c,t:t,good:t?Math.round(c['11']/t*100):0}; }
 function cqAct(it){ return cqCat(it.c).a[CQ[cqKey(it)].k]; }
 function cqFind(id){ var a=cq().items; for(var i=0;i<a.length;i++) if(a[i].i===id) return a[i]; return null; }
 function cqSnap(){ var c=cq(), s=cqStats(c.items), now=Date.now()+S.dayOffset*86400000, h=c.hist, l=h[h.length-1];
-  if(l && now-l.t<6*3600000) h[h.length-1]={t:l.t,p:s.good,n:s.t}; else h.push({t:now,p:s.good,n:s.t}); if(h.length>40) c.hist=h.slice(-40); }
+  if(l && now-l.t<6*3600000) h[h.length-1]={t:l.t,e:s.good,n:s.t}; else h.push({t:now,e:s.good,n:s.t}); if(h.length>40) c.hist=h.slice(-40); }
 
 /* Ilustración de la cabecera: los ejes se dibujan y cuatro luces van a su cuadrante */
 function cqHero(){
@@ -2957,7 +2957,7 @@ function viewCuad(main){
       '<h1>'+LX('Lo que te suma,<br>lo que te resta.','What adds to you,<br>what takes away.')+'</h1>'+
       '<p class="goal">'+LX('Todo lo que hay en tu vida cabe en uno de cuatro cuadrantes. Dos preguntas bastan para saber qué cuidar, qué disfrutar, qué aceptar y qué cambiar.','Everything in your life fits into one of four quadrants. Two questions are enough to know what to care for, what to enjoy, what to accept and what to change.')+'</p>'+
       '<div class="cq-cta"><button type="button" class="btn cq-go" data-cat="'+(has?(nextCat||CQC[0]).k:'personas')+'">'+(has?(nextCat?LX('Explorar ','Explore ')+esc(nextCat.n.toLowerCase()):LX('Agregar más','Add more')):LX('Empezar mi cuadrante','Start my quadrant'))+' <span aria-hidden="true">→</span></button></div>'+
-      (has?'<div class="kpis kpis3"><div class="kpi"><span>'+LX('Elementos','Items')+'</span><b>'+st.t+'</b></div><div class="kpi"><span>'+LX('Te hace bien','Good for you')+'</span><b>'+st.good+'<small>%</small></b></div><div class="kpi"><span>'+LX('Categorías','Categories')+'</span><b>'+catsDone+'<small> / '+CQC.length+'</small></b></div></div>':'')+
+      (has?'<div class="kpis kpis3"><div class="kpi"><span>'+LX('Elementos','Items')+'</span><b>'+st.t+'</b></div><div class="kpi"><span>'+LX('Te sostiene','Holds you up')+'</span><b>'+st.good+'<small>%</small></b></div><div class="kpi"><span>'+LX('Categorías','Categories')+'</span><b>'+catsDone+'<small> / '+CQC.length+'</small></b></div></div>':'')+
     '</div>'+cqHero()+'</section>';
   if(!has){
     html+='<section class="pcard cq-how"><h2>'+LX('Cómo funciona','How it works')+'</h2><ol class="cq-steps">'+
@@ -2968,18 +2968,18 @@ function viewCuad(main){
   } else {
     var reading=(function(){ var c=st.c, m='11', best=-1; ['00','10','01','11'].forEach(function(q){ if(c[q]>best){ best=c[q]; m=q; } });
       return ({'11':LX('Tu vida está sostenida por cosas valiosas. Tu tarea principal es protegerlas.','Your life is held up by valuable things. Your main task is to protect them.'),
-        '01':LX('Tienes muchas fuentes de alegría. Disfrútalas con medida para que no reemplacen lo esencial.','You have many sources of joy. Enjoy them in moderation so they don’t replace what is essential.'),
+        '01':LX('Gran parte de lo que ubicaste no es necesario. Disfrútalo con medida y vigila que no le quite tiempo a lo esencial.','Much of what you placed is not necessary. Enjoy it in moderation and make sure it does not take time from what is essential.'),
         '10':LX('Cargas varias cosas necesarias que te pesan. No puedes soltarlas hoy, pero sí cambiar cómo las vives.','You carry several necessary things that weigh on you. You can’t let go of them today, but you can change how you live them.'),
         '00':LX('Hoy hay más cosas que te restan de las que te suman. La buena noticia: ya sabes por dónde empezar.','Right now more things take away from you than add to you. The good news: you already know where to start.')})[m]; })();
-    var h=c.hist, first=h.length>1?h[0]:null, delta=first?st.good-first.p:0;
+    var h=c.hist.filter(function(x){ return x.e!=null; }), first=h.length>1?h[0]:null, delta=first?st.good-first.e:0;
     html+='<div class="cq-top"><section class="pcard cq-mapcard"><div class="cq-mh"><h2>'+LX('Tu cuadrante','Your quadrant')+'</h2><p>'+LX('Toca cualquier elemento para ver qué hacer con él.','Tap any item to see what to do with it.')+'</p></div>'+cqMap(items)+'</section>'+
-      '<section class="pcard cq-read"><h2>'+LX('Tu lectura','Your reading')+'</h2><div class="cq-score"><b>'+st.good+'<small>%</small></b><span>'+LX('de lo que hay en tu vida te hace bien','of what is in your life is good for you')+'</span></div>'+
+      '<section class="pcard cq-read"><h2>'+LX('Tu lectura','Your reading')+'</h2><div class="cq-score"><b>'+st.good+'<small>%</small></b><span>'+LX('de lo que hay en tu vida es necesario y te hace bien: lo que te sostiene','of what is in your life is necessary and good for you: what holds you up')+'</span></div>'+
         '<div class="cq-bar" role="img" aria-label="'+CQ_ORDER.map(function(q){ return esc(CQ[q].n)+' '+st.c[q]; }).join(', ')+'">'+['11','01','10','00'].map(function(q){ return st.c[q]?'<i class="q-'+CQ[q].k+'" style="flex:'+st.c[q]+'"></i>':''; }).join('')+'</div>'+
         '<ul class="cq-leg">'+['11','01','10','00'].map(function(q){ return '<li class="q-'+CQ[q].k+'"><i></i>'+esc(CQ[q].n)+'<b>'+st.c[q]+'</b></li>'; }).join('')+'</ul>'+
         '<p class="cq-msg">'+reading+'</p>'+
         (first&&delta?'<p class="cq-delta '+(delta>0?'up':'down')+'">'+(delta>0?LX('Subiste ','Up ')+delta+LX(' puntos desde el ',' points since ')+fdateL(first.t):LX('Bajaste ','Down ')+(-delta)+LX(' puntos desde el ',' points since ')+fdateL(first.t))+'</p>':'')+'</section></div>';
     /* Primer paso: una sola cosa para trabajar esta semana */
-    var cand=items.filter(function(it){ return cqKey(it)==='00'; }).concat(items.filter(function(it){ return cqKey(it)==='10'; }));
+    var cand=items.filter(function(it){ return cqKey(it)==='00'; }).concat(items.filter(function(it){ return cqKey(it)==='10'; })).concat(items.filter(function(it){ return cqKey(it)==='01'; }));
     var f=c.focus&&cqFind(c.focus.id);
     html+='<section class="pcard cq-focus">';
     if(f && !c.focus.done){
@@ -2990,7 +2990,7 @@ function viewCuad(main){
         '<div class="cqf-h"><p class="eyebrow">'+LX('Tu primer paso','Your first step')+'</p><h2>'+LX('Elige una sola cosa para trabajar esta semana.','Choose just one thing to work on this week.')+'</h2><p class="cqf-a">'+LX('Un cambio a la vez es el que se sostiene. Empieza por lo que más energía te quita.','One change at a time is the one that lasts. Start with whatever drains you most.')+'</p></div>'+
         '<div class="cqf-pick">'+cand.slice(0,8).map(function(it){ return '<button type="button" class="cq-chip q-'+CQ[cqKey(it)].k+'" data-fc="'+esc(it.i)+'"><span>'+esc(it.t)+'</span></button>'; }).join('')+'</div>';
     } else {
-      html+='<div class="cqf-h"><p class="eyebrow">'+LX('Tu primer paso','Your first step')+'</p><h2>'+LX('Nada que cambiar por ahora.','Nothing to change for now.')+'</h2><p class="cqf-a">'+LX('Todo lo que ubicaste te sostiene o te alegra. Tu trabajo esta semana es cuidarlo.','Everything you placed holds you up or brings you joy. Your work this week is to care for it.')+'</p></div>';
+      html+='<div class="cqf-h"><p class="eyebrow">'+LX('Tu primer paso','Your first step')+'</p><h2>'+LX('Nada que cambiar por ahora.','Nothing to change for now.')+'</h2><p class="cqf-a">'+LX('Todo lo que ubicaste es necesario y te hace bien. Tu trabajo esta semana es cuidarlo.','Everything you placed is necessary and good for you. Your work this week is to care for it.')+'</p></div>';
     }
     html+='</section>';
     /* Plan: una acción por elemento, agrupado por cuadrante */
@@ -3117,7 +3117,13 @@ function cqFlow(catK,opt){
     var st=cqStats(all);
     stage.innerHTML='<div class="cq-pane cq-done"><p class="cq-eb">'+LX('Así quedó','Here is how it looks')+' · '+esc(K.n)+'</p><h2 class="cq-qt" id="cqDt"></h2>'+cqMap(all,{small:true})+
       '<div class="cq-db">'+(next&&!opt.redo?'<button type="button" class="btn btn-ghost cq-gh" id="cqNc">'+LX('Seguir con ','Continue with ')+esc(next.n.toLowerCase())+' <span aria-hidden="true">→</span></button>':'')+'<button type="button" class="btn cq-next" id="cqSee">'+LX('Ver mi cuadrante completo','See my full quadrant')+'</button></div></div>';
-    typeText(stage.querySelector('#cqDt'),st.good>=50?LX('En '+K.n.toLowerCase()+', '+st.good+'% te hace bien.','In '+K.n.toLowerCase()+', '+st.good+'% is good for you.'):LX('En '+K.n.toLowerCase()+' hay trabajo por hacer, y ya sabes por dónde empezar.','In '+K.n.toLowerCase()+' there is work to do, and you already know where to start.'),28);
+    var nm=K.n.toLowerCase(), C=st.c, tt;
+    if(C['00']) tt=LX('En '+nm+', '+(C['00']===1?'hay 1 cosa por cambiar':'hay '+C['00']+' cosas por cambiar')+'. Ya sabes por dónde empezar.','In '+nm+', '+(C['00']===1?'there is 1 thing to change':'there are '+C['00']+' things to change')+'. You already know where to start.');
+    else if(C['10']) tt=LX('En '+nm+', '+(C['10']===1?'hay 1 cosa que necesita límites':'hay '+C['10']+' cosas que necesitan límites')+'.','In '+nm+', '+(C['10']===1?'there is 1 thing that needs limits':'there are '+C['10']+' things that need limits')+'.');
+    else if(C['01']&&!C['11']) tt=LX('En '+nm+', nada de esto es necesario. Disfrútalo con medida y ponle un límite.','In '+nm+', none of this is necessary. Enjoy it in moderation and set a limit.');
+    else if(C['01']) tt=LX('En '+nm+', cuida lo esencial y disfruta lo demás con medida.','In '+nm+', care for what is essential and enjoy the rest in moderation.');
+    else tt=LX('En '+nm+', todo lo que ubicaste te sostiene. Cuídalo.','In '+nm+', everything you placed holds you up. Care for it.');
+    typeText(stage.querySelector('#cqDt'),tt,28);
     stage.querySelector('#cqSee').onclick=close;
     stage.querySelectorAll('.cq-chip').forEach(function(b){ b.tabIndex=-1; });
     var nc=stage.querySelector('#cqNc'); if(nc) nc.onclick=function(){ ov.remove(); document.body.style.overflow=''; document.removeEventListener('keydown',esc0); cqFlow(next.k); };
