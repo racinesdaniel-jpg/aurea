@@ -179,6 +179,12 @@ p{margin:0}
 .rcard .ed{color:var(--muted);opacity:.55;transition:opacity .2s}
 .rcard:hover .ed{opacity:1;color:var(--accent)}
 .rcard.wide{grid-column:span 2}
+@media (max-width:760px){
+  .reg-grid{grid-auto-flow:row dense}.reg-grid .rcard.wide{grid-column:auto}.reg-grid .rcard[data-k="email"]{grid-column:span 2}
+  .reg-grid .rcard{padding:9px 11px;gap:8px}.reg-grid .rcard .ic{width:28px;height:28px;border-radius:9px}.reg-grid .rcard .ic svg{width:15px;height:15px}
+  .reg-grid .rcard .tx b{font-size:1rem}
+}
+@media (max-height:760px){.bot.reg-sum .orb-slot{display:none}.bot.reg-sum .bot-main{gap:10px}}
 @media (max-width:760px){.rcard{grid-template-columns:auto 1fr;padding:12px}.rcard .ed{position:absolute;top:10px;right:10px}.rcard .ic{width:32px;height:32px}.rcard .tx b{font-size:1.05rem}}
 @media (max-width:420px){.rcard .tx b{font-size:.98rem}}
 .big-cta{font-size:1.05rem;padding:1em 2.6em;letter-spacing:.08em;text-transform:uppercase}
@@ -458,6 +464,20 @@ p{margin:0}
 /* Inicio de sesión: botones apilados y centrados con el formulario (Ingresar, ¿Olvidaste…?, Crear cuenta) */
 .bot-foot.login-foot{flex-direction:column;justify-content:center;gap:12px;max-width:452px;box-sizing:border-box}
 .login-foot #next{order:1;width:100%}.login-foot .dots{order:2}.login-foot #back{order:3;width:100%}
+.bot .bot-main{scrollbar-width:thin}
+/* Inicio de sesión: todo cabe en la pantalla sin desplazarse */
+.bot.is-login .bot-main{gap:12px}
+.bot.is-login .login{gap:10px}.bot.is-login .login label{gap:5px}
+@media (max-height:900px){
+  .bot.is-login .orb{width:48px;height:48px}
+  .bot.is-login .q{font-size:clamp(1.15rem,2.4vw,1.6rem);max-width:none}
+  .bot.is-login .hint{font-size:.8rem}
+  .bot.is-login .lfield{padding:.6em .95em;font-size:1rem}
+  .bot.is-login .login .err{min-height:0}
+  .bot-foot.login-foot{gap:6px;padding-block:6px max(12px,env(safe-area-inset-bottom,0px))}
+  .login-foot .btn{padding:.7em 1.4em}
+}
+@media (max-height:720px){.bot.is-login .orb-slot{display:none}.bot.is-login .bot-main{gap:8px}}
 .forgot{background:none;border:0;color:var(--muted);font-size:.85rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
 /* =========================================================
@@ -2035,7 +2055,7 @@ function isAuth(){ if(cloud()) return !!fbUser && mailKey(fbUser.email)===mailKe
 function setAuth(on){ authMem=on; try{ if(on) sessionStorage.setItem(AUTH_KEY,'1'); else sessionStorage.removeItem(AUTH_KEY); }catch(e){} }
 function logout(){ DIA=null; if(cloud()){ document.querySelectorAll('.ov').forEach(function(o){o.remove();}); document.body.style.overflow=''; cloudLogout().then(function(){ if(fsCleared){ /* un cambio de solo «#login» no recarga la página: se fuerza la recarga para reiniciar Firestore */ try{ history.replaceState(null,'',location.pathname+location.search+'#login'); }catch(e){} location.reload(); return; } window.scrollTo(0,0); loginScreen(); }); return; } setAuth(false); document.querySelectorAll('.ov').forEach(function(o){o.remove();}); document.body.style.overflow=''; window.scrollTo(0,0); loginScreen(); }
 function loginScreen(){
-  var el=botScreen({phase:LX('Iniciar sesión','Sign in')}); el.classList.add('compact');
+  var el=botScreen({phase:LX('Iniciar sesión','Sign in')}); el.classList.add('compact','is-login');
   var q=el.querySelector('#q'), hint=el.querySelector('#hint'), ans=el.querySelector('#answer'), next=el.querySelector('#next'), back=el.querySelector('#back'), dots=el.querySelector('#dots'), tap=el.querySelector('#tap');
   tap.remove(); back.textContent=LX('Crear cuenta nueva','Create a new account'); next.textContent=LX('Ingresar','Sign in');
   el.querySelector('.bot-foot').classList.add('login-foot');
@@ -2088,7 +2108,7 @@ var ICONS={
 };
 function icon(k){ return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[k]+'</svg>'; }
 function regSummary(){
-  var el=botScreen({phase:LX('Registro','Sign up')}); el.classList.add('compact');
+  var el=botScreen({phase:LX('Registro','Sign up')}); el.classList.add('compact','reg-sum');
   var q=el.querySelector('#q'), hint=el.querySelector('#hint'), ans=el.querySelector('#answer'), next=el.querySelector('#next'), back=el.querySelector('#back'), dots=el.querySelector('#dots'), tap=el.querySelector('#tap');
   var bars=''; for(var k=0;k<REG.length;k++) bars+='<i class="done"></i>';
   dots.innerHTML='<div class="bar">'+bars+'</div><span>'+LX('Último paso','Last step')+'</span>';
