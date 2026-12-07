@@ -1235,6 +1235,7 @@ body{background:var(--bg)}
 @keyframes cqRing{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.8)}}
 .cq-qa{display:grid;gap:12px;min-height:220px}
 .cq-ans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cq-ans.ct{grid-template-columns:1fr}.cq-ans.ct .cq-a{justify-content:flex-start;text-align:left;padding:1em 1.2em}
 .cq-a{display:flex;align-items:center;justify-content:center;gap:10px;padding:1em .8em;border-radius:18px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,transform .15s;animation:rise .4s ease both}
 .cq-a:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4);transform:translateY(-1px)}
 .cq-a span{font-size:1.2rem;color:var(--accent)}
@@ -2927,7 +2928,20 @@ function cq(){ var c=S.cuad; if(!c||typeof c!=='object') c=S.cuad={items:[],hist
 function cqKey(it){ return (it.n?'1':'0')+(it.b?'1':'0'); }
 function cqIc(d,s){ return '<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'; }
 function cqStats(items){ var c={'11':0,'01':0,'10':0,'00':0}; items.forEach(function(it){ c[cqKey(it)]++; }); var t=items.length; return {c:c,t:t,good:t?Math.round(c['11']/t*100):0}; }
-function cqAct(it){ return cqCat(it.c).a[CQ[cqKey(it)].k]; }
+/* Redes sociales: nunca se celebran. El mensaje depende del contenido que la persona consume. */
+var CQ_SOC=/instagram|tik ?tok|facebook|youtube|twitter|\bx\b|snapchat|threads|pinterest|reddit|linkedin|twitch|kwai|redes|social/i;
+function cqSocial(it){ return it.c==='digital' && CQ_SOC.test(it.t); }
+var CQ_CT=[
+ {k:'crece',l:LX('Crecimiento personal, motivación o aprendizaje','Personal growth, motivation or learning'),
+  a:LX('Bien elegido: ese contenido te suma. Aun así, úsalo con mesura: ponle un tiempo fijo al día y lleva a la práctica lo que aprendes.','Well chosen: that content adds to your life. Even so, use it in moderation: give it a fixed time each day and put what you learn into practice.')},
+ {k:'entretiene',l:LX('Entretenimiento, humor o videos cortos','Entertainment, humor or short videos'),
+  a:LX('Es tiempo que no vuelve. Úsalo con mesura: ponle un límite diario corto y dedica el resto a algo que de verdad te haga crecer.','It is time you do not get back. Use it in moderation: set a short daily limit and give the rest to something that truly helps you grow.')},
+ {k:'otros',l:LX('Noticias, vidas ajenas o lo que vaya saliendo','News, other people’s lives or whatever shows up'),
+  a:LX('Ese contenido te quita más de lo que te da. Reduce el tiempo, deja de seguir las cuentas que no te aportan y sigue solo las que te ayudan a crecer.','That content takes more from you than it gives. Cut down the time, unfollow the accounts that add nothing and follow only the ones that help you grow.')}];
+function cqAct(it){
+  if(cqSocial(it) && cqKey(it)!=='00'){ var ct=CQ_CT.filter(function(x){ return x.k===it.ct; })[0]; if(ct) return ct.a;
+    return LX('Úsala con mesura: ponle un límite de tiempo al día. Es tiempo que puedes dedicar a algo que de verdad te haga crecer.','Use it in moderation: set a daily time limit. That is time you could give to something that truly helps you grow.'); }
+  return cqCat(it.c).a[CQ[cqKey(it)].k]; }
 function cqFind(id){ var a=cq().items; for(var i=0;i<a.length;i++) if(a[i].i===id) return a[i]; return null; }
 function cqSnap(){ var c=cq(), s=cqStats(c.items), now=Date.now()+S.dayOffset*86400000, h=c.hist, l=h[h.length-1];
   if(l && now-l.t<6*3600000) h[h.length-1]={t:l.t,e:s.good,n:s.t}; else h.push({t:now,e:s.good,n:s.t}); if(h.length>40) c.hist=h.slice(-40); }
@@ -3085,11 +3099,21 @@ function cqFlow(catK,opt){
     }
     function answer(v){
       if(step===0){ ans.n=v; pl.dataset.n=v; step=1; ask(); return; }
-      if(step!==1) return; step=2; ans.b=v; pl.dataset.b=v;
+      if(step!==1) return; ans.b=v; pl.dataset.b=v;
+      if(cqSocial(it) && (ans.n?'1':'0')+(ans.b?'1':'0')!=='00'){ step=3;
+        eb.textContent=(q.length>1?LX('Elemento ','Item ')+(idx+1)+LX(' de ',' of ')+q.length+' · ':'')+LX('Una pregunta más','One more question');
+        qa.innerHTML='<h2 class="cq-qt" id="cqQt"></h2><p class="cq-hint">'+LX('Sé honesto: piensa en lo que más ves cuando entras.','Be honest: think about what you see most when you open it.')+'</p><div class="cq-ans ct">'+CQ_CT.map(function(x){ return '<button type="button" class="cq-a" data-ct="'+x.k+'">'+esc(x.l)+'</button>'; }).join('')+'</div>';
+        typeText(qa.querySelector('#cqQt'),LX('¿Qué tipo de contenido consumes ahí?','What kind of content do you consume there?'),30);
+        qa.querySelectorAll('[data-ct]').forEach(function(b){ b.onclick=function(){ it.ct=b.dataset.ct; land(); }; });
+        return; }
+      land();
+    }
+    function land(){
+      step=2;
       var key=(ans.n?'1':'0')+(ans.b?'1':'0'), Q=CQ[key];
       setTimeout(function(){ var cell=pl.querySelector('[data-q="'+key+'"]'); if(cell) cell.classList.add('on'); tok.classList.add('land','q-'+Q.k); },reduce?0:560);
       it.n=ans.n; it.b=ans.b; it.at=Date.now();
-      if(it.isNew){ delete it.isNew; c.items.push(it); } else { var ex=cqFind(it.i); if(ex){ ex.n=it.n; ex.b=it.b; ex.at=it.at; } }
+      if(it.isNew){ delete it.isNew; c.items.push(it); } else { var ex=cqFind(it.i); if(ex){ ex.n=it.n; ex.b=it.b; ex.at=it.at; if(it.ct) ex.ct=it.ct; } }
       if(c.items.length>120) c.items=c.items.slice(-120);
       save(); sorted.push(it);
       qa.innerHTML='<div class="cq-res q-'+Q.k+'"><span class="cq-rk">'+esc(Q.ax)+'</span><b>'+esc(Q.n)+'</b><p>'+esc(cqAct(it))+'</p>'+
@@ -3120,7 +3144,7 @@ function cqFlow(catK,opt){
     var nm=K.n.toLowerCase(), C=st.c, tt;
     if(C['00']) tt=LX('En '+nm+', '+(C['00']===1?'hay 1 cosa por cambiar':'hay '+C['00']+' cosas por cambiar')+'. Ya sabes por dónde empezar.','In '+nm+', '+(C['00']===1?'there is 1 thing to change':'there are '+C['00']+' things to change')+'. You already know where to start.');
     else if(C['10']) tt=LX('En '+nm+', '+(C['10']===1?'hay 1 cosa que necesita límites':'hay '+C['10']+' cosas que necesitan límites')+'.','In '+nm+', '+(C['10']===1?'there is 1 thing that needs limits':'there are '+C['10']+' things that need limits')+'.');
-    else if(C['01']&&!C['11']) tt=LX('En '+nm+', nada de esto es necesario. Disfrútalo con medida y ponle un límite.','In '+nm+', none of this is necessary. Enjoy it in moderation and set a limit.');
+    else if(C['01']&&!C['11']) tt=LX('En '+nm+', nada de esto es necesario. Úsalo con mesura y ponle un límite.','In '+nm+', none of this is necessary. Use it in moderation and set a limit.');
     else if(C['01']) tt=LX('En '+nm+', cuida lo esencial y disfruta lo demás con medida.','In '+nm+', care for what is essential and enjoy the rest in moderation.');
     else tt=LX('En '+nm+', todo lo que ubicaste te sostiene. Cuídalo.','In '+nm+', everything you placed holds you up. Care for it.');
     typeText(stage.querySelector('#cqDt'),tt,28);
